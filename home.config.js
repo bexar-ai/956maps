@@ -285,6 +285,7 @@ export default {
   siteUrl: SITE_URL,
   llmsUrl: `${SITE_URL}/llms.txt`,
   catalogBaseUrl: CATALOG_BASE_URL,
+  gazetteerCollectionUrl: `${CATALOG_BASE_URL}/civic-and-boundaries/cameron-gazetteer/collection.json`,
   qgisPluginUrl: 'https://plugins.qgis.org/plugins/portolan_registry_qgis/',
 
   officialSiteUrl: 'https://www.cameroncountytx.gov/',
