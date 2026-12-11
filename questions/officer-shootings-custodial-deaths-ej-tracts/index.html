@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 Officer Shootings and 64 Custodial Deaths Mapped Across Cameron County Agencies — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Texas Attorney General oversight filings document 25 geocoded officer-involved shootings across Cameron County between 2015 and 2024 (9 fatal civilian shooting…">
+  <link rel="canonical" href="https://956maps.com/questions/officer-shootings-custodial-deaths-ej-tracts/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/officer-shootings-custodial-deaths-ej-tracts/">
+  <meta property="og:title" content="25 Officer Shootings and 64 Custodial Deaths Mapped Across Cameron County Agencies — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Texas Attorney General oversight filings document 25 geocoded officer-involved shootings across Cameron County between 2015 and 2024 (9 fatal civilian shooting…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="25 Officer Shootings and 64 Custodial Deaths Mapped Across Cameron County Agencies — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Texas Attorney General oversight filings document 25 geocoded officer-involved shootings across Cameron County between 2015 and 2024 (9 fatal civilian shooting…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "25 Officer Shootings and 64 Custodial Deaths Mapped Across Cameron County Agencies",
+  "description": "Texas Attorney General oversight filings document 25 geocoded officer-involved shootings across Cameron County between 2015 and 2024 (9 fatal civilian shootings, 13 injured civilians, and 3 officers shot by civilians). Brownsville PD accounted for 11 of the 25 shootings (44%, 4 fatal), followed by Harlingen PD (3, 0 fatal), San Benito PD (3, 2 fatal), Cameron County Sheriff's Office (3, 1 fatal), and Cameron County Constables Pct. 5 and Pct. 3 (3 combined, all fatal). Spatially joined to EPA EJScreen v2.32, shooting sites average 55.1% low-income (76th U.S. percentile) and 91.2% people of color — slightly above Cameron County's 52.2% low-income baseline. In the statutory Custodial Death ledger (64 filings from 2005–2025), Cameron County Sheriff's Office accounts for 26 deaths (40.6%, including 20 in county jail and 12 from natural causes/illness), followed by Brownsville PD (17 deaths, 14 in pre-booking police custody and 9 ruled homicides) and Harlingen PD (8 deaths).",
+  "url": "https://956maps.com/questions/officer-shootings-custodial-deaths-ej-tracts/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Public Safety, Policing &amp; 31-Agency Crime</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Public Safety, Policing &amp; 31-Agency Crime</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Where do Cameron County&#39;s 25 geocoded Texas OAG officer-involved shootings (2015–2024) cluster across municipalities and EPA EJScreen block groups, and which agencies account for the 64 statutory custodial deaths since 2005?</p>
+    <h1>25 Officer Shootings and 64 Custodial Deaths Mapped Across Cameron County Agencies</h1>
+    <p class="lead">Texas Attorney General oversight filings document 25 geocoded officer-involved shootings across Cameron County between 2015 and 2024 (9 fatal civilian shootings, 13 injured civilians, and 3 officers shot by civilians). Brownsville PD accounted for 11 of the 25 shootings (44%, 4 fatal), followed by Harlingen PD (3, 0 fatal), San Benito PD (3, 2 fatal), Cameron County Sheriff&#39;s Office (3, 1 fatal), and Cameron County Constables Pct. 5 and Pct. 3 (3 combined, all fatal). Spatially joined to EPA EJScreen v2.32, shooting sites average 55.1% low-income (76th U.S. percentile) and 91.2% people of color — slightly above Cameron County&#39;s 52.2% low-income baseline. In the statutory Custodial Death ledger (64 filings from 2005–2025), Cameron County Sheriff&#39;s Office accounts for 26 deaths (40.6%, including 20 in county jail and 12 from natural causes/illness), followed by Brownsville PD (17 deaths, 14 in pre-booking police custody and 9 ruled homicides) and Harlingen PD (8 deaths).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/officer-shootings-custodial-deaths-ej-tracts/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for tx-oag-cameron-officer-shootings, tx-oag-cameron-custodial-deaths, epa-ejscreen-v232, and cameron-cities-2026. Where do Cameron County&#39;s 25 geocoded Texas OAG officer-involved shootings (2015–2024) cluster across municipalities and EPA EJScreen block groups, and which agencies account for the 64 statutory custodial deaths since 2005? Spatially join tx-oag-cameron-officer-shootings (shoot_type, injured_or_deceased, agency_name, weapon_category, incident_year) to epa-ejscreen-v232 (LOWINCPCT, PEOPCOLORPCT) and cameron-cities-2026 (CITY), and pair by ori / agency_name with tx-oag-cameron-custodial-deaths (manner_of_death, type_of_custody, death_year)." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Officer Shootings (2015–24)</div>
+      <div class="kpi-val">25</div>
+      <div class="kpi-detail">9 fatal civilian, 13 injured civilian, 3 officers shot</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Custodial Deaths (2005–25)</div>
+      <div class="kpi-val">64</div>
+      <div class="kpi-detail">Sheriff 26 (20 jail), Brownsville PD 17 (14 pre-booking), Harlingen 8</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Top OIS Agency</div>
+      <div class="kpi-val">11 / 25</div>
+      <div class="kpi-detail">Brownsville PD (44%, 4 fatal); Constables Pct 3 &amp; 5: 3 of 3 fatal</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">OIS Block-Group Low-Income</div>
+      <div class="kpi-val">55.1%</div>
+      <div class="kpi-detail">76th U.S. pct vs. 52.2% Cameron County baseline</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County Officer-Involved Shootings (2015–2024) Over EPA EJScreen Low-Income Block Groups">
+    <div id="sa-q-map-root" data-question-id="officer-shootings-custodial-deaths-ej-tracts" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County Officer-Involved Shootings (2015–2024) Over EPA EJScreen Low-Income Block Groups</h2>
+          <p class="sa-q-map-sub">Click any shooting marker or block group to inspect agency, outcome, weapon category, and EJScreen low-income share</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Cameron County Law Enforcement Accountability Ledger: Officer Shootings (2015–24) &amp; Custodial Deaths (2005–25)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Agency</th><th class="r">OIS (Fatal)</th><th class="r">Custodial Deaths</th><th class="r">In Jail</th><th class="r">Pre-Booking</th><th class="r">Homicide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Cameron County Sheriff&#39;s Office</td><td class="r">3 (1 fatal)</td><td class="r">26</td><td class="r">20</td><td class="r">5</td><td class="r">4</td>
+          </tr>
+          <tr>
+            <td class="l">Brownsville Police Dept.</td><td class="r">11 (4 fatal)</td><td class="r">17</td><td class="r">3</td><td class="r">14</td><td class="r">9</td>
+          </tr>
+          <tr>
+            <td class="l">Harlingen Police Dept.</td><td class="r">3 (0 fatal)</td><td class="r">8</td><td class="r">4</td><td class="r">3</td><td class="r">1</td>
+          </tr>
+          <tr>
+            <td class="l">San Benito Police Dept.</td><td class="r">3 (2 fatal)</td><td class="r">3</td><td class="r">1</td><td class="r">2</td><td class="r">2</td>
+          </tr>
+          <tr>
+            <td class="l">La Feria Police Dept.</td><td class="r">0</td><td class="r">2</td><td class="r">0</td><td class="r">2</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Cameron Co. Constable Pct. 5</td><td class="r">2 (2 fatal)</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Port Isabel Police Dept.</td><td class="r">0</td><td class="r">2</td><td class="r">2</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Cameron County Constable Precinct 5</td><td class="r">0</td><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Texas Dept. of Public Safety</td><td class="r">1 (0 fatal)</td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Texas Department Of Public Safety</td><td class="r">0</td><td class="r">1</td><td class="r">0</td><td class="r">1</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Milam County Sheriff&#39;s Dept.</td><td class="r">0</td><td class="r">1</td><td class="r">1</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Custodial death filings span 2005–2025 and include natural-cause deaths in county detention alongside pre-booking use-of-force homicides; agency spellings across older and newer OAG filings were normalized by ORI. One of the 64 statutory OAG records (2006 Milam County Sheriff&#39;s Dept.) reflects an OAG city-name match to Cameron, TX (Milam County). All individual names and street addresses are omitted.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/safety-and-emergency/tx-oag-cameron-officer-shootings/collection.json">OAG Officer Shootings</a> <a class="ds-chip" href="/#/safety-and-emergency/tx-oag-cameron-custodial-deaths/collection.json">OAG Custodial Deaths</a> <a class="ds-chip" href="/#/environment-and-water/epa-ejscreen-v232/collection.json">EPA EJScreen v2.32</a> <a class="ds-chip" href="/#/civic-and-boundaries/cameron-cities-2026/collection.json">19 Incorporated Cities</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- Spatially join Texas OAG officer shootings to EPA EJScreen block groups &amp; municipalities
+WITH o AS (SELECT *, geometry AS g FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/tx-oag-cameron-officer-shootings/tx-oag-cameron-officer-shootings.parquet&#39;)),
+e AS (SELECT ID, LOWINCPCT, PEOPCOLORPCT, P_LOWINCPCT, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/epa-ejscreen-v232/epa-ejscreen-v232.parquet&#39;)),
+c AS (SELECT CITY, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/cameron-cities-2026/cameron-cities-2026.parquet&#39;))
+SELECT COALESCE(c.CITY, &#39;Unincorporated&#39;) AS city, o.agency_name, COUNT(*) AS ois,
+       SUM(CASE WHEN o.injured_or_deceased=&#39;Deceased&#39; THEN 1 ELSE 0 END) AS fatal,
+       ROUND(100.0*AVG(e.LOWINCPCT),1) AS avg_lowinc_pct
+FROM o LEFT JOIN e ON ST_Intersects(e.geometry, o.g) LEFT JOIN c ON ST_Intersects(c.geometry, o.g)
+GROUP BY 1, 2 ORDER BY ois DESC;">Copy SQL</button>
+      </div>
+      <pre><code>-- Spatially join Texas OAG officer shootings to EPA EJScreen block groups &amp; municipalities
+WITH o AS (SELECT *, geometry AS g FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/tx-oag-cameron-officer-shootings/tx-oag-cameron-officer-shootings.parquet&#39;)),
+e AS (SELECT ID, LOWINCPCT, PEOPCOLORPCT, P_LOWINCPCT, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/epa-ejscreen-v232/epa-ejscreen-v232.parquet&#39;)),
+c AS (SELECT CITY, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/cameron-cities-2026/cameron-cities-2026.parquet&#39;))
+SELECT COALESCE(c.CITY, &#39;Unincorporated&#39;) AS city, o.agency_name, COUNT(*) AS ois,
+       SUM(CASE WHEN o.injured_or_deceased=&#39;Deceased&#39; THEN 1 ELSE 0 END) AS fatal,
+       ROUND(100.0*AVG(e.LOWINCPCT),1) AS avg_lowinc_pct
+FROM o LEFT JOIN e ON ST_Intersects(e.geometry, o.g) LEFT JOIN c ON ST_Intersects(c.geometry, o.g)
+GROUP BY 1, 2 ORDER BY ois DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Public Safety, Policing &amp; 31-Agency Crime Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/cameron-speed-traps-stops-vs-index-crime/">
+        <span class="item-title">Why tiny Los Fresnos and Port Isabel rival Brownsville in traffic stops</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Why did Los Fresnos (pop. 8,667) log 11,636 TCOLE traffic stops and Port Isabel (pop. 5,259) log 7,658 in 2025 — rivaling Harlingen and Brownsville — and how do stops per resident and stops per Index crime compare across all 19 Cameron cities?</span>
+      </a></li>
+      <li><a href="/questions/nibrs-clearance-and-staffing-across-31-agencies/">
+        <span class="item-title">Do better-staffed Cameron police departments actually arrest more suspects?</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across all 31 Cameron County law enforcement agencies from 2018 to 2025 (160,890 NIBRS incidents and 45,361 arrests), do departments with more sworn officers per 1,000 residents achieve higher arrest-to-incident ratios for violent vs. property offenses?</span>
+      </a></li>
+      <li><a href="/questions/criminal-court-backlog-vs-dps-statutes/">
+        <span class="item-title">Following cases from street arrest to Cameron&#39;s District &amp; County dockets</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Is Cameron County&#39;s felony and misdemeanor criminal court backlog growing because of rising arrests, slower judicial dispositions, or specific Texas Penal Code charges piling up since 2018?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

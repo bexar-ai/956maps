@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>95% of Brownsville&#39;s Resaca Segments Remain Undredged While E. Coli Tops 2,419 MPN Near 1,123 Flood-Prone Buildings — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Across Brownsville&#39;s 240 mapped resaca segments spanning 2,604.2 water acres, only 12 segments—all inside downtown&#39;s Town Resaca (87.1 acres)—carry BPUB dredgi…">
+  <link rel="canonical" href="https://956maps.com/questions/brownsville-resacas-dredging-water-quality-flood/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/brownsville-resacas-dredging-water-quality-flood/">
+  <meta property="og:title" content="95% of Brownsville&#39;s Resaca Segments Remain Undredged While E. Coli Tops 2,419 MPN Near 1,123 Flood-Prone Buildings — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Across Brownsville&#39;s 240 mapped resaca segments spanning 2,604.2 water acres, only 12 segments—all inside downtown&#39;s Town Resaca (87.1 acres)—carry BPUB dredgi…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="95% of Brownsville&#39;s Resaca Segments Remain Undredged While E. Coli Tops 2,419 MPN Near 1,123 Flood-Prone Buildings — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Across Brownsville&#39;s 240 mapped resaca segments spanning 2,604.2 water acres, only 12 segments—all inside downtown&#39;s Town Resaca (87.1 acres)—carry BPUB dredgi…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "95% of Brownsville's Resaca Segments Remain Undredged While E. Coli Tops 2,419 MPN Near 1,123 Flood-Prone Buildings",
+  "description": "Across Brownsville's 240 mapped resaca segments spanning 2,604.2 water acres, only 12 segments—all inside downtown's Town Resaca (87.1 acres)—carry BPUB dredging records; 100% of Resaca De La Guerra (66 segments, 590.4 acres), Resaca Del Rancho Viejo (76 segments, 1,520.4 acres), and 77 unnamed secondary resacas remain undredged. Within 300 meters of the resaca network sit 33,372 municipal building footprints, including 1,123 structures directly inside Brownsville's high-risk EBFE 100-year flood polygons (17.4% of the city's 6,440 EBFE-flooded buildings). Restoration need peaks in two distinct hotspots: unnamed neighborhood resacas (881 EBFE-flooded buildings within 300 m, 0 dredged) and Resaca De La Guerra (360 EBFE-flooded buildings, 0 dredged, mean E. coli 208.6 MPN/100mL across 4 stations). Meanwhile, Town Resaca—even with 12 dredged segments—records the worst bacteria counts in BPUB's 2016–2018 lab archive: 183 of 247 samples (74.1%) exceeded Texas's 126 MPN/100mL recreation limit, led by Gladys Porter Zoo (23 of 24 measured samples maxed out the lab scale at >2,419.6 MPN), Duckhead (1,400.1 MPN mean), Old City Cemetery (909.6 MPN), Dean Porter Park (870.3 MPN), and Resaca Boulevard (highest mean turbidity at 151.3 NTU, peaking at 490 NTU).",
+  "url": "https://956maps.com/questions/brownsville-resacas-dredging-water-quality-flood/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Hurricanes, Storm Surge, Levees &amp; Resacas</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Hurricanes, Storm Surge, Levees &amp; Resacas</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Which Brownsville resaca segments combine undredged status, elevated BPUB E. coli or turbidity readings, and dense clusters of municipal building footprints inside Brownsville&#39;s high-resolution EBFE flood-risk polygons?</p>
+    <h1>95% of Brownsville&#39;s Resaca Segments Remain Undredged While E. Coli Tops 2,419 MPN Near 1,123 Flood-Prone Buildings</h1>
+    <p class="lead">Across Brownsville&#39;s 240 mapped resaca segments spanning 2,604.2 water acres, only 12 segments—all inside downtown&#39;s Town Resaca (87.1 acres)—carry BPUB dredging records; 100% of Resaca De La Guerra (66 segments, 590.4 acres), Resaca Del Rancho Viejo (76 segments, 1,520.4 acres), and 77 unnamed secondary resacas remain undredged. Within 300 meters of the resaca network sit 33,372 municipal building footprints, including 1,123 structures directly inside Brownsville&#39;s high-risk EBFE 100-year flood polygons (17.4% of the city&#39;s 6,440 EBFE-flooded buildings). Restoration need peaks in two distinct hotspots: unnamed neighborhood resacas (881 EBFE-flooded buildings within 300 m, 0 dredged) and Resaca De La Guerra (360 EBFE-flooded buildings, 0 dredged, mean E. coli 208.6 MPN/100mL across 4 stations). Meanwhile, Town Resaca—even with 12 dredged segments—records the worst bacteria counts in BPUB&#39;s 2016–2018 lab archive: 183 of 247 samples (74.1%) exceeded Texas&#39;s 126 MPN/100mL recreation limit, led by Gladys Porter Zoo (23 of 24 measured samples maxed out the lab scale at &gt;2,419.6 MPN), Duckhead (1,400.1 MPN mean), Old City Cemetery (909.6 MPN), Dean Porter Park (870.3 MPN), and Resaca Boulevard (highest mean turbidity at 151.3 NTU, peaking at 490 NTU).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/brownsville-resacas-dredging-water-quality-flood/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for bpub-resaca-systems, bpub-resaca-water-quality, cob-ebfe-flood-risk, and cob-building-footprints. Which Brownsville resaca segments combine undredged status, elevated BPUB E. coli or turbidity readings, and dense clusters of municipal building footprints inside Brownsville&#39;s high-resolution EBFE flood-risk polygons? Group bpub-resaca-systems by NAME, DREDGED_Q, and RW_Supply; join bpub-resaca-water-quality (Site_Name, E_Coli__MP, Turbidity, DO, Chlorophyl) spatially within 100m, and count cob-building-footprints overlapping cob-ebfe-flood-risk (sfha_tf, est_risk, depth) within 300m of each resaca system." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Undredged Resaca Segments</div>
+      <div class="kpi-val">228 / 240</div>
+      <div class="kpi-detail">95.0% undredged; all 12 BPUB-dredged segments are in Town Resaca</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">EBFE Flood Bldgs &lt;300 m</div>
+      <div class="kpi-val">1,123</div>
+      <div class="kpi-detail">Out of 33,372 buildings within 300 m of resacas (17.4% of citywide EBFE risk)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">E. Coli &gt;126 MPN Limit</div>
+      <div class="kpi-val">183 / 247</div>
+      <div class="kpi-detail">74.1% of 2016–2018 BPUB samples exceeded TCEQ contact standard</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Peak E. Coli &amp; Turbidity</div>
+      <div class="kpi-val">&gt;2,419 MPN</div>
+      <div class="kpi-detail">Gladys Porter Zoo maxed scale in 23/24 tests; Resaca Blvd averaged 151.3 NTU</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Brownsville Resaca Dredging Status, BPUB E. Coli Hotspots &amp; EBFE High Flood Risk">
+    <div id="sa-q-map-root" data-question-id="brownsville-resacas-dredging-water-quality-flood" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Brownsville Resaca Dredging Status, BPUB E. Coli Hotspots &amp; EBFE High Flood Risk</h2>
+          <p class="sa-q-map-sub">Click any resaca segment, water-quality station, or EBFE flood polygon to inspect dredging history, bacteria levels, and flood risk.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Brownsville Resaca Systems (Dredging &amp; EBFE Flood Exposure) and Top BPUB Water-Quality Hotspots</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Resaca System / WQ Site</th><th class="l">Dredge / Exceedance Status</th><th class="r">EBFE Bldgs (&lt;300 m) / Chl-a</th><th class="r">Mean E. Coli</th><th class="r">Mean Turbidity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">System: Unnamed / Secondary Resacas</td><td class="l">0/77 dredged (77 undredged)</td><td class="r">881 / 12,866</td><td class="r">879.9 MPN</td><td class="r">57.2 NTU</td>
+          </tr>
+          <tr>
+            <td class="l">System: Resaca De La Guerra Resaca</td><td class="l">0/66 dredged (66 undredged)</td><td class="r">360 / 11,472</td><td class="r">208.6 MPN</td><td class="r">66.9 NTU</td>
+          </tr>
+          <tr>
+            <td class="l">System: Town Resaca</td><td class="l">12/21 dredged (9 undredged)</td><td class="r">267 / 2,910</td><td class="r">1,209.7 MPN</td><td class="r">77.8 NTU</td>
+          </tr>
+          <tr>
+            <td class="l">System: Resaca Del Rancho Viejo Resaca</td><td class="l">0/76 dredged (76 undredged)</td><td class="r">210 / 9,805</td><td class="r">Unmonitored</td><td class="r">Unmonitored</td>
+          </tr>
+          <tr>
+            <td class="l">WQ Site: Gladys Porter Zoo</td><td class="l">24/25 &gt;126 MPN (23 at &gt;2419)</td><td class="r">Chl-a 55.2 ug/L</td><td class="r">2,401.5 MPN</td><td class="r">28.6 NTU (max 83)</td>
+          </tr>
+          <tr>
+            <td class="l">WQ Site: Duckhead</td><td class="l">24/25 &gt;126 MPN (4 at &gt;2419)</td><td class="r">Chl-a 37.7 ug/L</td><td class="r">1,400.1 MPN</td><td class="r">75.8 NTU (max 159)</td>
+          </tr>
+          <tr>
+            <td class="l">WQ Site: Old City Cemetery</td><td class="l">24/25 &gt;126 MPN (2 at &gt;2419)</td><td class="r">Chl-a 62.3 ug/L</td><td class="r">909.6 MPN</td><td class="r">81.4 NTU (max 190)</td>
+          </tr>
+          <tr>
+            <td class="l">WQ Site: Dean Porter Park</td><td class="l">24/25 &gt;126 MPN (2 at &gt;2419)</td><td class="r">Chl-a 74.4 ug/L</td><td class="r">870.3 MPN</td><td class="r">51.8 NTU (max 104)</td>
+          </tr>
+          <tr>
+            <td class="l">WQ Site: Resaca Boulevard</td><td class="l">21/25 &gt;126 MPN (2 at &gt;2419)</td><td class="r">Chl-a 50.2 ug/L</td><td class="r">522.2 MPN</td><td class="r">151.3 NTU (max 490)</td>
+          </tr>
+          <tr>
+            <td class="l">WQ Site: Resaca Cortada</td><td class="l">19/25 &gt;126 MPN (1 at &gt;2419)</td><td class="r">Chl-a 49.0 ug/L</td><td class="r">380.6 MPN</td><td class="r">38.6 NTU (max 59)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> In BPUB&#39;s 2016–2018 water-quality shapefile, the E_Coli__MP column holds shifted nutrient values (&lt;0.29–0.66 mg/L) while E_Coli___1 holds the actual IDEXX Colilert-18 E. coli MPN/100mL readings (upper quantification limit &gt;2,419.6 MPN, treated as 2,419.6 for conservative means). Resaca Del Rancho Viejo has zero BPUB water-quality monitoring stations inside 150 m in this 2016–2018 archive; map EBFE flood layer shows the largest 25 high-risk flood pockets clipped to 300 m of resacas while totals cover all 98,209 footprints.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-and-water/bpub-resaca-systems/collection.json">BPUB Resaca Systems</a> <a class="ds-chip" href="/#/environment-and-water/bpub-resaca-water-quality/collection.json">BPUB Resaca Water Quality</a> <a class="ds-chip" href="/#/environment-and-water/cob-ebfe-flood-risk/collection.json">Brownsville EBFE Flood</a> <a class="ds-chip" href="/#/parcels-and-property/cob-building-footprints/collection.json">Brownsville Buildings</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH r_buf AS (
+  SELECT coalesce(NULLIF(trim(NAME), &#39;&#39;), &#39;Unnamed Resaca&#39;) AS resaca_system,
+         count(*) AS segments,
+         sum(CASE WHEN DREDGED_Q IS NOT NULL THEN 1 ELSE 0 END) AS dredged,
+         ST_Buffer(ST_Union_Agg(ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true)), 300) AS buf300
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/bpub-resaca-systems/bpub-resaca-systems.parquet&#39;)
+  GROUP BY 1
+),
+ebfe_h AS (
+  SELECT ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/cob-ebfe-flood-risk/cob-ebfe-flood-risk.parquet&#39;) WHERE sfha_tf = &#39;T&#39;
+),
+b AS (
+  SELECT objectid, ST_Transform(ST_Centroid(geometry), &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/cob-building-footprints/cob-building-footprints.parquet&#39;)
+)
+SELECT r.resaca_system, r.segments, r.dredged,
+       count(DISTINCT b.objectid) AS bldgs_300m
+FROM r_buf r
+JOIN b ON ST_Intersects(b.g, r.buf300)
+JOIN ebfe_h e ON ST_Intersects(b.g, e.g)
+GROUP BY 1, 2, 3
+ORDER BY bldgs_300m DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH r_buf AS (
+  SELECT coalesce(NULLIF(trim(NAME), &#39;&#39;), &#39;Unnamed Resaca&#39;) AS resaca_system,
+         count(*) AS segments,
+         sum(CASE WHEN DREDGED_Q IS NOT NULL THEN 1 ELSE 0 END) AS dredged,
+         ST_Buffer(ST_Union_Agg(ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true)), 300) AS buf300
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/bpub-resaca-systems/bpub-resaca-systems.parquet&#39;)
+  GROUP BY 1
+),
+ebfe_h AS (
+  SELECT ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/cob-ebfe-flood-risk/cob-ebfe-flood-risk.parquet&#39;) WHERE sfha_tf = &#39;T&#39;
+),
+b AS (
+  SELECT objectid, ST_Transform(ST_Centroid(geometry), &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/cob-building-footprints/cob-building-footprints.parquet&#39;)
+)
+SELECT r.resaca_system, r.segments, r.dredged,
+       count(DISTINCT b.objectid) AS bldgs_300m
+FROM r_buf r
+JOIN b ON ST_Intersects(b.g, r.buf300)
+JOIN ebfe_h e ON ST_Intersects(b.g, e.g)
+GROUP BY 1, 2, 3
+ORDER BY bldgs_300m DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Hurricanes, Storm Surge, Levees &amp; Resacas Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/cat1-cat3-cat5-surge-coastal-cities-billions/">
+        <span class="item-title">How coastal Cameron disappears from Category 1 to Category 5</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across South Padre Island, Port Isabel, Laguna Vista, Bayview, and Starbase, how many buildings and how many billions in 2026 CCAD appraised value get inundated under NOAA SLOSH Category 1, 3, and 5 hurricane storm surge?</span>
+      </a></li>
+      <li><a href="/questions/usibwc-levees-546k-people-behind-the-wall/">
+        <span class="item-title">Mapping the low ground protected by USIBWC&#39;s Rio Grande levees</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Behind the three FEMA-accredited USIBWC Lower Rio Grande flood-control levees shielding 546,740 people and 190,000 structures, how many Cameron County buildings sit on low-lying 5m LiDAR ground right behind the levee wall vs. inside unprotected FEMA floodways?</span>
+      </a></li>
+      <li><a href="/questions/spi-tirz-real-estate-boom-inside-ve-zones/">
+        <span class="item-title">A decade of South Padre Island value gains inside wave-action zones</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much did 2014–2024 market values surge across South Padre Island&#39;s 277 TIRZ redevelopment parcels sitting directly inside FEMA coastal wave-action Zone VE and NOAA +3 ft to +6 ft sea-level-rise inundation zones?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

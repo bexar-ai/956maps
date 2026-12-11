@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highway-Corridor Towns Pull Over Drivers at Up to 18x Brownsville&#39;s Per-Capita Rate — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Across 40 Cameron County law-enforcement agencies that filed 81,136 TCOLE racial-profiling traffic stops in 2025, enforcement intensity splits sharply between…">
+  <link rel="canonical" href="https://956maps.com/questions/cameron-speed-traps-stops-vs-index-crime/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/cameron-speed-traps-stops-vs-index-crime/">
+  <meta property="og:title" content="Highway-Corridor Towns Pull Over Drivers at Up to 18x Brownsville&#39;s Per-Capita Rate — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Across 40 Cameron County law-enforcement agencies that filed 81,136 TCOLE racial-profiling traffic stops in 2025, enforcement intensity splits sharply between…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Highway-Corridor Towns Pull Over Drivers at Up to 18x Brownsville&#39;s Per-Capita Rate — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Across 40 Cameron County law-enforcement agencies that filed 81,136 TCOLE racial-profiling traffic stops in 2025, enforcement intensity splits sharply between…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Highway-Corridor Towns Pull Over Drivers at Up to 18x Brownsville's Per-Capita Rate",
+  "description": "Across 40 Cameron County law-enforcement agencies that filed 81,136 TCOLE racial-profiling traffic stops in 2025, enforcement intensity splits sharply between small highway-corridor municipalities and major cities. Los Fresnos (pop. 8,667 along SH 100) logged 11,636 stops — exceeding Harlingen's 11,241 stops despite having one-eighth the population, averaging 1.34 stops per resident, 60.0 stops per Index crime, and 431 stops per sworn officer. Port Isabel (pop. 5,259) led the county at 1.46 stops per resident (7,658 stops; 56.3 per Index crime; 425/officer), matched by South Padre Island (1.34/resident; 2,773 stops), while Indian Lake (0.94), Combes (0.88; 80.5 stops/crime), Laguna Vista (0.73; 216.5 stops/crime across just 13 Index crimes), and Palm Valley (0.73; 162.0 stops/crime) also ran heavily traffic-focused patrols. By contrast, Brownsville logged 0.08 stops/resident (15,404 stops; 4.1 per crime), Harlingen 0.16 (6.1 per crime), and the Cameron County Sheriff's Office just 0.02 (1,605 stops; 1.5 per crime).",
+  "url": "https://956maps.com/questions/cameron-speed-traps-stops-vs-index-crime/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Public Safety, Policing &amp; 31-Agency Crime</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Public Safety, Policing &amp; 31-Agency Crime</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Why did Los Fresnos (pop. 8,667) log 11,636 TCOLE traffic stops and Port Isabel (pop. 5,259) log 7,658 in 2025 — rivaling Harlingen and Brownsville — and how do stops per resident and stops per Index crime compare across all 19 Cameron cities?</p>
+    <h1>Highway-Corridor Towns Pull Over Drivers at Up to 18x Brownsville&#39;s Per-Capita Rate</h1>
+    <p class="lead">Across 40 Cameron County law-enforcement agencies that filed 81,136 TCOLE racial-profiling traffic stops in 2025, enforcement intensity splits sharply between small highway-corridor municipalities and major cities. Los Fresnos (pop. 8,667 along SH 100) logged 11,636 stops — exceeding Harlingen&#39;s 11,241 stops despite having one-eighth the population, averaging 1.34 stops per resident, 60.0 stops per Index crime, and 431 stops per sworn officer. Port Isabel (pop. 5,259) led the county at 1.46 stops per resident (7,658 stops; 56.3 per Index crime; 425/officer), matched by South Padre Island (1.34/resident; 2,773 stops), while Indian Lake (0.94), Combes (0.88; 80.5 stops/crime), Laguna Vista (0.73; 216.5 stops/crime across just 13 Index crimes), and Palm Valley (0.73; 162.0 stops/crime) also ran heavily traffic-focused patrols. By contrast, Brownsville logged 0.08 stops/resident (15,404 stops; 4.1 per crime), Harlingen 0.16 (6.1 per crime), and the Cameron County Sheriff&#39;s Office just 0.02 (1,605 stops; 1.5 per crime).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/cameron-speed-traps-stops-vs-index-crime/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for tcole-cameron-traffic-stops, cameron-municipal-crime-rates-2025, fbi-cameron-police-staffing, and cameron-cities-2026. Why did Los Fresnos (pop. 8,667) log 11,636 TCOLE traffic stops and Port Isabel (pop. 5,259) log 7,658 in 2025 — rivaling Harlingen and Brownsville — and how do stops per resident and stops per Index crime compare across all 19 Cameron cities? Filter tcole-cameron-traffic-stops to year = 2025 (ori, agency_name, total_stops, race_hispanic_latino, race_white), join on ori to cameron-municipal-crime-rates-2025 (municipality, population, offenses, rate_per_100k, violent_offenses) and latest officer_ct from fbi-cameron-police-staffing, then map stops-per-resident and stops-per-Index-crime on cameron-cities-2026." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">2025 Countywide Stops</div>
+      <div class="kpi-val">81,136</div>
+      <div class="kpi-detail">Across 40 reporting Cameron County agencies</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Highest Stops / Resident</div>
+      <div class="kpi-val">1.46 / res</div>
+      <div class="kpi-detail">Port Isabel (7,658 stops); Los Fresnos &amp; SPI tied at 1.34</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Top Stops / Sworn Officer</div>
+      <div class="kpi-val">431 / off</div>
+      <div class="kpi-detail">Los Fresnos (27 sworn) &amp; Port Isabel (425) vs. Brownsville (74)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Peak Stops / Index Crime</div>
+      <div class="kpi-val">216.5x</div>
+      <div class="kpi-detail">Laguna Vista (2,814 stops vs. 13 crimes); Palm Valley 162.0x</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="2025 Traffic Stops per Resident Across Cameron County Municipalities">
+    <div id="sa-q-map-root" data-question-id="cameron-speed-traps-stops-vs-index-crime" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">2025 Traffic Stops per Resident Across Cameron County Municipalities</h2>
+          <p class="sa-q-map-sub">Click any city or unincorporated Cameron County to compare TCOLE traffic stops, Index crimes, and stops per officer</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">2025 Traffic Stops vs. Index Crime &amp; Officer Staffing Across Cameron County Jurisdictions</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Jurisdiction</th><th class="r">Population</th><th class="r">2025 Stops</th><th class="r">Stops / Res.</th><th class="r">Index Crimes</th><th class="r">Stops / Crime</th><th class="r">Stops / Off.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Port Isabel</td><td class="r">5,259</td><td class="r">7,658</td><td class="r">1.46</td><td class="r">136</td><td class="r">56.3x</td><td class="r">425</td>
+          </tr>
+          <tr>
+            <td class="l">Los Fresnos</td><td class="r">8,667</td><td class="r">11,636</td><td class="r">1.34</td><td class="r">194</td><td class="r">60.0x</td><td class="r">431</td>
+          </tr>
+          <tr>
+            <td class="l">South Padre Island</td><td class="r">2,077</td><td class="r">2,773</td><td class="r">1.34</td><td class="r">259</td><td class="r">10.7x</td><td class="r">99</td>
+          </tr>
+          <tr>
+            <td class="l">Indian Lake</td><td class="r">900</td><td class="r">847</td><td class="r">0.94</td><td class="r">0</td><td class="r">—</td><td class="r">424</td>
+          </tr>
+          <tr>
+            <td class="l">Combes</td><td class="r">3,287</td><td class="r">2,899</td><td class="r">0.88</td><td class="r">36</td><td class="r">80.5x</td><td class="r">290</td>
+          </tr>
+          <tr>
+            <td class="l">Palm Valley</td><td class="r">1,340</td><td class="r">972</td><td class="r">0.73</td><td class="r">6</td><td class="r">162.0x</td><td class="r">324</td>
+          </tr>
+          <tr>
+            <td class="l">Laguna Vista</td><td class="r">3,857</td><td class="r">2,814</td><td class="r">0.73</td><td class="r">13</td><td class="r">216.5x</td><td class="r">352</td>
+          </tr>
+          <tr>
+            <td class="l">La Feria</td><td class="r">7,079</td><td class="r">4,473</td><td class="r">0.63</td><td class="r">139</td><td class="r">32.2x</td><td class="r">320</td>
+          </tr>
+          <tr>
+            <td class="l">Los Indios</td><td class="r">1,008</td><td class="r">484</td><td class="r">0.48</td><td class="r">N/R</td><td class="r">—</td><td class="r">242</td>
+          </tr>
+          <tr>
+            <td class="l">San Benito</td><td class="r">24,680</td><td class="r">7,900</td><td class="r">0.32</td><td class="r">670</td><td class="r">11.8x</td><td class="r">176</td>
+          </tr>
+          <tr>
+            <td class="l">Rancho Viejo</td><td class="r">2,871</td><td class="r">732</td><td class="r">0.25</td><td class="r">8</td><td class="r">91.5x</td><td class="r">92</td>
+          </tr>
+          <tr>
+            <td class="l">Santa Rosa</td><td class="r">2,450</td><td class="r">582</td><td class="r">0.24</td><td class="r">N/R</td><td class="r">—</td><td class="r">116</td>
+          </tr>
+          <tr>
+            <td class="l">Harlingen</td><td class="r">72,282</td><td class="r">11,241</td><td class="r">0.16</td><td class="r">1,831</td><td class="r">6.1x</td><td class="r">80</td>
+          </tr>
+          <tr>
+            <td class="l">Primera</td><td class="r">5,493</td><td class="r">726</td><td class="r">0.13</td><td class="r">41</td><td class="r">17.7x</td><td class="r">73</td>
+          </tr>
+          <tr>
+            <td class="l">Rio Hondo</td><td class="r">2,389</td><td class="r">307</td><td class="r">0.13</td><td class="r">29</td><td class="r">10.6x</td><td class="r">51</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Stops per resident divide total traffic stops (including non-resident commuters, beach tourists on SH 100/SPI, and I-69E highway traffic) by permanent resident population, which naturally inflates rates in gateway corridor towns. Non-municipal agencies (Cameron County Constables, Park Rangers, ISD police, UTRGV) account for the balance of 81,136 countywide stops. Santa Rosa, Los Indios, Starbase, Bayview, and Rangerville had no separate 2025 DPS municipal Index tally.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/safety-and-emergency/tcole-cameron-traffic-stops/collection.json">TCOLE Traffic Stops</a> <a class="ds-chip" href="/#/safety-and-emergency/cameron-municipal-crime-rates-2025/collection.json">2025 Municipal Crime Rates</a> <a class="ds-chip" href="/#/safety-and-emergency/fbi-cameron-police-staffing/collection.json">FBI Police Staffing</a> <a class="ds-chip" href="/#/civic-and-boundaries/cameron-cities-2026/collection.json">19 Incorporated Cities</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- 2025 TCOLE traffic stops vs DPS Index crime &amp; FBI staffing by Cameron jurisdiction
+WITH stops AS (SELECT ori, total_stops FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/tcole-cameron-traffic-stops/tcole-cameron-traffic-stops.parquet&#39;) WHERE year = 2025),
+st AS (SELECT ori, officer_ct FROM (SELECT ori, officer_ct, ROW_NUMBER() OVER (PARTITION BY ori ORDER BY data_year DESC) AS rn FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/fbi-cameron-police-staffing/fbi-cameron-police-staffing.parquet&#39;) WHERE officer_ct &gt; 0) WHERE rn = 1)
+SELECT cr.municipality, cr.population, COALESCE(s.total_stops,0) AS stops,
+       ROUND(COALESCE(s.total_stops,0)/NULLIF(cr.population,0), 2) AS stops_per_res,
+       cr.offenses, ROUND(COALESCE(s.total_stops,0)/NULLIF(cr.offenses,0), 1) AS stops_per_crime,
+       st.officer_ct, ROUND(COALESCE(s.total_stops,0)/NULLIF(st.officer_ct,0), 1) AS stops_per_off
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/cameron-municipal-crime-rates-2025/cameron-municipal-crime-rates-2025.parquet&#39;) cr
+LEFT JOIN stops s USING (ori) LEFT JOIN st USING (ori)
+ORDER BY stops_per_res DESC;">Copy SQL</button>
+      </div>
+      <pre><code>-- 2025 TCOLE traffic stops vs DPS Index crime &amp; FBI staffing by Cameron jurisdiction
+WITH stops AS (SELECT ori, total_stops FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/tcole-cameron-traffic-stops/tcole-cameron-traffic-stops.parquet&#39;) WHERE year = 2025),
+st AS (SELECT ori, officer_ct FROM (SELECT ori, officer_ct, ROW_NUMBER() OVER (PARTITION BY ori ORDER BY data_year DESC) AS rn FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/fbi-cameron-police-staffing/fbi-cameron-police-staffing.parquet&#39;) WHERE officer_ct &gt; 0) WHERE rn = 1)
+SELECT cr.municipality, cr.population, COALESCE(s.total_stops,0) AS stops,
+       ROUND(COALESCE(s.total_stops,0)/NULLIF(cr.population,0), 2) AS stops_per_res,
+       cr.offenses, ROUND(COALESCE(s.total_stops,0)/NULLIF(cr.offenses,0), 1) AS stops_per_crime,
+       st.officer_ct, ROUND(COALESCE(s.total_stops,0)/NULLIF(st.officer_ct,0), 1) AS stops_per_off
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/cameron-municipal-crime-rates-2025/cameron-municipal-crime-rates-2025.parquet&#39;) cr
+LEFT JOIN stops s USING (ori) LEFT JOIN st USING (ori)
+ORDER BY stops_per_res DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Public Safety, Policing &amp; 31-Agency Crime Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/nibrs-clearance-and-staffing-across-31-agencies/">
+        <span class="item-title">Do better-staffed Cameron police departments actually arrest more suspects?</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across all 31 Cameron County law enforcement agencies from 2018 to 2025 (160,890 NIBRS incidents and 45,361 arrests), do departments with more sworn officers per 1,000 residents achieve higher arrest-to-incident ratios for violent vs. property offenses?</span>
+      </a></li>
+      <li><a href="/questions/officer-shootings-custodial-deaths-ej-tracts/">
+        <span class="item-title">Mapping a decade of Texas OAG police-accountability filings in the 956</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Cameron County&#39;s 25 geocoded Texas OAG officer-involved shootings (2015–2024) cluster across municipalities and EPA EJScreen block groups, and which agencies account for the 64 statutory custodial deaths since 2005?</span>
+      </a></li>
+      <li><a href="/questions/criminal-court-backlog-vs-dps-statutes/">
+        <span class="item-title">Following cases from street arrest to Cameron&#39;s District &amp; County dockets</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Is Cameron County&#39;s felony and misdemeanor criminal court backlog growing because of rising arrests, slower judicial dispositions, or specific Texas Penal Code charges piling up since 2018?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

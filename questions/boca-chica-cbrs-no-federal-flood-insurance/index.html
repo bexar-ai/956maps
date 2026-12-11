@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$74.72M in Coastal Cameron Property Sits Where Federal Flood Insurance Is Prohibited — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Under the federal Coastal Barrier Resources Act, new structures inside Coastal Barrier Resources System (CBRS) units are ineligible for National Flood Insuranc…">
+  <link rel="canonical" href="https://956maps.com/questions/boca-chica-cbrs-no-federal-flood-insurance/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/boca-chica-cbrs-no-federal-flood-insurance/">
+  <meta property="og:title" content="$74.72M in Coastal Cameron Property Sits Where Federal Flood Insurance Is Prohibited — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Under the federal Coastal Barrier Resources Act, new structures inside Coastal Barrier Resources System (CBRS) units are ineligible for National Flood Insuranc…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$74.72M in Coastal Cameron Property Sits Where Federal Flood Insurance Is Prohibited — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Under the federal Coastal Barrier Resources Act, new structures inside Coastal Barrier Resources System (CBRS) units are ineligible for National Flood Insuranc…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "$74.72M in Coastal Cameron Property Sits Where Federal Flood Insurance Is Prohibited",
+  "description": "Under the federal Coastal Barrier Resources Act, new structures inside Coastal Barrier Resources System (CBRS) units are ineligible for National Flood Insurance Program (NFIP) coverage. Across Cameron County's five CBRS units covering 100,244 acres of barrier islands and tidal flats, 1,256 deduplicated 2026 CCAD parcels totaling $74.72M fall inside the exclusion boundary: $30.02M across 1,206 parcels in full System Units (T11 South Padre Island at $15.55M and T12 Boca Chica at $14.47M, which overlaps 128.0 acres of the City of Starbase including the 53-acre Starbase Launch Site plat) plus $44.70M in Otherwise Protected Areas—dominated by TX-22P Andy Bowie on South Padre Island (8 parcels worth $44.42M and 23 buildings totaling 242,943 sq ft). Cross-checking FEMA USA Structures against 60cm NAIP 2024 aerial imagery (21,601×26,810 px at 0.67 m resolution) shows 23 verified beachfront/park structures in TX-22P, while most of the 89 automated ORNL polygons in T12 (2,579,584 sq ft) fall on unimproved Boca Chica salt flats and tidal sandbars with $0 CCAD improvement value.",
+  "url": "https://956maps.com/questions/boca-chica-cbrs-no-federal-flood-insurance/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Starbase TX, SpaceX &amp; Aerospace</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Starbase TX, SpaceX &amp; Aerospace</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">How many building footprints and 2026 appraised parcels across Boca Chica, Starbase, and northern South Padre Island sit inside federal Coastal Barrier Resources System (CBRS) units where federal flood insurance is prohibited, as seen in 60cm NAIP 2024 imagery?</p>
+    <h1>$74.72M in Coastal Cameron Property Sits Where Federal Flood Insurance Is Prohibited</h1>
+    <p class="lead">Under the federal Coastal Barrier Resources Act, new structures inside Coastal Barrier Resources System (CBRS) units are ineligible for National Flood Insurance Program (NFIP) coverage. Across Cameron County&#39;s five CBRS units covering 100,244 acres of barrier islands and tidal flats, 1,256 deduplicated 2026 CCAD parcels totaling $74.72M fall inside the exclusion boundary: $30.02M across 1,206 parcels in full System Units (T11 South Padre Island at $15.55M and T12 Boca Chica at $14.47M, which overlaps 128.0 acres of the City of Starbase including the 53-acre Starbase Launch Site plat) plus $44.70M in Otherwise Protected Areas—dominated by TX-22P Andy Bowie on South Padre Island (8 parcels worth $44.42M and 23 buildings totaling 242,943 sq ft). Cross-checking FEMA USA Structures against 60cm NAIP 2024 aerial imagery (21,601×26,810 px at 0.67 m resolution) shows 23 verified beachfront/park structures in TX-22P, while most of the 89 automated ORNL polygons in T12 (2,579,584 sq ft) fall on unimproved Boca Chica salt flats and tidal sandbars with $0 CCAD improvement value.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/boca-chica-cbrs-no-federal-flood-insurance/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for usfws-cbrs-units, usa-structures-buildings, cameron-cad-parcels-2026, and naip-starbase-boca-chica-2024. How many building footprints and 2026 appraised parcels across Boca Chica, Starbase, and northern South Padre Island sit inside federal Coastal Barrier Resources System (CBRS) units where federal flood insurance is prohibited, as seen in 60cm NAIP 2024 imagery? Spatially join usa-structures-buildings (OCC_CLS, SQFEET) and cameron-cad-parcels-2026 (market, appraised, proptype) inside usfws-cbrs-units grouped by Unit, Name, and Unit_Type (System Unit vs. OPA), using naip-starbase-boca-chica-2024 (EPSG:3857) as the 60cm visual verification basemap." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">2026 Value in CBRS Zones</div>
+      <div class="kpi-val">$74.72M</div>
+      <div class="kpi-detail">1,256 unique CCAD parcels across 5 units (100,244 ac)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Highest-Value Unit (TX-22P)</div>
+      <div class="kpi-val">$44.42M</div>
+      <div class="kpi-detail">Andy Bowie OPA (SPI): 8 parcels, 23 buildings (242,943 sq ft)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">System Units (T11 + T12)</div>
+      <div class="kpi-val">$30.02M</div>
+      <div class="kpi-detail">T11 SPI $15.55M (749 parcels) + T12 Boca Chica $14.47M (457 parcels)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Starbase CBRS Overlap</div>
+      <div class="kpi-val">128.0 ac</div>
+      <div class="kpi-detail">118.0 ac in T12 System Unit + 10.0 ac in T12P OPA</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Boca Chica &amp; South Padre Island CBRS Flood-Insurance Exclusion Zones">
+    <div id="sa-q-map-root" data-question-id="boca-chica-cbrs-no-federal-flood-insurance" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Boca Chica &amp; South Padre Island CBRS Flood-Insurance Exclusion Zones</h2>
+          <p class="sa-q-map-sub">Click any CBRS polygon, high-value parcel dot, or mapped structure to inspect 2026 value and NFIP status.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Cameron County USFWS CBRS Units: 2026 Appraised Parcels &amp; Mapped Footprints</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">CBRS Unit</th><th class="l">Type</th><th class="r">Acres</th><th class="r">Unique Parcels</th><th class="r">2026 Appraised Value</th><th class="r">USA Structures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">TX-22P — Andy Bowie</td><td class="l">OPA</td><td class="r">433</td><td class="r">8</td><td class="r">$44.42M</td><td class="r">23 (242,943 sq ft)</td>
+          </tr>
+          <tr>
+            <td class="l">T11 — South Padre Island</td><td class="l">System Unit</td><td class="r">40,288</td><td class="r">749</td><td class="r">$15.55M</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">T12 — Boca Chica</td><td class="l">System Unit</td><td class="r">15,284</td><td class="r">457</td><td class="r">$14.47M</td><td class="r">89 (2,579,584 sq ft)</td>
+          </tr>
+          <tr>
+            <td class="l">T12P — Boca Chica</td><td class="l">OPA</td><td class="r">863</td><td class="r">37</td><td class="r">$281.1K</td><td class="r">3 (45,002 sq ft)</td>
+          </tr>
+          <tr>
+            <td class="l">T11P — South Padre Island</td><td class="l">OPA</td><td class="r">43,375</td><td class="r">5</td><td class="r">$400</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Total Cameron County CBRS (5 Units)</td><td class="l">All Units</td><td class="r">100,244</td><td class="r">1,256</td><td class="r">$74.72M</td><td class="r">115 (2,867,529 sq ft)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> System Units prohibit both NFIP flood insurance and most federal infrastructure subsidies, whereas Otherwise Protected Areas (OPAs, suffixed P) prohibit federal flood insurance for non-conservation structures while allowing other federal grants. CCAD parcels are deduplicated by Property ID (pid). In T12 Boca Chica, ORNL automated building extraction flags 89 polygons (2.58M sq ft), but CCAD rolls show $0 improvement value on T12 parcels—verifying against 60cm NAIP 2024 imagery reveals most T12 polygons are bright coastal salt-flat/sandbar artifacts rather than buildings.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-and-water/usfws-cbrs-units/collection.json">USFWS CBRS Units</a> <a class="ds-chip" href="/#/parcels-and-property/usa-structures-buildings/collection.json">USA Structures Buildings</a> <a class="ds-chip" href="/#/parcels-and-property/cameron-cad-parcels-2026/collection.json">CCAD Parcels (2026)</a> <a class="ds-chip" href="/#/imagery-and-elevation/naip-starbase-boca-chica-2024/collection.json">NAIP 60cm Aerial (2024)</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH u AS (
+  SELECT Unit, Name, Unit_Type, geometry AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/usfws-cbrs-units/usfws-cbrs-units.parquet&#39;)
+),
+p AS (
+  SELECT u.Unit, u.Name, u.Unit_Type, pr.pid, max(pr.market) AS market
+  FROM u
+  JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/cameron-cad-parcels-2026/cameron-cad-parcels-2026.parquet&#39;) pr
+    ON ST_Intersects(ST_Centroid(pr.geometry), u.g)
+  GROUP BY 1, 2, 3, 4
+)
+SELECT Unit, Name, Unit_Type, count(*) AS unique_parcels, sum(market) AS market_value_2026
+FROM p GROUP BY 1, 2, 3 ORDER BY market_value_2026 DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH u AS (
+  SELECT Unit, Name, Unit_Type, geometry AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/usfws-cbrs-units/usfws-cbrs-units.parquet&#39;)
+),
+p AS (
+  SELECT u.Unit, u.Name, u.Unit_Type, pr.pid, max(pr.market) AS market
+  FROM u
+  JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/cameron-cad-parcels-2026/cameron-cad-parcels-2026.parquet&#39;) pr
+    ON ST_Intersects(ST_Centroid(pr.geometry), u.g)
+  GROUP BY 1, 2, 3, 4
+)
+SELECT Unit, Name, Unit_Type, count(*) AS unique_parcels, sum(market) AS market_value_2026
+FROM p GROUP BY 1, 2, 3 ORDER BY market_value_2026 DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Starbase TX, SpaceX &amp; Aerospace Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/starbase-city-limits-parcel-tax-base/">
+        <span class="item-title">Inside America&#39;s newest company town</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much 2026 appraised property value, industrial vs. residential acreage, and building square footage sits inside the newly incorporated City of Starbase — and where does the official 2026 Census boundary differ from Cameron County&#39;s incorporation polygon?</span>
+      </a></li>
+      <li><a href="/questions/starbase-cat1-cat5-storm-surge-exposure/">
+        <span class="item-title">SpaceX&#39;s 502-ft launch tower vs. hurricane storm surge</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How deep does NOAA SLOSH Category 1, 3, and 5 hurricane storm surge submerge the City of Starbase, SpaceX&#39;s 502-ft orbital launch tower and 325-ft MegaBay, and surrounding FEMA Zone VE wave-action areas?</span>
+      </a></li>
+      <li><a href="/questions/starbase-wastewater-outfalls-wetlands-habitat/">
+        <span class="item-title">Deluge water permits bordering Piping Plover critical habitat</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How close do SpaceX&#39;s TCEQ wastewater permits and EPA NPDES outfalls (Launch Pad, Production, and Massey sites) sit to USFWS Piping Plover and rufa red knot critical habitat and Boca Chica NWI coastal wetlands?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

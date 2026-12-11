@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harlingen 78550, East Brownsville &amp; San Benito Bear the Brunt of 401 Leaking Tanks and 16.7M Gal of Sewage Spills — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Joining TCEQ&#39;s 401 Leaking Petroleum Storage Tank (LPST) records (1986–2026) and 311 sanitary sewer overflow (SSO) filings (2014–2026) against EPA EJScreen v2.…">
+  <link rel="canonical" href="https://956maps.com/questions/leaking-tanks-sewer-overflows-ejscreen/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/leaking-tanks-sewer-overflows-ejscreen/">
+  <meta property="og:title" content="Harlingen 78550, East Brownsville &amp; San Benito Bear the Brunt of 401 Leaking Tanks and 16.7M Gal of Sewage Spills — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Joining TCEQ&#39;s 401 Leaking Petroleum Storage Tank (LPST) records (1986–2026) and 311 sanitary sewer overflow (SSO) filings (2014–2026) against EPA EJScreen v2.…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Harlingen 78550, East Brownsville &amp; San Benito Bear the Brunt of 401 Leaking Tanks and 16.7M Gal of Sewage Spills — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Joining TCEQ&#39;s 401 Leaking Petroleum Storage Tank (LPST) records (1986–2026) and 311 sanitary sewer overflow (SSO) filings (2014–2026) against EPA EJScreen v2.…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Harlingen 78550, East Brownsville & San Benito Bear the Brunt of 401 Leaking Tanks and 16.7M Gal of Sewage Spills",
+  "description": "Joining TCEQ's 401 Leaking Petroleum Storage Tank (LPST) records (1986–2026) and 311 sanitary sewer overflow (SSO) filings (2014–2026) against EPA EJScreen v2.32 block groups shows underground contamination pooling inside Cameron County's highest-poverty ZIP codes. Just four majority-low-income ZIPs hold 14 of the county's 20 still-open LPST groundwater cases: East Harlingen 78550 (108 total sites, 5 open; 54.3% low-income, 61st U.S. percentile for underground storage tanks), East Brownsville 78521 (65 sites, 3 open; 63.5% low-income — highest of any major Cameron ZIP), San Benito 78586 (39 sites, 3 open; 57.5% low-income, 61st pct wastewater discharge), and La Feria 78559 (11 sites, 3 open). Separately, 311 TCEQ SSOs released 16.71 million gallons of sewage, overwhelmingly at Brownsville PUB's Southside WWTF (13.02M gal across 70 events) and Robindale WWTP (1.45M gal across 134 events), followed by Harlingen WWTP #2 (688k gal across 46 events), with equipment failures driving 78% of spilled volume.",
+  "url": "https://956maps.com/questions/leaking-tanks-sewer-overflows-ejscreen/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Colonias, Housing, Lead Pipes &amp; Environmental Justice</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Colonias, Housing, Lead Pipes &amp; Environmental Justice</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Which Cameron County ZIP codes and cities accumulate the most open TCEQ leaking petroleum storage tank (LPST) contamination cases and sanitary sewer overflows (SSOs) alongside elevated EPA EJScreen environmental burdens?</p>
+    <h1>Harlingen 78550, East Brownsville &amp; San Benito Bear the Brunt of 401 Leaking Tanks and 16.7M Gal of Sewage Spills</h1>
+    <p class="lead">Joining TCEQ&#39;s 401 Leaking Petroleum Storage Tank (LPST) records (1986–2026) and 311 sanitary sewer overflow (SSO) filings (2014–2026) against EPA EJScreen v2.32 block groups shows underground contamination pooling inside Cameron County&#39;s highest-poverty ZIP codes. Just four majority-low-income ZIPs hold 14 of the county&#39;s 20 still-open LPST groundwater cases: East Harlingen 78550 (108 total sites, 5 open; 54.3% low-income, 61st U.S. percentile for underground storage tanks), East Brownsville 78521 (65 sites, 3 open; 63.5% low-income — highest of any major Cameron ZIP), San Benito 78586 (39 sites, 3 open; 57.5% low-income, 61st pct wastewater discharge), and La Feria 78559 (11 sites, 3 open). Separately, 311 TCEQ SSOs released 16.71 million gallons of sewage, overwhelmingly at Brownsville PUB&#39;s Southside WWTF (13.02M gal across 70 events) and Robindale WWTP (1.45M gal across 134 events), followed by Harlingen WWTP #2 (688k gal across 46 events), with equipment failures driving 78% of spilled volume.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/leaking-tanks-sewer-overflows-ejscreen/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for tceq-lpst-sites, tceq-sanitary-sewer-overflows, epa-ejscreen-v232, and census-tiger-cameron-zctas. Which Cameron County ZIP codes and cities accumulate the most open TCEQ leaking petroleum storage tank (LPST) contamination cases and sanitary sewer overflows (SSOs) alongside elevated EPA EJScreen environmental burdens? Aggregate tceq-lpst-sites by 5-digit zip and city (counting open cases where closure_date IS NULL), summarize tceq-sanitary-sewer-overflows (regulated_entity_name, amount, receiving_water_body, cause), and spatially join epa-ejscreen-v232 (LOWINCPCT, PWDIS, PTSDF) to census-tiger-cameron-zctas for a unified ZIP scorecard." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">TCEQ Leaking Fuel Tanks</div>
+      <div class="kpi-val">401 (20 open)</div>
+      <div class="kpi-detail">Harlingen 78550 leads with 108 total &amp; 5 open cases</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Sanitary Sewer Overflows</div>
+      <div class="kpi-val">311 spills</div>
+      <div class="kpi-detail">16.71M gallons spilled (2014–2026)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Top Sewage Spill Utility</div>
+      <div class="kpi-val">15.31M gal</div>
+      <div class="kpi-detail">Brownsville facilities (208 spills; 91.6% of volume)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">High-EJ Underground Risk</div>
+      <div class="kpi-val">43 block groups</div>
+      <div class="kpi-detail">&gt;=50% low-income AND &gt;=75th U.S. pct UST or wastewater</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County Leaking Petroleum Tanks (LPST), Sewer Overflows &amp; EJScreen Risk Zones">
+    <div id="sa-q-map-root" data-question-id="leaking-tanks-sewer-overflows-ejscreen" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County Leaking Petroleum Tanks (LPST), Sewer Overflows &amp; EJScreen Risk Zones</h2>
+          <p class="sa-q-map-sub">Click any ZIP code or high-burden EJScreen block group to inspect open tank cases and utility sewer overflows</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Cameron County ZIP Scorecard: TCEQ Leaking Petroleum Tanks &amp; EPA EJScreen Burden</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">ZIP Code &amp; City</th><th class="r">LPST Total</th><th class="r">Open LPSTs</th><th class="r">Low-Income %</th><th class="r">Avg UST Pct</th><th class="r">Avg WW Pct</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">78550 (East Harlingen)</td><td class="r">108</td><td class="r">5</td><td class="r">54.3%</td><td class="r">61th</td><td class="r">50th</td>
+          </tr>
+          <tr>
+            <td class="l">78521 (East Brownsville / Starbase)</td><td class="r">65</td><td class="r">3</td><td class="r">63.5%</td><td class="r">59th</td><td class="r">21th</td>
+          </tr>
+          <tr>
+            <td class="l">78586 (San Benito)</td><td class="r">39</td><td class="r">3</td><td class="r">57.5%</td><td class="r">35th</td><td class="r">61th</td>
+          </tr>
+          <tr>
+            <td class="l">78559 (La Feria)</td><td class="r">11</td><td class="r">3</td><td class="r">50.7%</td><td class="r">48th</td><td class="r">52th</td>
+          </tr>
+          <tr>
+            <td class="l">78578 (Port Isabel / Laguna Vista)</td><td class="r">18</td><td class="r">1</td><td class="r">49.0%</td><td class="r">49th</td><td class="r">21th</td>
+          </tr>
+          <tr>
+            <td class="l">78552 (West Harlingen)</td><td class="r">12</td><td class="r">1</td><td class="r">41.6%</td><td class="r">48th</td><td class="r">49th</td>
+          </tr>
+          <tr>
+            <td class="l">78566 (Los Fresnos)</td><td class="r">10</td><td class="r">1</td><td class="r">48.9%</td><td class="r">25th</td><td class="r">40th</td>
+          </tr>
+          <tr>
+            <td class="l">78597 (South Padre Island)</td><td class="r">8</td><td class="r">1</td><td class="r">24.0%</td><td class="r">37th</td><td class="r">27th</td>
+          </tr>
+          <tr>
+            <td class="l">78520 (Central Brownsville)</td><td class="r">74</td><td class="r">0</td><td class="r">52.5%</td><td class="r">58th</td><td class="r">27th</td>
+          </tr>
+          <tr>
+            <td class="l">78526 (North Brownsville)</td><td class="r">8</td><td class="r">0</td><td class="r">39.7%</td><td class="r">38th</td><td class="r">29th</td>
+          </tr>
+          <tr>
+            <td class="l">78593 (Santa Rosa)</td><td class="r">7</td><td class="r">0</td><td class="r">53.3%</td><td class="r">25th</td><td class="r">32th</td>
+          </tr>
+          <tr>
+            <td class="l">78583 (Rio Hondo / Arroyo City)</td><td class="r">7</td><td class="r">0</td><td class="r">28.2%</td><td class="r">21th</td><td class="r">52th</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> TCEQ LPST records are tabular and aggregated by 5-digit ZIP code; 12 of 401 records (2 open) lack a ZIP code and 5 records use PO-box ZIP 78551 (Harlingen), so county totals exceed the ZCTA table sum. TCEQ SSO records identify treatment plants and utilities rather than street-level spill coordinates, so SSO volumes are summarized by utility system rather than partitioned to individual ZCTAs.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-and-water/tceq-lpst-sites/collection.json">TCEQ Leaking Fuel Tanks</a> <a class="ds-chip" href="/#/environment-and-water/tceq-sanitary-sewer-overflows/collection.json">TCEQ Sewer Overflows</a> <a class="ds-chip" href="/#/environment-and-water/epa-ejscreen-v232/collection.json">EPA EJScreen v2.32</a> <a class="ds-chip" href="/#/civic-and-boundaries/census-tiger-cameron-zctas/collection.json">ZIP Code Areas (ZCTAs)</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- Aggregate TCEQ LPST sites &amp; EPA EJScreen indicators by Cameron ZCTA
+WITH z AS (SELECT ZCTA5, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-zctas/census-tiger-cameron-zctas.parquet&#39;)),
+lp AS (
+  SELECT LEFT(TRIM(zip), 5) AS z5, COUNT(*) AS lpst_tot,
+         SUM(CASE WHEN closure_date IS NULL OR TRIM(closure_date) = &#39;&#39; THEN 1 ELSE 0 END) AS lpst_open
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/tceq-lpst-sites/tceq-lpst-sites.parquet&#39;) GROUP BY 1
+),
+ej AS (
+  SELECT z.ZCTA5, ROUND(100.0*SUM(e.LOWINCPCT*e.ACSTOTPOP)/NULLIF(SUM(e.ACSTOTPOP),0),1) AS lowinc_pct,
+         ROUND(AVG(e.P_UST),1) AS avg_p_ust, ROUND(AVG(e.P_PWDIS),1) AS avg_p_pwdis
+  FROM z JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/epa-ejscreen-v232/epa-ejscreen-v232.parquet&#39;) e
+    ON ST_Intersects(z.geometry, ST_Centroid(e.geometry)) GROUP BY 1
+)
+SELECT z.ZCTA5, COALESCE(lp.lpst_tot,0) AS lpst_tot, COALESCE(lp.lpst_open,0) AS lpst_open, ej.lowinc_pct, ej.avg_p_ust, ej.avg_p_pwdis
+FROM z LEFT JOIN lp ON z.ZCTA5 = lp.z5 LEFT JOIN ej USING (ZCTA5)
+ORDER BY lpst_open DESC, lpst_tot DESC;">Copy SQL</button>
+      </div>
+      <pre><code>-- Aggregate TCEQ LPST sites &amp; EPA EJScreen indicators by Cameron ZCTA
+WITH z AS (SELECT ZCTA5, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-zctas/census-tiger-cameron-zctas.parquet&#39;)),
+lp AS (
+  SELECT LEFT(TRIM(zip), 5) AS z5, COUNT(*) AS lpst_tot,
+         SUM(CASE WHEN closure_date IS NULL OR TRIM(closure_date) = &#39;&#39; THEN 1 ELSE 0 END) AS lpst_open
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/tceq-lpst-sites/tceq-lpst-sites.parquet&#39;) GROUP BY 1
+),
+ej AS (
+  SELECT z.ZCTA5, ROUND(100.0*SUM(e.LOWINCPCT*e.ACSTOTPOP)/NULLIF(SUM(e.ACSTOTPOP),0),1) AS lowinc_pct,
+         ROUND(AVG(e.P_UST),1) AS avg_p_ust, ROUND(AVG(e.P_PWDIS),1) AS avg_p_pwdis
+  FROM z JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/epa-ejscreen-v232/epa-ejscreen-v232.parquet&#39;) e
+    ON ST_Intersects(z.geometry, ST_Centroid(e.geometry)) GROUP BY 1
+)
+SELECT z.ZCTA5, COALESCE(lp.lpst_tot,0) AS lpst_tot, COALESCE(lp.lpst_open,0) AS lpst_open, ej.lowinc_pct, ej.avg_p_ust, ej.avg_p_pwdis
+FROM z LEFT JOIN lp ON z.ZCTA5 = lp.z5 LEFT JOIN ej USING (ZCTA5)
+ORDER BY lpst_open DESC, lpst_tot DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Colonias, Housing, Lead Pipes &amp; Environmental Justice Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/red-yellow-colonias-flood-clay-and-sewer/">
+        <span class="item-title">40 &#39;Red&#39; colonias hit by floodplains, expansive clay, and sewer gaps</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which of Cameron County&#39;s 172 Texas OAG colonias — especially the 40 Red and 41 Yellow infrastructure-deficient communities — sit simultaneously inside FEMA floodplains, high shrink-swell SSURGO clay soils, and outside municipal sewer utility CCNs?</span>
+      </a></li>
+      <li><a href="/questions/colonias-transit-broadband-clinic-deserts/">
+        <span class="item-title">Colonias cut off from buses, broadband, and safety-net clinics</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which unincorporated Cameron County colonias face the sharpest triple isolation — unserved or underserved FCC H3-8 broadband hexes, zero Valley Metro or BMetro transit routes within 1 mile, and the longest drive to an HRSA FQHC clinic?</span>
+      </a></li>
+      <li><a href="/questions/bpub-unknown-lead-pipes-historic-schools/">
+        <span class="item-title">Mapping BPUB&#39;s unknown-material water pipes near schools and old homes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Brownsville PUB&#39;s 17,531 unknown customer-side and 3,090 unknown utility-side water service lines cluster in pre-1986 neighborhoods, Heritage/Historic Districts, and within 500 meters of public schools?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

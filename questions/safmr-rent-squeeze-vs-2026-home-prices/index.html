@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cameron Home Prices Jumped +40.3% in 5 Years — Leaving Port Isabel and SPI 23x–35x Above HUD Rents — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="According to FHFA&#39;s Brownsville-Harlingen House Price Index, local home values surged +40.3% between Q3 2021 and Q3 2026 (+59.3% since 2020 and +88.6% over the…">
+  <link rel="canonical" href="https://956maps.com/questions/safmr-rent-squeeze-vs-2026-home-prices/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/safmr-rent-squeeze-vs-2026-home-prices/">
+  <meta property="og:title" content="Cameron Home Prices Jumped +40.3% in 5 Years — Leaving Port Isabel and SPI 23x–35x Above HUD Rents — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="According to FHFA&#39;s Brownsville-Harlingen House Price Index, local home values surged +40.3% between Q3 2021 and Q3 2026 (+59.3% since 2020 and +88.6% over the…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cameron Home Prices Jumped +40.3% in 5 Years — Leaving Port Isabel and SPI 23x–35x Above HUD Rents — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="According to FHFA&#39;s Brownsville-Harlingen House Price Index, local home values surged +40.3% between Q3 2021 and Q3 2026 (+59.3% since 2020 and +88.6% over the…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cameron Home Prices Jumped +40.3% in 5 Years — Leaving Port Isabel and SPI 23x–35x Above HUD Rents",
+  "description": "According to FHFA's Brownsville-Harlingen House Price Index, local home values surged +40.3% between Q3 2021 and Q3 2026 (+59.3% since 2020 and +88.6% over the decade), pushing Cameron County's 2026 median single-family residential appraisal across 116,137 parcels to $175,926. Pairing 2026 CCAD valuations with HUD FY2026 Small Area Fair Market Rents across all 17 Cameron ZIP codes exposes a stark coastal-versus-inland affordability split. South Padre Island (78597) posts both the highest 2BR SAFMR ($1,550/mo) and highest median home ($654,521; 35.2x annual rent), while neighboring Port Isabel / Laguna Vista (78578) suffers the sharpest voucher squeeze: a $268,713 median home paired with the county's lowest 2BR voucher cap ($970/mo; 23.1x). By contrast, core Brownsville (78520/78521/78526: $169k–$214k; 13.4x–14.4x) and Harlingen (78550/78552: $152k–$190k; 11.8x–13.3x) sit near mid-tier, while Combes (78535, 6.3x), Santa Maria (78592, 6.6x), Santa Rosa (78593, 9.5x), and La Feria (78559, 10.1x) stretch local paychecks furthest.",
+  "url": "https://956maps.com/questions/safmr-rent-squeeze-vs-2026-home-prices/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Colonias, Housing, Lead Pipes &amp; Environmental Justice</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Colonias, Housing, Lead Pipes &amp; Environmental Justice</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Across all 17 Cameron County ZIP codes, how do HUD FY2026 2-bedroom Small Area Fair Market Rents compare to 2026 CCAD median residential appraisals after years of surging FHFA Brownsville-Harlingen house prices?</p>
+    <h1>Cameron Home Prices Jumped +40.3% in 5 Years — Leaving Port Isabel and SPI 23x–35x Above HUD Rents</h1>
+    <p class="lead">According to FHFA&#39;s Brownsville-Harlingen House Price Index, local home values surged +40.3% between Q3 2021 and Q3 2026 (+59.3% since 2020 and +88.6% over the decade), pushing Cameron County&#39;s 2026 median single-family residential appraisal across 116,137 parcels to $175,926. Pairing 2026 CCAD valuations with HUD FY2026 Small Area Fair Market Rents across all 17 Cameron ZIP codes exposes a stark coastal-versus-inland affordability split. South Padre Island (78597) posts both the highest 2BR SAFMR ($1,550/mo) and highest median home ($654,521; 35.2x annual rent), while neighboring Port Isabel / Laguna Vista (78578) suffers the sharpest voucher squeeze: a $268,713 median home paired with the county&#39;s lowest 2BR voucher cap ($970/mo; 23.1x). By contrast, core Brownsville (78520/78521/78526: $169k–$214k; 13.4x–14.4x) and Harlingen (78550/78552: $152k–$190k; 11.8x–13.3x) sit near mid-tier, while Combes (78535, 6.3x), Santa Maria (78592, 6.6x), Santa Rosa (78593, 9.5x), and La Feria (78559, 10.1x) stretch local paychecks furthest.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/safmr-rent-squeeze-vs-2026-home-prices/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for hud-safmr-cameron-2026, cameron-cad-parcels-2026, census-tiger-cameron-zctas, and fhfa-hpi-brownsville-harlingen. Across all 17 Cameron County ZIP codes, how do HUD FY2026 2-bedroom Small Area Fair Market Rents compare to 2026 CCAD median residential appraisals after years of surging FHFA Brownsville-Harlingen house prices? Aggregate median residential market and appraised value plus lvgarea from cameron-cad-parcels-2026 by sitzip (or spatial join to census-tiger-cameron-zctas), join hud-safmr-cameron-2026 on zip_code (safmr_1br, safmr_2br, safmr_3br), compute price-to-annual-rent ratios, and benchmark against 5-year MSA appreciation from fhfa-hpi-brownsville-harlingen." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">5-Year FHFA HPI Surge</div>
+      <div class="kpi-val">+40.3%</div>
+      <div class="kpi-detail">Q3 2021 (218.4) to Q3 2026 (306.4); +88.6% over 10 yrs</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">County Median Home (2026)</div>
+      <div class="kpi-val">$175,926</div>
+      <div class="kpi-detail">Across 116,137 Class-A single-family CCAD parcels</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">2BR HUD SAFMR Range</div>
+      <div class="kpi-val">$970–$1,550</div>
+      <div class="kpi-detail">Lowest in Port Isabel (78578), highest on SPI (78597)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Widest Price-to-Rent Gap</div>
+      <div class="kpi-val">35.2x / 23.1x</div>
+      <div class="kpi-detail">SPI (78597) &amp; Port Isabel (78578) vs. Combes (6.3x)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County 2026 Home Price-to-Annual-Rent Ratio (CCAD Median vs. HUD 2BR SAFMR)">
+    <div id="sa-q-map-root" data-question-id="safmr-rent-squeeze-vs-2026-home-prices" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County 2026 Home Price-to-Annual-Rent Ratio (CCAD Median vs. HUD 2BR SAFMR)</h2>
+          <p class="sa-q-map-sub">Click any ZIP code to inspect 2026 median residential appraisal, 1BR–3BR voucher rents, and affordability multiple</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">All 17 Cameron County ZIP Codes: 2026 CCAD Median Home Values vs. HUD FY2026 SAFMR</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">ZIP Code &amp; Area</th><th class="r">2BR SAFMR</th><th class="r">3BR SAFMR</th><th class="r">Median Home (2026)</th><th class="r">Price / Annual Rent</th><th class="r">Res. Parcels</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">78597 (South Padre Island)</td><td class="r">$1,550</td><td class="r">$2,090</td><td class="r">$654,521</td><td class="r">35.2x</td><td class="r">1,790</td>
+          </tr>
+          <tr>
+            <td class="l">78578 (Port Isabel / Laguna Vista)</td><td class="r">$970</td><td class="r">$1,310</td><td class="r">$268,713</td><td class="r">23.1x</td><td class="r">4,483</td>
+          </tr>
+          <tr>
+            <td class="l">78575 (Olmito / Rancho Viejo)</td><td class="r">$1,250</td><td class="r">$1,690</td><td class="r">$286,836</td><td class="r">19.1x</td><td class="r">1,783</td>
+          </tr>
+          <tr>
+            <td class="l">78566 (Los Fresnos / Bayview)</td><td class="r">$1,000</td><td class="r">$1,350</td><td class="r">$175,999</td><td class="r">14.7x</td><td class="r">7,121</td>
+          </tr>
+          <tr>
+            <td class="l">78526 (North Brownsville)</td><td class="r">$1,240</td><td class="r">$1,670</td><td class="r">$214,094</td><td class="r">14.4x</td><td class="r">15,789</td>
+          </tr>
+          <tr>
+            <td class="l">78520 (Central Brownsville)</td><td class="r">$1,050</td><td class="r">$1,420</td><td class="r">$170,262</td><td class="r">13.5x</td><td class="r">17,630</td>
+          </tr>
+          <tr>
+            <td class="l">78521 (East Brownsville / Starbase)</td><td class="r">$1,050</td><td class="r">$1,420</td><td class="r">$169,161</td><td class="r">13.4x</td><td class="r">20,524</td>
+          </tr>
+          <tr>
+            <td class="l">78552 (West Harlingen / Palm Valley)</td><td class="r">$1,190</td><td class="r">$1,610</td><td class="r">$190,000</td><td class="r">13.3x</td><td class="r">12,758</td>
+          </tr>
+          <tr>
+            <td class="l">78583 (Rio Hondo / Arroyo City)</td><td class="r">$1,050</td><td class="r">$1,420</td><td class="r">$156,895</td><td class="r">12.4x</td><td class="r">1,859</td>
+          </tr>
+          <tr>
+            <td class="l">78550 (East Harlingen)</td><td class="r">$1,070</td><td class="r">$1,440</td><td class="r">$151,604</td><td class="r">11.8x</td><td class="r">13,316</td>
+          </tr>
+          <tr>
+            <td class="l">78586 (San Benito)</td><td class="r">$990</td><td class="r">$1,340</td><td class="r">$133,491</td><td class="r">11.2x</td><td class="r">12,854</td>
+          </tr>
+          <tr>
+            <td class="l">78567 (Los Indios)</td><td class="r">$990</td><td class="r">$1,340</td><td class="r">$121,545</td><td class="r">10.2x</td><td class="r">137</td>
+          </tr>
+          <tr>
+            <td class="l">78559 (La Feria)</td><td class="r">$1,150</td><td class="r">$1,550</td><td class="r">$139,910</td><td class="r">10.1x</td><td class="r">4,115</td>
+          </tr>
+          <tr>
+            <td class="l">78569 (Lyford (North Cameron))</td><td class="r">$1,000</td><td class="r">$1,370</td><td class="r">$120,758</td><td class="r">10.1x</td><td class="r">16</td>
+          </tr>
+          <tr>
+            <td class="l">78593 (Santa Rosa)</td><td class="r">$990</td><td class="r">$1,340</td><td class="r">$112,593</td><td class="r">9.5x</td><td class="r">1,440</td>
+          </tr>
+          <tr>
+            <td class="l">78592 (Santa Maria)</td><td class="r">$1,070</td><td class="r">$1,440</td><td class="r">$85,271</td><td class="r">6.6x</td><td class="r">215</td>
+          </tr>
+          <tr>
+            <td class="l">78535 (Combes)</td><td class="r">$1,150</td><td class="r">$1,560</td><td class="r">$87,149</td><td class="r">6.3x</td><td class="r">307</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Residential home medians filter 2026 CCAD parcels to Texas Property Tax Class A (single-family residential) with market value &gt;$10,000 spatially joined to Census ZCTA polygons. ZIP 78569 (Lyford) straddles Willacy County and contains only 16 single-family parcels inside Cameron County. HUD SAFMR reflects the 40th-percentile gross rent benchmark for Section 8 vouchers, not luxury vacation-rental rates on South Padre Island.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/economy-and-housing/hud-safmr-cameron-2026/collection.json">HUD FY2026 Fair Market Rents</a> <a class="ds-chip" href="/#/parcels-and-property/cameron-cad-parcels-2026/collection.json">CCAD Parcels (2026)</a> <a class="ds-chip" href="/#/civic-and-boundaries/census-tiger-cameron-zctas/collection.json">ZIP Code Areas (ZCTAs)</a> <a class="ds-chip" href="/#/economy-and-housing/fhfa-hpi-brownsville-harlingen/collection.json">FHFA House Price Index</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- 2026 CCAD median home values vs HUD FY2026 2BR SAFMR across all 17 Cameron ZIPs
+WITH z AS (SELECT ZCTA5, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-zctas/census-tiger-cameron-zctas.parquet&#39;)),
+s AS (SELECT zip_code, safmr_1br, safmr_2br, safmr_3br FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/hud-safmr-cameron-2026/hud-safmr-cameron-2026.parquet&#39;)),
+p AS (SELECT market, ST_Centroid(geometry) AS pt FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/cameron-cad-parcels-2026/cameron-cad-parcels-2026.parquet&#39;) WHERE LEFT(COALESCE(statecd,&#39;&#39;),1)=&#39;A&#39; AND market &gt; 10000)
+SELECT z.ZCTA5, s.safmr_2br, COUNT(p.market) AS res_parcels,
+       ROUND(MEDIAN(p.market), 0) AS med_home,
+       ROUND(MEDIAN(p.market)/(s.safmr_2br*12.0), 2) AS price_to_rent
+FROM z JOIN s ON z.ZCTA5 = s.zip_code LEFT JOIN p ON ST_Intersects(z.geometry, p.pt)
+GROUP BY 1, 2 ORDER BY price_to_rent DESC;">Copy SQL</button>
+      </div>
+      <pre><code>-- 2026 CCAD median home values vs HUD FY2026 2BR SAFMR across all 17 Cameron ZIPs
+WITH z AS (SELECT ZCTA5, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-zctas/census-tiger-cameron-zctas.parquet&#39;)),
+s AS (SELECT zip_code, safmr_1br, safmr_2br, safmr_3br FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/hud-safmr-cameron-2026/hud-safmr-cameron-2026.parquet&#39;)),
+p AS (SELECT market, ST_Centroid(geometry) AS pt FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/cameron-cad-parcels-2026/cameron-cad-parcels-2026.parquet&#39;) WHERE LEFT(COALESCE(statecd,&#39;&#39;),1)=&#39;A&#39; AND market &gt; 10000)
+SELECT z.ZCTA5, s.safmr_2br, COUNT(p.market) AS res_parcels,
+       ROUND(MEDIAN(p.market), 0) AS med_home,
+       ROUND(MEDIAN(p.market)/(s.safmr_2br*12.0), 2) AS price_to_rent
+FROM z JOIN s ON z.ZCTA5 = s.zip_code LEFT JOIN p ON ST_Intersects(z.geometry, p.pt)
+GROUP BY 1, 2 ORDER BY price_to_rent DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Colonias, Housing, Lead Pipes &amp; Environmental Justice Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/red-yellow-colonias-flood-clay-and-sewer/">
+        <span class="item-title">40 &#39;Red&#39; colonias hit by floodplains, expansive clay, and sewer gaps</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which of Cameron County&#39;s 172 Texas OAG colonias — especially the 40 Red and 41 Yellow infrastructure-deficient communities — sit simultaneously inside FEMA floodplains, high shrink-swell SSURGO clay soils, and outside municipal sewer utility CCNs?</span>
+      </a></li>
+      <li><a href="/questions/colonias-transit-broadband-clinic-deserts/">
+        <span class="item-title">Colonias cut off from buses, broadband, and safety-net clinics</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which unincorporated Cameron County colonias face the sharpest triple isolation — unserved or underserved FCC H3-8 broadband hexes, zero Valley Metro or BMetro transit routes within 1 mile, and the longest drive to an HRSA FQHC clinic?</span>
+      </a></li>
+      <li><a href="/questions/bpub-unknown-lead-pipes-historic-schools/">
+        <span class="item-title">Mapping BPUB&#39;s unknown-material water pipes near schools and old homes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Brownsville PUB&#39;s 17,531 unknown customer-side and 3,090 unknown utility-side water service lines cluster in pre-1986 neighborhoods, Heritage/Historic Districts, and within 500 meters of public schools?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

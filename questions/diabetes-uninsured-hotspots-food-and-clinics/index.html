@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cameron County Health Deserts: 75 of 119 Tracts Lack a Full-Service SNAP Grocer as Diabetes Reaches 30.3% — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Across Cameron County&#39;s 119 populated 2025 CDC PLACES tracts (421,003 residents), population-weighted adult diabetes averages 18.8% and lack of health insuranc…">
+  <link rel="canonical" href="https://956maps.com/questions/diabetes-uninsured-hotspots-food-and-clinics/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/diabetes-uninsured-hotspots-food-and-clinics/">
+  <meta property="og:title" content="Cameron County Health Deserts: 75 of 119 Tracts Lack a Full-Service SNAP Grocer as Diabetes Reaches 30.3% — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Across Cameron County&#39;s 119 populated 2025 CDC PLACES tracts (421,003 residents), population-weighted adult diabetes averages 18.8% and lack of health insuranc…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cameron County Health Deserts: 75 of 119 Tracts Lack a Full-Service SNAP Grocer as Diabetes Reaches 30.3% — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Across Cameron County&#39;s 119 populated 2025 CDC PLACES tracts (421,003 residents), population-weighted adult diabetes averages 18.8% and lack of health insuranc…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cameron County Health Deserts: 75 of 119 Tracts Lack a Full-Service SNAP Grocer as Diabetes Reaches 30.3%",
+  "description": "Across Cameron County's 119 populated 2025 CDC PLACES tracts (421,003 residents), population-weighted adult diabetes averages 18.8% and lack of health insurance averages 35.9%, peaking in Brownsville's Census Tract 139.01 (30.3% diabetes, 54.6% uninsured, 49.5% obesity). Yet SNAP retail access tilts heavily toward convenience stores (186 convenience stores vs. just 62 full-service supermarkets, super stores, and grocery stores out of 373 total SNAP retailers): 75 tracts housing 254,144 people contain zero full-service SNAP grocers. Combining chronic disease, uninsured share, grocery absence, EPA walkability, and straight-line distance to the county's 8 HRSA FQHC sites places Census Tract 125.12 (Brownsville, index 76.6, 24.0% diabetes, 49.2% uninsured, 3.8 mi to nearest FQHC) at #1, while rural/semi-rural tracts like Census Tract 119.03 (Unincorporated Cameron, 20.3% diabetes) sit 11.2 miles from the nearest safety-net clinic.",
+  "url": "https://956maps.com/questions/diabetes-uninsured-hotspots-food-and-clinics/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Health, Schools, Broadband &amp; Economy</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Health, Schools, Broadband &amp; Economy</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Which Cameron County census tracts combine peak 2025 CDC PLACES adult diabetes (up to 30.3%) and uninsured rates (up to 54.6%) with the fewest SNAP full-service grocery stores, lowest EPA walkability, and longest distance to an HRSA FQHC clinic?</p>
+    <h1>Cameron County Health Deserts: 75 of 119 Tracts Lack a Full-Service SNAP Grocer as Diabetes Reaches 30.3%</h1>
+    <p class="lead">Across Cameron County&#39;s 119 populated 2025 CDC PLACES tracts (421,003 residents), population-weighted adult diabetes averages 18.8% and lack of health insurance averages 35.9%, peaking in Brownsville&#39;s Census Tract 139.01 (30.3% diabetes, 54.6% uninsured, 49.5% obesity). Yet SNAP retail access tilts heavily toward convenience stores (186 convenience stores vs. just 62 full-service supermarkets, super stores, and grocery stores out of 373 total SNAP retailers): 75 tracts housing 254,144 people contain zero full-service SNAP grocers. Combining chronic disease, uninsured share, grocery absence, EPA walkability, and straight-line distance to the county&#39;s 8 HRSA FQHC sites places Census Tract 125.12 (Brownsville, index 76.6, 24.0% diabetes, 49.2% uninsured, 3.8 mi to nearest FQHC) at #1, while rural/semi-rural tracts like Census Tract 119.03 (Unincorporated Cameron, 20.3% diabetes) sit 11.2 miles from the nearest safety-net clinic.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/diabetes-uninsured-hotspots-food-and-clinics/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for cdc-places-cameron-2025, usda-snap-cameron-retailers, hrsa-cameron-fqhc, and epa-walkability-cameron. Which Cameron County census tracts combine peak 2025 CDC PLACES adult diabetes (up to 30.3%) and uninsured rates (up to 54.6%) with the fewest SNAP full-service grocery stores, lowest EPA walkability, and longest distance to an HRSA FQHC clinic? Rank cdc-places-cameron-2025 (tract_geoid, diabetes_pct, access2_pct, obesity_pct, bphigh_pct), spatially count usda-snap-cameron-retailers splitting supermarkets/grocery (Store_Type) vs. convenience stores per tract, join mean NatWalkInd and AutoOwn0 from epa-walkability-cameron, and compute centroid distance in EPSG:26914 to hrsa-cameron-fqhc." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Peak Diabetes &amp; Uninsured</div>
+      <div class="kpi-val">30.3% / 54.6%</div>
+      <div class="kpi-detail">Census Tract 139.01 (Brownsville); county avg 18.8% diabetes, 35.9% uninsured</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Tracts w/ Zero SNAP Grocers</div>
+      <div class="kpi-val">75 of 119</div>
+      <div class="kpi-detail">254,144 residents; 62 full-service vs. 186 convenience stores</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">#1 Combined Health-Desert Tract</div>
+      <div class="kpi-val">Tract 125.12</div>
+      <div class="kpi-detail">Brownsville: 76.6/100 index, 24.0% diabetes, 3.8 mi to FQHC</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">HRSA Safety-Net Clinics</div>
+      <div class="kpi-val">8 sites</div>
+      <div class="kpi-detail">4 Brownsville, 2 Harlingen (1 mobile), 1 Santa Rosa, 1 Laguna Vista; max high-diabetes gap 11.2 mi</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County Diabetes, Uninsured &amp; Food/Clinic Access Deserts">
+    <div id="sa-q-map-root" data-question-id="diabetes-uninsured-hotspots-food-and-clinics" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County Diabetes, Uninsured &amp; Food/Clinic Access Deserts</h2>
+          <p class="sa-q-map-sub">2025 CDC PLACES tracts shaded by composite Health-Desert Index (0–100), overlaid with 62 full-service SNAP grocers and 8 HRSA FQHCs</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top 15 Cameron County Census Tracts by Composite Health-Desert Index</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Census Tract &amp; Area</th><th class="r">Desert Index</th><th class="r">Diabetes</th><th class="r">Uninsured</th><th class="r">SNAP Stores</th><th class="r">Walkability</th><th class="r">FQHC Dist.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Tract 125.12 · Brownsville</td><td class="r">76.6</td><td class="r">24.0%</td><td class="r">49.2%</td><td class="r">0 full / 0 conv.</td><td class="r">5.7</td><td class="r">3.8 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 119.07 · Unincorp.</td><td class="r">73.5</td><td class="r">24.1%</td><td class="r">41.3%</td><td class="r">0 full / 0 conv.</td><td class="r">5.0</td><td class="r">7.8 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 116.01 · San Benito</td><td class="r">73.3</td><td class="r">24.0%</td><td class="r">47.6%</td><td class="r">0 full / 1 conv.</td><td class="r">7.3</td><td class="r">4.7 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 141.02 · Unincorp.</td><td class="r">72.8</td><td class="r">20.8%</td><td class="r">49.2%</td><td class="r">0 full / 1 conv.</td><td class="r">2.7</td><td class="r">4.7 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 125.08 · Unincorp.</td><td class="r">71.9</td><td class="r">21.9%</td><td class="r">45.3%</td><td class="r">0 full / 0 conv.</td><td class="r">5.2</td><td class="r">4.7 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 117.02 · San Benito</td><td class="r">71.8</td><td class="r">25.3%</td><td class="r">46.7%</td><td class="r">0 full / 3 conv.</td><td class="r">7.5</td><td class="r">2.9 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 133.07 · Brownsville</td><td class="r">71.4</td><td class="r">26.2%</td><td class="r">48.8%</td><td class="r">0 full / 1 conv.</td><td class="r">5.4</td><td class="r">1.2 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 132.03 · Brownsville</td><td class="r">70.6</td><td class="r">25.3%</td><td class="r">49.3%</td><td class="r">0 full / 1 conv.</td><td class="r">6.6</td><td class="r">1.6 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 125.11 · Brownsville</td><td class="r">70.3</td><td class="r">21.1%</td><td class="r">46.5%</td><td class="r">1 full / 3 conv.</td><td class="r">3.2</td><td class="r">7.7 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 119.03 · Unincorp.</td><td class="r">70.1</td><td class="r">20.3%</td><td class="r">43.9%</td><td class="r">0 full / 2 conv.</td><td class="r">4.5</td><td class="r">11.2 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 133.06 · Brownsville</td><td class="r">69.2</td><td class="r">24.6%</td><td class="r">47.7%</td><td class="r">0 full / 1 conv.</td><td class="r">6.3</td><td class="r">1.6 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 141.03 · Unincorp.</td><td class="r">69.1</td><td class="r">20.1%</td><td class="r">45.2%</td><td class="r">0 full / 0 conv.</td><td class="r">3.0</td><td class="r">5.6 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 121.06 · Unincorp.</td><td class="r">68.6</td><td class="r">20.1%</td><td class="r">44.1%</td><td class="r">0 full / 1 conv.</td><td class="r">2.8</td><td class="r">6.8 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 126.14 · Unincorp.</td><td class="r">67.1</td><td class="r">23.8%</td><td class="r">51.3%</td><td class="r">2 full / 0 conv.</td><td class="r">6.7</td><td class="r">2.4 mi</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 138.01 · Brownsville</td><td class="r">66.9</td><td class="r">27.0%</td><td class="r">52.4%</td><td class="r">0 full / 0 conv.</td><td class="r">9.7</td><td class="r">1.0 mi</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> CDC PLACES 2025 rates are model-based small-area estimates for adults aged 18+ (access2_pct covers ages 18–64). The composite Health-Desert Index (0–100) weights percentile ranks for adult diabetes (30%), uninsured rate (30%), absence of full-service SNAP grocers (15%), straight-line centroid distance to the nearest HRSA FQHC (15%), and inverse area-weighted EPA National Walkability Index (10%, spatially bridged from 2010 block groups to 2020 tracts). SNAP counts reflect authorized retailers inside each tract polygon; residents may shop across tract lines.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/economy-and-housing/cdc-places-cameron-2025/collection.json">CDC PLACES 2025 Health</a> <a class="ds-chip" href="/#/economy-and-housing/usda-snap-cameron-retailers/collection.json">USDA SNAP Retailers</a> <a class="ds-chip" href="/#/civic-and-boundaries/hrsa-cameron-fqhc/collection.json">HRSA Safety-Net Clinics</a> <a class="ds-chip" href="/#/transportation-and-borders/epa-walkability-cameron/collection.json">EPA Walkability Index</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH tracts AS (
+  SELECT tract_geoid, NAME, total_population, diabetes_pct, access2_pct, obesity_pct,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/cdc-places-cameron-2025/cdc-places-cameron-2025.parquet&#39;)
+),
+snap AS (
+  SELECT Store_Type, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/usda-snap-cameron-retailers/usda-snap-cameron-retailers.parquet&#39;)
+),
+fqhc AS (
+  SELECT &quot;Site Name&quot; AS site_name, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/hrsa-cameron-fqhc/hrsa-cameron-fqhc.parquet&#39;)
+),
+walk AS (
+  SELECT NatWalkInd, AutoOwn0, HH, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/transportation-and-borders/epa-walkability-cameron/epa-walkability-cameron.parquet&#39;)
+)
+SELECT t.tract_geoid, t.NAME, t.diabetes_pct, t.access2_pct,
+       COUNT(s.Store_Type) FILTER (WHERE s.Store_Type IN (&#39;Supermarket&#39;,&#39;Super Store&#39;,&#39;Grocery Store&#39;)) AS full_snap_grocers,
+       ROUND(MIN(ST_Distance(ST_Centroid(t.g26914), f.g26914)) / 1609.344, 2) AS nearest_fqhc_mi
+FROM tracts t
+LEFT JOIN snap s ON ST_Intersects(t.g26914, s.g26914)
+CROSS JOIN fqhc f
+GROUP BY 1, 2, 3, 4
+ORDER BY t.diabetes_pct DESC LIMIT 20;">Copy SQL</button>
+      </div>
+      <pre><code>WITH tracts AS (
+  SELECT tract_geoid, NAME, total_population, diabetes_pct, access2_pct, obesity_pct,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/cdc-places-cameron-2025/cdc-places-cameron-2025.parquet&#39;)
+),
+snap AS (
+  SELECT Store_Type, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/usda-snap-cameron-retailers/usda-snap-cameron-retailers.parquet&#39;)
+),
+fqhc AS (
+  SELECT &quot;Site Name&quot; AS site_name, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/hrsa-cameron-fqhc/hrsa-cameron-fqhc.parquet&#39;)
+),
+walk AS (
+  SELECT NatWalkInd, AutoOwn0, HH, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/transportation-and-borders/epa-walkability-cameron/epa-walkability-cameron.parquet&#39;)
+)
+SELECT t.tract_geoid, t.NAME, t.diabetes_pct, t.access2_pct,
+       COUNT(s.Store_Type) FILTER (WHERE s.Store_Type IN (&#39;Supermarket&#39;,&#39;Super Store&#39;,&#39;Grocery Store&#39;)) AS full_snap_grocers,
+       ROUND(MIN(ST_Distance(ST_Centroid(t.g26914), f.g26914)) / 1609.344, 2) AS nearest_fqhc_mi
+FROM tracts t
+LEFT JOIN snap s ON ST_Intersects(t.g26914, s.g26914)
+CROSS JOIN fqhc f
+GROUP BY 1, 2, 3, 4
+ORDER BY t.diabetes_pct DESC LIMIT 20;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Health, Schools, Broadband &amp; Economy Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/tea-school-ratings-isd-borders-home-values/">
+        <span class="item-title">How school district lines track TEA grades and 2026 appraisals</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across all 10 Cameron County school districts (Brownsville, Harlingen, Los Fresnos, Point Isabel, San Benito, La Feria, Rio Hondo, Santa Rosa, Santa Maria, and Lyford), how do 2025 TEA A–F campus ratings align with 2026 home values and federal Opportunity Zones?</span>
+      </a></li>
+      <li><a href="/questions/broadband-divide-and-childcare-deserts/">
+        <span class="item-title">Where working 956 families face both slow internet and scarce daycare</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Cameron County ZIP codes and census tracts combine the sharpest FCC H3-8 fiber/broadband dead zones and ACS youth no-broadband rates with the fewest licensed HHSC childcare seats per child?</span>
+      </a></li>
+      <li><a href="/questions/956-commute-web-brownsville-harlingen-spi/">
+        <span class="item-title">146,000 daily jobs flowing between Brownsville, Harlingen, SPI, and Hidalgo</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Mapping 59,953 Census LODES8 tract-to-tract commute flows and 2,180 job-block clusters against Valley Metro, BMetro, and Island Metro bus routes and RGVMPO FY 2027–2030 TIP projects, which major job corridors remain transit-starved?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

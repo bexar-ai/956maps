@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>South Padre Island Leads Bar Sales ($35.6M), But Brownsville &amp; Harlingen Absorb Cameron&#39;s Deadliest Late-Night Crashes — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Cameron County&#39;s nightlife economy and its late-night roadway danger split cleanly across geography. In full-year 2025, 334 Texas Comptroller mixed-beverage pe…">
+  <link rel="canonical" href="https://956maps.com/questions/spi-vs-brownsville-harlingen-nightlife-crashes/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/spi-vs-brownsville-harlingen-nightlife-crashes/">
+  <meta property="og:title" content="South Padre Island Leads Bar Sales ($35.6M), But Brownsville &amp; Harlingen Absorb Cameron&#39;s Deadliest Late-Night Crashes — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Cameron County&#39;s nightlife economy and its late-night roadway danger split cleanly across geography. In full-year 2025, 334 Texas Comptroller mixed-beverage pe…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="South Padre Island Leads Bar Sales ($35.6M), But Brownsville &amp; Harlingen Absorb Cameron&#39;s Deadliest Late-Night Crashes — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Cameron County&#39;s nightlife economy and its late-night roadway danger split cleanly across geography. In full-year 2025, 334 Texas Comptroller mixed-beverage pe…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "South Padre Island Leads Bar Sales ($35.6M), But Brownsville & Harlingen Absorb Cameron's Deadliest Late-Night Crashes",
+  "description": "Cameron County's nightlife economy and its late-night roadway danger split cleanly across geography. In full-year 2025, 334 Texas Comptroller mixed-beverage permit holders grossed $97.54M across Cameron County (supported by 1,039 active TABC licenses out of 1,650 total records). Tourist hub South Padre Island (ZIP 78597, pop. 2,479) captured $35.57M (36.5% of county bar receipts — $14,348 per permanent resident) yet posted just 11 late-night (10 PM–3:59 AM) injury collisions (2 fatal/serious) across 2014–2023. Conversely, 733 late-night crashes (10.6% of all 6,884 injury wrecks, including 117 fatal/serious and 23 fatal) concentrate along high-speed urban corridors: East Brownsville (78521) suffered 214 late-night crashes (30 fatal/serious) on only $6.74M in bar receipts, East Harlingen (78550) logged 138 (16 K/A), Central Brownsville (78520) 121 (16 K/A), North Brownsville (78526, #2 in bar sales at $20.04M) 99 (23 K/A), and San Benito (78586) 67 late-night wrecks with 21 fatal/serious despite only $1.59M in bar sales.",
+  "url": "https://956maps.com/questions/spi-vs-brownsville-harlingen-nightlife-crashes/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Health, Schools, Broadband &amp; Economy</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Health, Schools, Broadband &amp; Economy</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Do the ZIP codes dominating Cameron County&#39;s Texas Comptroller mixed-beverage bar sales and 1,650 active TABC alcohol licenses — led by South Padre Island, Brownsville, and Harlingen — also post the highest concentrations of late-night severe crashes?</p>
+    <h1>South Padre Island Leads Bar Sales ($35.6M), But Brownsville &amp; Harlingen Absorb Cameron&#39;s Deadliest Late-Night Crashes</h1>
+    <p class="lead">Cameron County&#39;s nightlife economy and its late-night roadway danger split cleanly across geography. In full-year 2025, 334 Texas Comptroller mixed-beverage permit holders grossed $97.54M across Cameron County (supported by 1,039 active TABC licenses out of 1,650 total records). Tourist hub South Padre Island (ZIP 78597, pop. 2,479) captured $35.57M (36.5% of county bar receipts — $14,348 per permanent resident) yet posted just 11 late-night (10 PM–3:59 AM) injury collisions (2 fatal/serious) across 2014–2023. Conversely, 733 late-night crashes (10.6% of all 6,884 injury wrecks, including 117 fatal/serious and 23 fatal) concentrate along high-speed urban corridors: East Brownsville (78521) suffered 214 late-night crashes (30 fatal/serious) on only $6.74M in bar receipts, East Harlingen (78550) logged 138 (16 K/A), Central Brownsville (78520) 121 (16 K/A), North Brownsville (78526, #2 in bar sales at $20.04M) 99 (23 K/A), and San Benito (78586) 67 late-night wrecks with 21 fatal/serious despite only $1.59M in bar sales.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/spi-vs-brownsville-harlingen-nightlife-crashes/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for tx-comptroller-cameron-mixed-beverage, tx-cameron-tabc-alcohol-licenses, rgvmpo-collisions-severity, and census-tiger-cameron-zctas. Do the ZIP codes dominating Cameron County&#39;s Texas Comptroller mixed-beverage bar sales and 1,650 active TABC alcohol licenses — led by South Padre Island, Brownsville, and Harlingen — also post the highest concentrations of late-night severe crashes? Sum recent annual total_receipts, liquor_receipts, and beer_receipts by location_zip and location_city in tx-comptroller-cameron-mixed-beverage (filtering on obligation_end_date_yyyymmdd), count active permits by ZIP in tx-cameron-tabc-alcohol-licenses, and spatially join late-night (Hour_of_Da &gt;= 22 OR Hour_of_Da &lt;= 3) rgvmpo-collisions-severity (Crash_Seve) to census-tiger-cameron-zctas." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">#1 Bar Sales ZIP (2025)</div>
+      <div class="kpi-val">ZIP 78597 ($35.6M)</div>
+      <div class="kpi-detail">South Padre Island = 36.5% of $97.5M county total, yet only 11 late crashes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">#1 Late-Night Crash ZIP</div>
+      <div class="kpi-val">ZIP 78521 (214 wrecks)</div>
+      <div class="kpi-detail">East Brownsville: 30 fatal/serious late crashes on $6.7M bar sales</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Late-Night Crash Toll</div>
+      <div class="kpi-val">733 wrecks</div>
+      <div class="kpi-detail">117 fatal/serious (23 fatal) between 10 PM–3:59 AM (2014–2023)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Active TABC Licenses</div>
+      <div class="kpi-val">1,039</div>
+      <div class="kpi-detail">Active out of 1,650 total TABC rows; 334 mixed-beverage filers in 2025</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County 2025 Bar Sales by ZIP vs. Late-Night Injury Crashes (10 PM–4 AM)">
+    <div id="sa-q-map-root" data-question-id="spi-vs-brownsville-harlingen-nightlife-crashes" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County 2025 Bar Sales by ZIP vs. Late-Night Injury Crashes (10 PM–4 AM)</h2>
+          <p class="sa-q-map-sub">17 ZCTAs shaded by 2025 Comptroller mixed-beverage receipts, overlaid with 380 late-night crashes (all K/A fatal &amp; serious + recent B/C)</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Cameron County ZIP Codes: 2025 Mixed-Beverage Sales, Active TABC Licenses &amp; Late-Night Crashes</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">ZIP Code &amp; Area</th><th class="r">2025 Bar Sales</th><th class="r">Bar Filers</th><th class="r">Active TABC</th><th class="r">Late Crashes (% All)</th><th class="r">Late Fatal/Serious</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">78597 · South Padre Island</td><td class="r">$35.57M</td><td class="r">57</td><td class="r">97</td><td class="r">11 (13%)</td><td class="r">2</td>
+          </tr>
+          <tr>
+            <td class="l">78526 · North Brownsville / Olmito</td><td class="r">$20.04M</td><td class="r">61</td><td class="r">118</td><td class="r">99 (15%)</td><td class="r">23 (2 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78550 · East Harlingen</td><td class="r">$11.92M</td><td class="r">45</td><td class="r">170</td><td class="r">138 (9%)</td><td class="r">16 (5 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78520 · Central Brownsville</td><td class="r">$8.73M</td><td class="r">77</td><td class="r">180</td><td class="r">121 (9%)</td><td class="r">16 (4 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78552 · West Harlingen</td><td class="r">$7.65M</td><td class="r">26</td><td class="r">72</td><td class="r">31 (7%)</td><td class="r">3 (1 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78521 · East Brownsville</td><td class="r">$6.74M</td><td class="r">28</td><td class="r">145</td><td class="r">214 (11%)</td><td class="r">30 (6 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78578 · Port Isabel / Laguna Vista</td><td class="r">$3.13M</td><td class="r">14</td><td class="r">63</td><td class="r">10 (24%)</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">78575 · Olmito</td><td class="r">$1.68M</td><td class="r">8</td><td class="r">16</td><td class="r">7 (21%)</td><td class="r">1</td>
+          </tr>
+          <tr>
+            <td class="l">78586 · San Benito</td><td class="r">$1.59M</td><td class="r">13</td><td class="r">84</td><td class="r">67 (11%)</td><td class="r">21 (4 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78559 · La Feria</td><td class="r">$0.38M</td><td class="r">3</td><td class="r">32</td><td class="r">6 (14%)</td><td class="r">1</td>
+          </tr>
+          <tr>
+            <td class="l">78566 · Los Fresnos</td><td class="r">$0.12M</td><td class="r">3</td><td class="r">35</td><td class="r">16 (18%)</td><td class="r">2</td>
+          </tr>
+          <tr>
+            <td class="l">78583 · Rio Hondo</td><td class="r">$0</td><td class="r">0</td><td class="r">9</td><td class="r">9 (21%)</td><td class="r">2 (1 fatal)</td>
+          </tr>
+          <tr>
+            <td class="l">78593 · Santa Rosa</td><td class="r">$0</td><td class="r">0</td><td class="r">8</td><td class="r">4 (17%)</td><td class="r">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Mixed-beverage receipts use 2025 (the latest complete calendar year; 2026 includes 11 months through Nov 30, 2026 at $85.65M) and cover on-premise liquor/bar permittees, excluding grocery/package-store off-premise sales. TABC counts filter to primary_status = Active (1,039 of 1,650 rows). RGVMPO collision records span 2014–2023 injury crashes; map points display all 117 fatal/serious late-night wrecks plus 263 recent minor/possible injury late-night crashes while KPIs and table totals cover 100% of records.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/economy-and-housing/tx-comptroller-cameron-mixed-beverage/collection.json">Comptroller Bar Sales</a> <a class="ds-chip" href="/#/economy-and-housing/tx-cameron-tabc-alcohol-licenses/collection.json">TABC Alcohol Licenses</a> <a class="ds-chip" href="/#/safety-and-emergency/rgvmpo-collisions-severity/collection.json">RGVMPO Severe Collisions</a> <a class="ds-chip" href="/#/civic-and-boundaries/census-tiger-cameron-zctas/collection.json">ZIP Code Areas (ZCTAs)</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH zctas AS (
+  SELECT ZCTA5 AS zip, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-zctas/census-tiger-cameron-zctas.parquet&#39;)
+),
+mb AS (
+  SELECT LEFT(location_zip, 5) AS zip, SUM(total_receipts) AS rev_2025,
+         COUNT(DISTINCT tabc_permit_number) AS bar_permits
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/tx-comptroller-cameron-mixed-beverage/tx-comptroller-cameron-mixed-beverage.parquet&#39;)
+  WHERE EXTRACT(YEAR FROM obligation_end_date_yyyymmdd) = 2025 GROUP BY 1
+),
+tabc AS (
+  SELECT LEFT(zip, 5) AS zip, COUNT(*) FILTER (WHERE primary_status = &#39;Active&#39;) AS active_lic
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/tx-cameron-tabc-alcohol-licenses/tx-cameron-tabc-alcohol-licenses.parquet&#39;) GROUP BY 1
+)
+SELECT z.zip, COALESCE(mb.rev_2025, 0) AS rev_2025, COALESCE(t.active_lic, 0) AS active_tabc,
+       COUNT(c.Crash_ID) FILTER (WHERE CAST(LEFT(c.Hour_of_Da, 2) AS INT) &gt;= 22 OR CAST(LEFT(c.Hour_of_Da, 2) AS INT) &lt;= 3) AS late_crashes
+FROM zctas z
+LEFT JOIN mb USING (zip)
+LEFT JOIN tabc t USING (zip)
+LEFT JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/rgvmpo-collisions-severity/rgvmpo-collisions-severity.parquet&#39;) c
+  ON ST_Intersects(z.g26914, ST_Transform(c.geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true))
+GROUP BY 1, 2, 3 ORDER BY rev_2025 DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH zctas AS (
+  SELECT ZCTA5 AS zip, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g26914
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-zctas/census-tiger-cameron-zctas.parquet&#39;)
+),
+mb AS (
+  SELECT LEFT(location_zip, 5) AS zip, SUM(total_receipts) AS rev_2025,
+         COUNT(DISTINCT tabc_permit_number) AS bar_permits
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/tx-comptroller-cameron-mixed-beverage/tx-comptroller-cameron-mixed-beverage.parquet&#39;)
+  WHERE EXTRACT(YEAR FROM obligation_end_date_yyyymmdd) = 2025 GROUP BY 1
+),
+tabc AS (
+  SELECT LEFT(zip, 5) AS zip, COUNT(*) FILTER (WHERE primary_status = &#39;Active&#39;) AS active_lic
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/tx-cameron-tabc-alcohol-licenses/tx-cameron-tabc-alcohol-licenses.parquet&#39;) GROUP BY 1
+)
+SELECT z.zip, COALESCE(mb.rev_2025, 0) AS rev_2025, COALESCE(t.active_lic, 0) AS active_tabc,
+       COUNT(c.Crash_ID) FILTER (WHERE CAST(LEFT(c.Hour_of_Da, 2) AS INT) &gt;= 22 OR CAST(LEFT(c.Hour_of_Da, 2) AS INT) &lt;= 3) AS late_crashes
+FROM zctas z
+LEFT JOIN mb USING (zip)
+LEFT JOIN tabc t USING (zip)
+LEFT JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/safety-and-emergency/rgvmpo-collisions-severity/rgvmpo-collisions-severity.parquet&#39;) c
+  ON ST_Intersects(z.g26914, ST_Transform(c.geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true))
+GROUP BY 1, 2, 3 ORDER BY rev_2025 DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Health, Schools, Broadband &amp; Economy Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/diabetes-uninsured-hotspots-food-and-clinics/">
+        <span class="item-title">Up to 30.3% adult diabetes and 54.6% uninsured — mapped against clinics and groceries</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Cameron County census tracts combine peak 2025 CDC PLACES adult diabetes (up to 30.3%) and uninsured rates (up to 54.6%) with the fewest SNAP full-service grocery stores, lowest EPA walkability, and longest distance to an HRSA FQHC clinic?</span>
+      </a></li>
+      <li><a href="/questions/tea-school-ratings-isd-borders-home-values/">
+        <span class="item-title">How school district lines track TEA grades and 2026 appraisals</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across all 10 Cameron County school districts (Brownsville, Harlingen, Los Fresnos, Point Isabel, San Benito, La Feria, Rio Hondo, Santa Rosa, Santa Maria, and Lyford), how do 2025 TEA A–F campus ratings align with 2026 home values and federal Opportunity Zones?</span>
+      </a></li>
+      <li><a href="/questions/broadband-divide-and-childcare-deserts/">
+        <span class="item-title">Where working 956 families face both slow internet and scarce daycare</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Cameron County ZIP codes and census tracts combine the sharpest FCC H3-8 fiber/broadband dead zones and ACS youth no-broadband rates with the fewest licensed HHSC childcare seats per child?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

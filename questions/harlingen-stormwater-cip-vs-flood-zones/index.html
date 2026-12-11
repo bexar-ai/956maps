@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>248 of 638 Harlingen Floodplain Homes Sit Outside Localized City Drainage Projects and Ponds — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Inside Harlingen&#39;s 26,674-acre city limits, FEMA Special Flood Hazard Areas (SFHAs) cover 2,693.4 acres (10.1% of the city) and contain 864 buildings, includin…">
+  <link rel="canonical" href="https://956maps.com/questions/harlingen-stormwater-cip-vs-flood-zones/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/harlingen-stormwater-cip-vs-flood-zones/">
+  <meta property="og:title" content="248 of 638 Harlingen Floodplain Homes Sit Outside Localized City Drainage Projects and Ponds — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Inside Harlingen&#39;s 26,674-acre city limits, FEMA Special Flood Hazard Areas (SFHAs) cover 2,693.4 acres (10.1% of the city) and contain 864 buildings, includin…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="248 of 638 Harlingen Floodplain Homes Sit Outside Localized City Drainage Projects and Ponds — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Inside Harlingen&#39;s 26,674-acre city limits, FEMA Special Flood Hazard Areas (SFHAs) cover 2,693.4 acres (10.1% of the city) and contain 864 buildings, includin…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "248 of 638 Harlingen Floodplain Homes Sit Outside Localized City Drainage Projects and Ponds",
+  "description": "Inside Harlingen's 26,674-acre city limits, FEMA Special Flood Hazard Areas (SFHAs) cover 2,693.4 acres (10.1% of the city) and contain 864 buildings, including 638 residential homes out of 20,809 citywide. Of Harlingen's 170 Capital Improvement Projects, 29 target Drainage & Stormwater (25 completed and 4 active in design, planning, or construction). However, one record — the 2021 Harlingen HUC10 Flood Protection Planning Study — spans 190,298 acres across the full watershed and masks neighborhood-level gaps. Auditing the 28 site-specific drainage CIPs instead reveals that 213 floodplain homes (33.4%) sit directly inside a project boundary and 369 (57.8%) lie within 250 meters, while Harlingen's 14 municipal detention ponds (19.0 acres) reach just 55 SFHA homes within 250 meters. Cameron County Drainage District No. 5's 383 ditch segments (222.0 miles) carry the heaviest load, covering 471 SFHA homes (73.8%) within 500 meters — yet 248 floodplain homes (38.9%) remain beyond 250 meters of any localized city drainage CIP or detention pond, and 73 (11.4%) fall outside all three systems.",
+  "url": "https://956maps.com/questions/harlingen-stormwater-cip-vs-flood-zones/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Hurricanes, Storm Surge, Levees &amp; Resacas</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Hurricanes, Storm Surge, Levees &amp; Resacas</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">How well do Harlingen&#39;s 170 Capital Improvement Projects, 14 municipal detention ponds, and CCDD5 drainage ditches cover residential buildings sitting inside FEMA Special Flood Hazard Areas?</p>
+    <h1>248 of 638 Harlingen Floodplain Homes Sit Outside Localized City Drainage Projects and Ponds</h1>
+    <p class="lead">Inside Harlingen&#39;s 26,674-acre city limits, FEMA Special Flood Hazard Areas (SFHAs) cover 2,693.4 acres (10.1% of the city) and contain 864 buildings, including 638 residential homes out of 20,809 citywide. Of Harlingen&#39;s 170 Capital Improvement Projects, 29 target Drainage &amp; Stormwater (25 completed and 4 active in design, planning, or construction). However, one record — the 2021 Harlingen HUC10 Flood Protection Planning Study — spans 190,298 acres across the full watershed and masks neighborhood-level gaps. Auditing the 28 site-specific drainage CIPs instead reveals that 213 floodplain homes (33.4%) sit directly inside a project boundary and 369 (57.8%) lie within 250 meters, while Harlingen&#39;s 14 municipal detention ponds (19.0 acres) reach just 55 SFHA homes within 250 meters. Cameron County Drainage District No. 5&#39;s 383 ditch segments (222.0 miles) carry the heaviest load, covering 471 SFHA homes (73.8%) within 500 meters — yet 248 floodplain homes (38.9%) remain beyond 250 meters of any localized city drainage CIP or detention pond, and 73 (11.4%) fall outside all three systems.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/harlingen-stormwater-cip-vs-flood-zones/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for harlingen-cip, harlingen-detention-ponds, cameron-ccdd5-ditches, and fema-nfhl-flood-zones. How well do Harlingen&#39;s 170 Capital Improvement Projects, 14 municipal detention ponds, and CCDD5 drainage ditches cover residential buildings sitting inside FEMA Special Flood Hazard Areas? Clip fema-nfhl-flood-zones (SFHA_TF = &#39;T&#39;) to Harlingen, measure area and overlap with harlingen-cip (filter drainage/stormwater projects, check COMPLETED), harlingen-detention-ponds, and 500m buffers of cameron-ccdd5-ditches in EPSG:26914 to highlight unserved flood pockets." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">SFHA Homes in Harlingen</div>
+      <div class="kpi-val">638</div>
+      <div class="kpi-detail">2,693.4 FEMA 100-yr acres (864 total buildings)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Inside Local Drainage CIP</div>
+      <div class="kpi-val">33.4%</div>
+      <div class="kpi-detail">213 of 638 homes (369 within 250 m)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Beyond City CIP &amp; Ponds</div>
+      <div class="kpi-val">248</div>
+      <div class="kpi-detail">38.9% outside 250 m of local CIP &amp; 14 ponds</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Unserved by All 3 Systems</div>
+      <div class="kpi-val">73</div>
+      <div class="kpi-detail">11.4% also &gt;500 m from 222 mi CCDD5 ditches</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Harlingen FEMA Floodplain Homes vs. Localized Drainage CIPs, Detention Ponds &amp; CCDD5 Ditches">
+    <div id="sa-q-map-root" data-question-id="harlingen-stormwater-cip-vs-flood-zones" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Harlingen FEMA Floodplain Homes vs. Localized Drainage CIPs, Detention Ponds &amp; CCDD5 Ditches</h2>
+          <p class="sa-q-map-sub">Click floodplain zones, drainage CIP footprints, CCDD5 ditches, or unserved SFHA home markers to inspect coverage gaps.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top Harlingen Localized Drainage &amp; Stormwater CIPs by Floodplain Home Coverage</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Drainage CIP Project</th><th class="l">Phase</th><th class="r">Project Acres</th><th class="r">SFHA Acres</th><th class="r">SFHA Homes In</th><th class="r">Within 250 m</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">2009 Lipscomb Drainage Ditch</td><td class="l">Completed</td><td class="r">2,162.2</td><td class="r">630.3</td><td class="r">213</td><td class="r">309</td>
+          </tr>
+          <tr>
+            <td class="l">2019 Halpin Road Improvements</td><td class="l">Completed</td><td class="r">4.3</td><td class="r">0.0</td><td class="r">0</td><td class="r">42</td>
+          </tr>
+          <tr>
+            <td class="l">2020 Ibwc Dredging &amp; Cleaning Of Arroyo Colorado (Estimates)</td><td class="l">Completed</td><td class="r">251.2</td><td class="r">52.2</td><td class="r">0</td><td class="r">17</td>
+          </tr>
+          <tr>
+            <td class="l">2012 Jefferson Ditch</td><td class="l">Completed</td><td class="r">2,023.9</td><td class="r">17.8</td><td class="r">0</td><td class="r">7</td>
+          </tr>
+          <tr>
+            <td class="l">2019 Becky Lane Storm Drain Improvements</td><td class="l">Completed</td><td class="r">0.1</td><td class="r">0.0</td><td class="r">0</td><td class="r">1</td>
+          </tr>
+          <tr>
+            <td class="l">2020 Dixieland Rd. Ditch Improvements</td><td class="l">Completed</td><td class="r">1,407.4</td><td class="r">20.7</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">2020/2021 - 9Th &amp; 13Th St. Storm Sewer Improvements</td><td class="l">Completed</td><td class="r">172.8</td><td class="r">0.2</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">2008-2012 Northwest Improvements Phase I, Ii, Iii, &amp; Iv</td><td class="l">Completed</td><td class="r">434.6</td><td class="r">0.0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">2008 Downtown &amp; Laterals Storm Sewer Drainage Project</td><td class="l">Completed</td><td class="r">296.5</td><td class="r">0.0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">2012-2014 Buchanan, Hays &amp; M St Phase I,Ii,Iii,Iv,&amp;V</td><td class="l">Completed</td><td class="r">160.7</td><td class="r">0.0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">2008 Matz/New Combes</td><td class="l">Completed</td><td class="r">108.7</td><td class="r">0.0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Wichita Avenue Stormwater System Improvements</td><td class="l">Design</td><td class="r">87.8</td><td class="r">0.0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Harlingen&#39;s CIP GIS layer omits dollar values (`TOTAL_BUDGET` is null or zero across all 170 records), so coverage is audited by spatial footprint and project status rather than budget dollars. The 190,298-acre 2021 Harlingen HUC10 Flood Protection Planning Study polygon is excluded from site-specific coverage metrics because it blankets the entire city watershed. Buffer distances (250 m for CIPs/ponds, 500 m for CCDD5 ditches) approximate hydraulic service areas rather than engineered watershed-routing models.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/infrastructure-and-utilities/harlingen-cip/collection.json">Harlingen Capital Projects</a> <a class="ds-chip" href="/#/infrastructure-and-utilities/harlingen-detention-ponds/collection.json">Harlingen Detention Ponds</a> <a class="ds-chip" href="/#/infrastructure-and-utilities/cameron-ccdd5-ditches/collection.json">CCDD5 Drainage Ditches</a> <a class="ds-chip" href="/#/environment-and-water/fema-nfhl-flood-zones/collection.json">FEMA NFHL Flood Zones</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+
+WITH har AS (
+  SELECT ST_MakeValid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/cameron-cities-2026/cameron-cities-2026.parquet&#39;)
+  WHERE upper(CITY) = &#39;HARLINGEN&#39;
+),
+sfha AS (
+  SELECT ST_Union_Agg(ST_Intersection(ST_MakeValid(ST_Transform(f.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)), har.g)) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/fema-nfhl-flood-zones/fema-nfhl-flood-zones.parquet&#39;) f, har
+  WHERE f.SFHA_TF = &#39;T&#39; AND ST_Intersects(ST_Transform(f.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true), har.g)
+),
+local_cip AS (
+  SELECT ST_Union_Agg(ST_MakeValid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true))) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/harlingen-cip/harlingen-cip.parquet&#39;)
+  WHERE upper(COALESCE(CATEGORY,&#39;&#39;)) LIKE &#39;%DRAIN%&#39;
+    AND ST_Area(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true))/4046.856 &lt; 5000
+),
+pond_buf AS (
+  SELECT ST_Buffer(ST_Union_Agg(ST_MakeValid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true))), 250) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/harlingen-detention-ponds/harlingen-detention-ponds.parquet&#39;)
+),
+ditch_buf AS (
+  SELECT ST_Union_Agg(ST_Buffer(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true), 500)) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/cameron-ccdd5-ditches/cameron-ccdd5-ditches.parquet&#39;)
+),
+sfha_res AS (
+  SELECT b.BUILD_ID, ST_Centroid(ST_Transform(b.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)) AS pt
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/usa-structures-buildings/usa-structures-buildings.parquet&#39;) b, har, sfha
+  WHERE b.OCC_CLS = &#39;Residential&#39; AND ST_Intersects(ST_Centroid(ST_Transform(b.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)), har.g)
+    AND ST_Intersects(ST_Centroid(ST_Transform(b.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)), sfha.g)
+)
+SELECT count(*) AS sfha_homes,
+  count(*) FILTER (WHERE ST_Intersects(pt, local_cip.g)) AS inside_local_drain_cip,
+  count(*) FILTER (WHERE ST_DWithin(pt, local_cip.g, 250)) AS within_250m_drain_cip,
+  count(*) FILTER (WHERE ST_Intersects(pt, pond_buf.g)) AS within_250m_pond,
+  count(*) FILTER (WHERE ST_Intersects(pt, ditch_buf.g)) AS within_500m_ccdd5_ditch,
+  count(*) FILTER (WHERE NOT ST_DWithin(pt, local_cip.g, 250) AND NOT ST_Intersects(pt, pond_buf.g) AND NOT ST_Intersects(pt, ditch_buf.g)) AS unserved_all
+FROM sfha_res, local_cip, pond_buf, ditch_buf;">Copy SQL</button>
+      </div>
+      <pre><code>INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+
+WITH har AS (
+  SELECT ST_MakeValid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/cameron-cities-2026/cameron-cities-2026.parquet&#39;)
+  WHERE upper(CITY) = &#39;HARLINGEN&#39;
+),
+sfha AS (
+  SELECT ST_Union_Agg(ST_Intersection(ST_MakeValid(ST_Transform(f.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)), har.g)) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/fema-nfhl-flood-zones/fema-nfhl-flood-zones.parquet&#39;) f, har
+  WHERE f.SFHA_TF = &#39;T&#39; AND ST_Intersects(ST_Transform(f.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true), har.g)
+),
+local_cip AS (
+  SELECT ST_Union_Agg(ST_MakeValid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true))) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/harlingen-cip/harlingen-cip.parquet&#39;)
+  WHERE upper(COALESCE(CATEGORY,&#39;&#39;)) LIKE &#39;%DRAIN%&#39;
+    AND ST_Area(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true))/4046.856 &lt; 5000
+),
+pond_buf AS (
+  SELECT ST_Buffer(ST_Union_Agg(ST_MakeValid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true))), 250) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/harlingen-detention-ponds/harlingen-detention-ponds.parquet&#39;)
+),
+ditch_buf AS (
+  SELECT ST_Union_Agg(ST_Buffer(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true), 500)) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/cameron-ccdd5-ditches/cameron-ccdd5-ditches.parquet&#39;)
+),
+sfha_res AS (
+  SELECT b.BUILD_ID, ST_Centroid(ST_Transform(b.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)) AS pt
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/usa-structures-buildings/usa-structures-buildings.parquet&#39;) b, har, sfha
+  WHERE b.OCC_CLS = &#39;Residential&#39; AND ST_Intersects(ST_Centroid(ST_Transform(b.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)), har.g)
+    AND ST_Intersects(ST_Centroid(ST_Transform(b.geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)), sfha.g)
+)
+SELECT count(*) AS sfha_homes,
+  count(*) FILTER (WHERE ST_Intersects(pt, local_cip.g)) AS inside_local_drain_cip,
+  count(*) FILTER (WHERE ST_DWithin(pt, local_cip.g, 250)) AS within_250m_drain_cip,
+  count(*) FILTER (WHERE ST_Intersects(pt, pond_buf.g)) AS within_250m_pond,
+  count(*) FILTER (WHERE ST_Intersects(pt, ditch_buf.g)) AS within_500m_ccdd5_ditch,
+  count(*) FILTER (WHERE NOT ST_DWithin(pt, local_cip.g, 250) AND NOT ST_Intersects(pt, pond_buf.g) AND NOT ST_Intersects(pt, ditch_buf.g)) AS unserved_all
+FROM sfha_res, local_cip, pond_buf, ditch_buf;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Hurricanes, Storm Surge, Levees &amp; Resacas Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/cat1-cat3-cat5-surge-coastal-cities-billions/">
+        <span class="item-title">How coastal Cameron disappears from Category 1 to Category 5</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across South Padre Island, Port Isabel, Laguna Vista, Bayview, and Starbase, how many buildings and how many billions in 2026 CCAD appraised value get inundated under NOAA SLOSH Category 1, 3, and 5 hurricane storm surge?</span>
+      </a></li>
+      <li><a href="/questions/usibwc-levees-546k-people-behind-the-wall/">
+        <span class="item-title">Mapping the low ground protected by USIBWC&#39;s Rio Grande levees</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Behind the three FEMA-accredited USIBWC Lower Rio Grande flood-control levees shielding 546,740 people and 190,000 structures, how many Cameron County buildings sit on low-lying 5m LiDAR ground right behind the levee wall vs. inside unprotected FEMA floodways?</span>
+      </a></li>
+      <li><a href="/questions/spi-tirz-real-estate-boom-inside-ve-zones/">
+        <span class="item-title">A decade of South Padre Island value gains inside wave-action zones</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much did 2014–2024 market values surge across South Padre Island&#39;s 277 TIRZ redevelopment parcels sitting directly inside FEMA coastal wave-action Zone VE and NOAA +3 ft to +6 ft sea-level-rise inundation zones?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

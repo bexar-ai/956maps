@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 High-Hazard Dams (1 in Poor Condition) Sit Within 2 km of 3,468 Buildings Across Flat Rio Grande Delta Terrain — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Across Cameron County&#39;s 42 USACE National Inventory of Dams structures (94,997 acre-feet combined max storage), 3 carry a High Hazard Potential rating (zero Si…">
+  <link rel="canonical" href="https://956maps.com/questions/historic-hurricanes-and-high-hazard-dams/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/historic-hurricanes-and-high-hazard-dams/">
+  <meta property="og:title" content="3 High-Hazard Dams (1 in Poor Condition) Sit Within 2 km of 3,468 Buildings Across Flat Rio Grande Delta Terrain — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Across Cameron County&#39;s 42 USACE National Inventory of Dams structures (94,997 acre-feet combined max storage), 3 carry a High Hazard Potential rating (zero Si…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3 High-Hazard Dams (1 in Poor Condition) Sit Within 2 km of 3,468 Buildings Across Flat Rio Grande Delta Terrain — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Across Cameron County&#39;s 42 USACE National Inventory of Dams structures (94,997 acre-feet combined max storage), 3 carry a High Hazard Potential rating (zero Si…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "3 High-Hazard Dams (1 in Poor Condition) Sit Within 2 km of 3,468 Buildings Across Flat Rio Grande Delta Terrain",
+  "description": "Across Cameron County's 42 USACE National Inventory of Dams structures (94,997 acre-feet combined max storage), 3 carry a High Hazard Potential rating (zero Significant, 39 Low), and 6 dams overall are rated in Poor condition. The single sharpest inland risk is Raw Water Reservoir No 2 Levee (TX07013, built 1996, rated High Hazard / Poor condition), with 2,298 buildings (1,938 homes) inside 2 km and a +22.0-ft crest-to-low-ground drop on 5-meter USGS LiDAR. Century-old La Feria Reservoir Levee (TX04058, built 1926, High Hazard / Fair, 20 ft tall, 2,480 acre-ft) sits within 2 km of 1,025 buildings (913 homes), while Cameron County WCID No 1 Reservoir Dam (TX05983, 1940, 1,200 acre-ft) borders 163 structures. Even Low-Hazard, unrated impoundments sit beside dense subdivisions — including Lakeway Subdivision Lake Dam (2,832 buildings within 2 km), Rancho Viejo Dam B (2,667), and 1914 Main Reservoir Levee (2,100, 4,500 acre-ft). Countywide, 20,919 unique buildings lie within 2 km of at least one inventoried dam, under a corridor hit by 152 NOAA severe windstorm events (1961–2023), including 33 hurricane-force wind events (>=64 kt, peaking at 100 kt in May 2000).",
+  "url": "https://956maps.com/questions/historic-hurricanes-and-high-hazard-dams/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Hurricanes, Storm Surge, Levees &amp; Resacas</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Hurricanes, Storm Surge, Levees &amp; Resacas</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Overlaying NOAA&#39;s 152 historic tropical cyclone tracks (including Beulah 1967, Allen 1980, and Dolly 2008) with the 42 USACE National Inventory of Dams structures and 5m LiDAR elevation, which high- or significant-hazard dams sit upstream of dense subdivisions?</p>
+    <h1>3 High-Hazard Dams (1 in Poor Condition) Sit Within 2 km of 3,468 Buildings Across Flat Rio Grande Delta Terrain</h1>
+    <p class="lead">Across Cameron County&#39;s 42 USACE National Inventory of Dams structures (94,997 acre-feet combined max storage), 3 carry a High Hazard Potential rating (zero Significant, 39 Low), and 6 dams overall are rated in Poor condition. The single sharpest inland risk is Raw Water Reservoir No 2 Levee (TX07013, built 1996, rated High Hazard / Poor condition), with 2,298 buildings (1,938 homes) inside 2 km and a +22.0-ft crest-to-low-ground drop on 5-meter USGS LiDAR. Century-old La Feria Reservoir Levee (TX04058, built 1926, High Hazard / Fair, 20 ft tall, 2,480 acre-ft) sits within 2 km of 1,025 buildings (913 homes), while Cameron County WCID No 1 Reservoir Dam (TX05983, 1940, 1,200 acre-ft) borders 163 structures. Even Low-Hazard, unrated impoundments sit beside dense subdivisions — including Lakeway Subdivision Lake Dam (2,832 buildings within 2 km), Rancho Viejo Dam B (2,667), and 1914 Main Reservoir Levee (2,100, 4,500 acre-ft). Countywide, 20,919 unique buildings lie within 2 km of at least one inventoried dam, under a corridor hit by 152 NOAA severe windstorm events (1961–2023), including 33 hurricane-force wind events (&gt;=64 kt, peaking at 100 kt in May 2000).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/historic-hurricanes-and-high-hazard-dams/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for noaa-hurricane-tracks, usace-nid-dams, usa-structures-buildings, and usgs-cameron-lidar-dem. Overlaying NOAA&#39;s 152 historic tropical cyclone tracks (including Beulah 1967, Allen 1980, and Dolly 2008) with the 42 USACE National Inventory of Dams structures and 5m LiDAR elevation, which high- or significant-hazard dams sit upstream of dense subdivisions? Filter usace-nid-dams by HAZARD_POTENTIAL, CONDITION_ASSESSMENT, PRIMARY_PURPOSE, DAM_HEIGHT, and MAX_STORAGE. Count usa-structures-buildings within 2 km of each dam in EPSG:26914, sample usgs-cameron-lidar-dem crest-to-structure elevation drop, and tabulate direct-hit storm frequency from noaa-hurricane-tracks." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">High-Hazard Dams</div>
+      <div class="kpi-val">3 of 42</div>
+      <div class="kpi-detail">1 Poor (TX07013), 2 Fair; 6 Poor-condition dams total</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Buildings Within 2 km (High)</div>
+      <div class="kpi-val">3,468</div>
+      <div class="kpi-detail">2,966 residential homes near the 3 High-Hazard dams</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Buildings Near Any Dam</div>
+      <div class="kpi-val">20,919</div>
+      <div class="kpi-detail">Unique structures within 2 km of Cameron&#39;s 42 NID dams</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Hurricane-Force Wind Events</div>
+      <div class="kpi-val">33 of 152</div>
+      <div class="kpi-detail">NOAA tracks &gt;=64 kt (1961–2023); peak 100 kt</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County USACE Dams, High-Hazard 2 km Buffers &amp; NOAA Severe Windstorm Tracks">
+    <div id="sa-q-map-root" data-question-id="historic-hurricanes-and-high-hazard-dams" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County USACE Dams, High-Hazard 2 km Buffers &amp; NOAA Severe Windstorm Tracks</h2>
+          <p class="sa-q-map-sub">Click any dam marker, High-Hazard buffer ring, or windstorm track to inspect hazard rating, condition, storage, LiDAR drop, and nearby homes.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Cameron County High-Hazard and Most Populated Dam Buffers (2 km Radius &amp; 5 m LiDAR Drop)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Dam / Levee (NID ID)</th><th class="l">Hazard</th><th class="l">Condition</th><th class="r">Height / Max Storage</th><th class="r">Built</th><th class="r">Buildings (2 km)</th><th class="r">Crest-to-P10 Drop</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Raw Water Reservoir No 2 Levee (TX07013)</td><td class="l">High</td><td class="l">Poor</td><td class="r">10 ft / 105 af</td><td class="r">1996</td><td class="r">2,298 (1,938 res)</td><td class="r">+22.0 ft</td>
+          </tr>
+          <tr>
+            <td class="l">La Feria Reservoir Levee (TX04058)</td><td class="l">High</td><td class="l">Fair</td><td class="r">20 ft / 2,480 af</td><td class="r">1926</td><td class="r">1,025 (913 res)</td><td class="r">+36.5 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Cameron County Wcid No 1 Reservoir Dam (TX05983)</td><td class="l">High</td><td class="l">Fair</td><td class="r">12 ft / 1,200 af</td><td class="r">1940</td><td class="r">163 (131 res)</td><td class="r">+17.0 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Lakeway Subdivision Lake Dam (TX05842)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">8 ft / 122 af</td><td class="r">1981</td><td class="r">2,832 (2,615 res)</td><td class="r">+9.4 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Rancho Viejo Dam B (TX06230)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">7 ft / 150 af</td><td class="r">—</td><td class="r">2,667 (2,459 res)</td><td class="r">+8.7 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Main Reservoir Levee (TX04064)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">9 ft / 4,500 af</td><td class="r">1914</td><td class="r">2,100 (2,046 res)</td><td class="r">+15.3 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Dixieland Reservoir (TX04051)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">8 ft / 1,205 af</td><td class="r">1970</td><td class="r">1,932 (1,685 res)</td><td class="r">+5.8 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Treasure Hills Dam (TX06376)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">9 ft / 129 af</td><td class="r">1985</td><td class="r">1,790 (1,537 res)</td><td class="r">+3.5 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Rancho Viejo Dam A (TX06229)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">7 ft / 295 af</td><td class="r">—</td><td class="r">1,697 (1,544 res)</td><td class="r">+10.4 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Rancho Viejo Dam C (TX06231)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">7 ft / 300 af</td><td class="r">—</td><td class="r">1,528 (1,366 res)</td><td class="r">+3.6 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Montgomery Dam (TX04053)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">21 ft / 505 af</td><td class="r">1963</td><td class="r">1,010 (862 res)</td><td class="r">+8.2 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Cameron County Fwsd No 1 Res No 3 Levee (TX06405)</td><td class="l">Low</td><td class="l">Not Rated</td><td class="r">10 ft / 283 af</td><td class="r">1955</td><td class="r">998 (921 res)</td><td class="r">+11.5 ft</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Although cataloged as `noaa-hurricane-tracks`, the 152 LineString features in the catalog are NOAA Storm Prediction Center severe windstorm tracks (1961–2023) with wind speeds in knots (`mag`) rather than named NHC/IBTrACS tropical cyclone centerlines (such as Beulah 1967, Allen 1980, or Dolly 2008). Crest-to-low-ground drop combines USGS 5 m bare-earth LiDAR at each dam coordinate plus NID `DAM_HEIGHT` minus the 10th-percentile terrain elevation within 2 km; radial 2 km buffers are screening proxies, not hydraulic dam-breach inundation models.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-and-water/noaa-hurricane-tracks/collection.json">NOAA Hurricane Tracks</a> <a class="ds-chip" href="/#/environment-and-water/usace-nid-dams/collection.json">USACE Dams Inventory</a> <a class="ds-chip" href="/#/parcels-and-property/usa-structures-buildings/collection.json">USA Structures Buildings</a> <a class="ds-chip" href="/#/imagery-and-elevation/usgs-cameron-lidar-dem/collection.json">USGS 5m LiDAR DEM</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+
+WITH d AS (
+  SELECT NIDID, NAME, HAZARD_POTENTIAL, CONDITION_ASSESSMENT, PRIMARY_PURPOSE,
+    DAM_HEIGHT, MAX_STORAGE, YEAR_COMPLETED,
+    ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/usace-nid-dams/usace-nid-dams.parquet&#39;)
+),
+b AS (
+  SELECT BUILD_ID, OCC_CLS, ST_Centroid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)) AS pt
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/usa-structures-buildings/usa-structures-buildings.parquet&#39;)
+)
+SELECT d.NIDID, d.NAME, d.HAZARD_POTENTIAL, d.CONDITION_ASSESSMENT, d.DAM_HEIGHT, d.MAX_STORAGE,
+  count(b.BUILD_ID) AS buildings_within_2km,
+  count(b.BUILD_ID) FILTER (WHERE b.OCC_CLS = &#39;Residential&#39;) AS homes_within_2km
+FROM d LEFT JOIN b ON ST_DWithin(d.g, b.pt, 2000)
+GROUP BY 1,2,3,4,5,6
+ORDER BY CASE d.HAZARD_POTENTIAL WHEN &#39;High&#39; THEN 1 WHEN &#39;Significant&#39; THEN 2 ELSE 3 END, buildings_within_2km DESC;">Copy SQL</button>
+      </div>
+      <pre><code>INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+
+WITH d AS (
+  SELECT NIDID, NAME, HAZARD_POTENTIAL, CONDITION_ASSESSMENT, PRIMARY_PURPOSE,
+    DAM_HEIGHT, MAX_STORAGE, YEAR_COMPLETED,
+    ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/usace-nid-dams/usace-nid-dams.parquet&#39;)
+),
+b AS (
+  SELECT BUILD_ID, OCC_CLS, ST_Centroid(ST_Transform(geometry,&#39;EPSG:4326&#39;,&#39;EPSG:26914&#39;,always_xy:=true)) AS pt
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/parcels-and-property/usa-structures-buildings/usa-structures-buildings.parquet&#39;)
+)
+SELECT d.NIDID, d.NAME, d.HAZARD_POTENTIAL, d.CONDITION_ASSESSMENT, d.DAM_HEIGHT, d.MAX_STORAGE,
+  count(b.BUILD_ID) AS buildings_within_2km,
+  count(b.BUILD_ID) FILTER (WHERE b.OCC_CLS = &#39;Residential&#39;) AS homes_within_2km
+FROM d LEFT JOIN b ON ST_DWithin(d.g, b.pt, 2000)
+GROUP BY 1,2,3,4,5,6
+ORDER BY CASE d.HAZARD_POTENTIAL WHEN &#39;High&#39; THEN 1 WHEN &#39;Significant&#39; THEN 2 ELSE 3 END, buildings_within_2km DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Hurricanes, Storm Surge, Levees &amp; Resacas Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/cat1-cat3-cat5-surge-coastal-cities-billions/">
+        <span class="item-title">How coastal Cameron disappears from Category 1 to Category 5</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across South Padre Island, Port Isabel, Laguna Vista, Bayview, and Starbase, how many buildings and how many billions in 2026 CCAD appraised value get inundated under NOAA SLOSH Category 1, 3, and 5 hurricane storm surge?</span>
+      </a></li>
+      <li><a href="/questions/usibwc-levees-546k-people-behind-the-wall/">
+        <span class="item-title">Mapping the low ground protected by USIBWC&#39;s Rio Grande levees</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Behind the three FEMA-accredited USIBWC Lower Rio Grande flood-control levees shielding 546,740 people and 190,000 structures, how many Cameron County buildings sit on low-lying 5m LiDAR ground right behind the levee wall vs. inside unprotected FEMA floodways?</span>
+      </a></li>
+      <li><a href="/questions/spi-tirz-real-estate-boom-inside-ve-zones/">
+        <span class="item-title">A decade of South Padre Island value gains inside wave-action zones</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much did 2014–2024 market values surge across South Padre Island&#39;s 277 TIRZ redevelopment parcels sitting directly inside FEMA coastal wave-action Zone VE and NOAA +3 ft to +6 ft sea-level-rise inundation zones?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

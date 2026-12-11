@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brownsville Supplies 84%-Local Workforce to Starbase &amp; Port Jobs While Northside Homes Top $308K — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Census LODES8 (2023) origin-destination data shows 7,328 workers commuting into the two coastal tracts containing SpaceX Starbase and the Port of Brownsville (…">
+  <link rel="canonical" href="https://956maps.com/questions/starbase-workforce-housing-ripple-effect/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/starbase-workforce-housing-ripple-effect/">
+  <meta property="og:title" content="Brownsville Supplies 84%-Local Workforce to Starbase &amp; Port Jobs While Northside Homes Top $308K — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Census LODES8 (2023) origin-destination data shows 7,328 workers commuting into the two coastal tracts containing SpaceX Starbase and the Port of Brownsville (…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brownsville Supplies 84%-Local Workforce to Starbase &amp; Port Jobs While Northside Homes Top $308K — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Census LODES8 (2023) origin-destination data shows 7,328 workers commuting into the two coastal tracts containing SpaceX Starbase and the Port of Brownsville (…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Brownsville Supplies 84%-Local Workforce to Starbase & Port Jobs While Northside Homes Top $308K",
+  "description": "Census LODES8 (2023) origin-destination data shows 7,328 workers commuting into the two coastal tracts containing SpaceX Starbase and the Port of Brownsville (Census Tracts 127 and 142.02)—4,849 of them (66.2%) in the highest Census earnings bracket ($3,333+/month). Fully 6,188 workers (84.4%) live inside Cameron County, led by East Brownsville ZIP 78521 (2,379 commuters across SH 4/Boca Chica feeders, 2026 HUD 2-BR SAFMR $1,050/mo) and North Brownsville ZIP 78526 (1,227 commuters, HUD 2-BR SAFMR $1,240/mo), where top commuter neighborhood Tract 144.02 posts a $308.7K median 2026 home appraisal and 81% high-wage commuters. By contrast, barrier-island and coastal hubs supply far fewer headcount—Port Isabel Tract 123.04 (29 commuters, $970/mo 2-BR rent) and South Padre Island Tract 123.05 (9 commuters, county-high $1,550/mo 2-BR rent)—highlighting how Brownsville and Los Fresnos absorb the daily aerospace and port housing demand.",
+  "url": "https://956maps.com/questions/starbase-workforce-housing-ripple-effect/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Starbase TX, SpaceX &amp; Aerospace</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Starbase TX, SpaceX &amp; Aerospace</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Which Brownsville, Port Isabel, Laguna Vista, and South Padre Island neighborhoods supply the most Census LODES8 commuters into the Starbase / Port of Brownsville job tracts — and how do 2026 home values and HUD rents compare across those commuter hubs?</p>
+    <h1>Brownsville Supplies 84%-Local Workforce to Starbase &amp; Port Jobs While Northside Homes Top $308K</h1>
+    <p class="lead">Census LODES8 (2023) origin-destination data shows 7,328 workers commuting into the two coastal tracts containing SpaceX Starbase and the Port of Brownsville (Census Tracts 127 and 142.02)—4,849 of them (66.2%) in the highest Census earnings bracket ($3,333+/month). Fully 6,188 workers (84.4%) live inside Cameron County, led by East Brownsville ZIP 78521 (2,379 commuters across SH 4/Boca Chica feeders, 2026 HUD 2-BR SAFMR $1,050/mo) and North Brownsville ZIP 78526 (1,227 commuters, HUD 2-BR SAFMR $1,240/mo), where top commuter neighborhood Tract 144.02 posts a $308.7K median 2026 home appraisal and 81% high-wage commuters. By contrast, barrier-island and coastal hubs supply far fewer headcount—Port Isabel Tract 123.04 (29 commuters, $970/mo 2-BR rent) and South Padre Island Tract 123.05 (9 commuters, county-high $1,550/mo 2-BR rent)—highlighting how Brownsville and Los Fresnos absorb the daily aerospace and port housing demand.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/starbase-workforce-housing-ripple-effect/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for census-lodes8-cameron-od-2023, census-tiger-cameron-tracts, cameron-cad-parcels-2026, and hud-safmr-cameron-2026. Which Brownsville, Port Isabel, Laguna Vista, and South Padre Island neighborhoods supply the most Census LODES8 commuters into the Starbase / Port of Brownsville job tracts — and how do 2026 home values and HUD rents compare across those commuter hubs? Identify eastern coastal/port destination tracts in census-tiger-cameron-tracts (GEOID), filter census-lodes8-cameron-od-2023 on w_tract, sum total (S000) and high-earning (SE03) commuters by origin h_tract, then join median residential market from cameron-cad-parcels-2026 and safmr_2br from hud-safmr-cameron-2026." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Starbase &amp; Port Workforce</div>
+      <div class="kpi-val">7,328 jobs</div>
+      <div class="kpi-detail">4,849 high-wage ($3,333+/mo, 66%); 6,188 (84%) live in Cameron</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Top Commuter ZIP Hubs</div>
+      <div class="kpi-val">78521 &amp; 78526</div>
+      <div class="kpi-detail">East Brownsville (2,379) &amp; North Brownsville (1,227) lead all hubs</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Top High-Wage Suburb</div>
+      <div class="kpi-val">$308.7K</div>
+      <div class="kpi-detail">Tract 144.02 (N. Brownsville): 154 commuters (124 high-wage)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">2026 HUD 2-BR Rent Spread</div>
+      <div class="kpi-val">$970 – $1,550</div>
+      <div class="kpi-detail">Port Isabel ($970) &amp; E. Brownsville ($1,050) vs SPI ($1,550)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Starbase &amp; Port of Brownsville Commuter Shed: Origin Tracts, Home Values &amp; Rents">
+    <div id="sa-q-map-root" data-question-id="starbase-workforce-housing-ripple-effect" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Starbase &amp; Port of Brownsville Commuter Shed: Origin Tracts, Home Values &amp; Rents</h2>
+          <p class="sa-q-map-sub">Click any Cameron County Census tract to inspect LODES8 commuter counts, 2026 median home appraisal, and HUD 2-BR rent.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top Starbase &amp; Port Commuter Tracts vs. 2026 Home Values &amp; HUD Fair Market Rents</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Origin Census Tract &amp; Hub</th><th class="r">Commuters</th><th class="r">High-Wage ($3.3k+)</th><th class="r">2026 Median Home</th><th class="r">HUD 2-BR SAFMR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Census Tract 127 · Starbase / Boca Chica</td><td class="r">265</td><td class="r">168 (63%)</td><td class="r">$152.1K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 141.02 · Unincorporated Cameron (78521)</td><td class="r">174</td><td class="r">111 (64%)</td><td class="r">$198.0K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 125.17 · Brownsville (78520)</td><td class="r">155</td><td class="r">120 (77%)</td><td class="r">$234.1K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 144.02 · Brownsville (78526)</td><td class="r">154</td><td class="r">124 (81%)</td><td class="r">$308.7K</td><td class="r">$1,240/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 126.08 · Brownsville (78526)</td><td class="r">133</td><td class="r">90 (68%)</td><td class="r">$171.7K</td><td class="r">$1,240/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 125.14 · Brownsville (78520)</td><td class="r">132</td><td class="r">73 (55%)</td><td class="r">$182.1K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 141.01 · Unincorporated Cameron (78521)</td><td class="r">126</td><td class="r">79 (63%)</td><td class="r">$163.1K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 145.02 · Brownsville (78526)</td><td class="r">123</td><td class="r">87 (71%)</td><td class="r">$207.1K</td><td class="r">$1,240/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 143 · Brownsville (78521)</td><td class="r">122</td><td class="r">74 (61%)</td><td class="r">$202.6K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 133.05 · Brownsville (78521)</td><td class="r">122</td><td class="r">76 (62%)</td><td class="r">$183.1K</td><td class="r">$1,050/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 122.03 · Laguna Vista / Bayview</td><td class="r">78</td><td class="r">50 (64%)</td><td class="r">$120.2K</td><td class="r">$1,000/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 123.04 · Port Isabel</td><td class="r">29</td><td class="r">15 (52%)</td><td class="r">$203.4K</td><td class="r">$970/mo</td>
+          </tr>
+          <tr>
+            <td class="l">Census Tract 123.05 · South Padre Island</td><td class="r">9</td><td class="r">8 (89%)</td><td class="r">$442.3K</td><td class="r">$1,550/mo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> LODES8 2023 records primary jobs by Census tract (Tract 127 spans both Starbase and the Port of Brownsville, while Tract 142.02 covers the northern Ship Channel/LNG corridor), so SpaceX aerospace and Port maritime workers share the destination total and 2024–2026 hiring growth is not yet captured in LODES8. Median residential home values are computed from 2026 CCAD state code A/B parcels &gt; $10,000 deduplicated by pid; HUD SAFMRs are ZIP-level FY 2026 2-bedroom rents.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/economy-and-housing/census-lodes8-cameron-od-2023/collection.json">LODES8 Commute Flows</a> <a class="ds-chip" href="/#/civic-and-boundaries/census-tiger-cameron-tracts/collection.json">Census Tracts</a> <a class="ds-chip" href="/#/parcels-and-property/cameron-cad-parcels-2026/collection.json">CCAD Parcels (2026)</a> <a class="ds-chip" href="/#/economy-and-housing/hud-safmr-cameron-2026/collection.json">HUD FY2026 Fair Market Rents</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH od AS (
+  SELECT h_tract, sum(S000) AS commuters, sum(SE03) AS hi_earn
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/census-lodes8-cameron-od-2023/census-lodes8-cameron-od-2023.parquet&#39;)
+  WHERE w_tract IN (&#39;48061012700&#39;, &#39;48061014202&#39;) AND h_county_fips = &#39;48061&#39;
+  GROUP BY h_tract
+),
+tr AS (SELECT GEOID, NAME, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-tracts/census-tiger-cameron-tracts.parquet&#39;))
+SELECT tr.GEOID, tr.NAME, od.commuters, od.hi_earn,
+       round(100.0 * od.hi_earn / od.commuters, 1) AS hi_earn_pct
+FROM od JOIN tr ON od.h_tract = tr.GEOID
+ORDER BY od.commuters DESC LIMIT 15;">Copy SQL</button>
+      </div>
+      <pre><code>WITH od AS (
+  SELECT h_tract, sum(S000) AS commuters, sum(SE03) AS hi_earn
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/census-lodes8-cameron-od-2023/census-lodes8-cameron-od-2023.parquet&#39;)
+  WHERE w_tract IN (&#39;48061012700&#39;, &#39;48061014202&#39;) AND h_county_fips = &#39;48061&#39;
+  GROUP BY h_tract
+),
+tr AS (SELECT GEOID, NAME, geometry FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/civic-and-boundaries/census-tiger-cameron-tracts/census-tiger-cameron-tracts.parquet&#39;))
+SELECT tr.GEOID, tr.NAME, od.commuters, od.hi_earn,
+       round(100.0 * od.hi_earn / od.commuters, 1) AS hi_earn_pct
+FROM od JOIN tr ON od.h_tract = tr.GEOID
+ORDER BY od.commuters DESC LIMIT 15;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Starbase TX, SpaceX &amp; Aerospace Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/starbase-city-limits-parcel-tax-base/">
+        <span class="item-title">Inside America&#39;s newest company town</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much 2026 appraised property value, industrial vs. residential acreage, and building square footage sits inside the newly incorporated City of Starbase — and where does the official 2026 Census boundary differ from Cameron County&#39;s incorporation polygon?</span>
+      </a></li>
+      <li><a href="/questions/starbase-cat1-cat5-storm-surge-exposure/">
+        <span class="item-title">SpaceX&#39;s 502-ft launch tower vs. hurricane storm surge</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How deep does NOAA SLOSH Category 1, 3, and 5 hurricane storm surge submerge the City of Starbase, SpaceX&#39;s 502-ft orbital launch tower and 325-ft MegaBay, and surrounding FEMA Zone VE wave-action areas?</span>
+      </a></li>
+      <li><a href="/questions/starbase-wastewater-outfalls-wetlands-habitat/">
+        <span class="item-title">Deluge water permits bordering Piping Plover critical habitat</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How close do SpaceX&#39;s TCEQ wastewater permits and EPA NPDES outfalls (Launch Pad, Production, and Massey sites) sit to USFWS Piping Plover and rufa red knot critical habitat and Boca Chica NWI coastal wetlands?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceX Launch Pad and Production Permits Sit Directly Inside Piping Plover Critical Habitat — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Across Cameron County, SpaceX holds 7 TCEQ wastewater authorizations and 18 deduplicated EPA NPDES permits spanning the Starbase Launch Pad, Production Site, S…">
+  <link rel="canonical" href="https://956maps.com/questions/starbase-wastewater-outfalls-wetlands-habitat/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/starbase-wastewater-outfalls-wetlands-habitat/">
+  <meta property="og:title" content="SpaceX Launch Pad and Production Permits Sit Directly Inside Piping Plover Critical Habitat — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Across Cameron County, SpaceX holds 7 TCEQ wastewater authorizations and 18 deduplicated EPA NPDES permits spanning the Starbase Launch Pad, Production Site, S…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SpaceX Launch Pad and Production Permits Sit Directly Inside Piping Plover Critical Habitat — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Across Cameron County, SpaceX holds 7 TCEQ wastewater authorizations and 18 deduplicated EPA NPDES permits spanning the Starbase Launch Pad, Production Site, S…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SpaceX Launch Pad and Production Permits Sit Directly Inside Piping Plover Critical Habitat",
+  "description": "Across Cameron County, SpaceX holds 7 TCEQ wastewater authorizations and 18 deduplicated EPA NPDES permits spanning the Starbase Launch Pad, Production Site, Starbase WWTP, Massey test stand, and Brownsville port facilities. Three core TCEQ authorizations—including the Launch Pad individual industrial wastewater permit (WQ0005462000), Launch Pad general permit (TXR05GD61), and Production Site permit (TXR05GD28)—plus 9 federal NPDES filings (including Starbase WWTP TX0144533 and Launch Pad TX0146251) map at 0 meters, directly inside USFWS Final Piping Plover critical habitat (65,313 acres countywide). Those same coastal permits lie as close as 9.8 meters (Production Site) and 57 meters (Starbase WWTP) from Proposed rufa red knot critical habitat, while 546.4 acres of National Wetlands Inventory habitat—led by 496.1 acres of estuarine/marine wetlands—sit within 500 meters of Starbase's Boca Chica permitted sites.",
+  "url": "https://956maps.com/questions/starbase-wastewater-outfalls-wetlands-habitat/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Starbase TX, SpaceX &amp; Aerospace</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Starbase TX, SpaceX &amp; Aerospace</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">How close do SpaceX&#39;s TCEQ wastewater permits and EPA NPDES outfalls (Launch Pad, Production, and Massey sites) sit to USFWS Piping Plover and rufa red knot critical habitat and Boca Chica NWI coastal wetlands?</p>
+    <h1>SpaceX Launch Pad and Production Permits Sit Directly Inside Piping Plover Critical Habitat</h1>
+    <p class="lead">Across Cameron County, SpaceX holds 7 TCEQ wastewater authorizations and 18 deduplicated EPA NPDES permits spanning the Starbase Launch Pad, Production Site, Starbase WWTP, Massey test stand, and Brownsville port facilities. Three core TCEQ authorizations—including the Launch Pad individual industrial wastewater permit (WQ0005462000), Launch Pad general permit (TXR05GD61), and Production Site permit (TXR05GD28)—plus 9 federal NPDES filings (including Starbase WWTP TX0144533 and Launch Pad TX0146251) map at 0 meters, directly inside USFWS Final Piping Plover critical habitat (65,313 acres countywide). Those same coastal permits lie as close as 9.8 meters (Production Site) and 57 meters (Starbase WWTP) from Proposed rufa red knot critical habitat, while 546.4 acres of National Wetlands Inventory habitat—led by 496.1 acres of estuarine/marine wetlands—sit within 500 meters of Starbase&#39;s Boca Chica permitted sites.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/starbase-wastewater-outfalls-wetlands-habitat/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for tceq-wastewater-permits, epa-npdes-permits, usfws-critical-habitat, and usfws-nwi-wetlands. How close do SpaceX&#39;s TCEQ wastewater permits and EPA NPDES outfalls (Launch Pad, Production, and Massey sites) sit to USFWS Piping Plover and rufa red knot critical habitat and Boca Chica NWI coastal wetlands? Filter tceq-wastewater-permits (permittee_name ILIKE &#39;%SPACE%&#39; OR site_name ILIKE &#39;%STARBASE%&#39;) and epa-npdes-permits (PRIMARY_NAME ILIKE &#39;%SPACE%&#39; OR PRIMARY_NAME ILIKE &#39;%STARBASE%&#39;). Reproject to EPSG:26914 and compute minimum distances to usfws-critical-habitat (comname, status) and intersecting/500m-buffered usfws-nwi-wetlands (WETLAND_TYPE, ACRES)." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Inside Piping Plover Habitat</div>
+      <div class="kpi-val">3 TCEQ · 9 NPDES</div>
+      <div class="kpi-detail">0 m buffer at Launch Pad, Pad 2, Production Site &amp; Starbase WWTP</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Nearest rufa red knot Habitat</div>
+      <div class="kpi-val">9.8 m</div>
+      <div class="kpi-detail">Production Site TXR05GD28 (Starbase WWTP 57 m; Launch Pad 180–255 m)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">NWI Wetlands Within 500 m</div>
+      <div class="kpi-val">546.4 ac</div>
+      <div class="kpi-detail">496.1 ac estuarine/marine tidal flats &amp; marshes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Total SpaceX Water Permits</div>
+      <div class="kpi-val">7 TCEQ · 18 EPA</div>
+      <div class="kpi-detail">Launch Pad, Production, Massey (2.6 km inland) &amp; Brownsville sites</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="SpaceX Wastewater &amp; NPDES Permits vs. Critical Shorebird Habitat &amp; Wetlands">
+    <div id="sa-q-map-root" data-question-id="starbase-wastewater-outfalls-wetlands-habitat" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">SpaceX Wastewater &amp; NPDES Permits vs. Critical Shorebird Habitat &amp; Wetlands</h2>
+          <p class="sa-q-map-sub">Click any SpaceX permit dot, USFWS critical habitat polygon, or Boca Chica wetland to inspect distances.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">SpaceX TCEQ &amp; Key EPA NPDES Permits vs. Endangered Shorebird Critical Habitat</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Permitted Site</th><th class="l">Permit ID</th><th class="l">Authorization</th><th class="r">Dist. to Piping Plover</th><th class="r">Dist. to rufa red knot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">STARBASE PRODUCTION SITE</td><td class="l">TCEQ (TXR05GD28)</td><td class="l">General Permit Authorization</td><td class="r">0 m (Inside)</td><td class="r">151 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE LAUNCH PAD SITE</td><td class="l">TCEQ (TXR05GD61)</td><td class="l">General Permit Authorization</td><td class="r">0 m (Inside)</td><td class="r">180 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE LAUNCH PAD SITE</td><td class="l">TCEQ (WQ0005462000)</td><td class="l">Individual Ind. WW</td><td class="r">0 m (Inside)</td><td class="r">255 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE - MASSEY SITE</td><td class="l">TCEQ (TXR05GK86)</td><td class="l">General Permit Authorization</td><td class="r">2,603 m</td><td class="r">1,343 m</td>
+          </tr>
+          <tr>
+            <td class="l">PORT WELD-FAB SHOP</td><td class="l">TCEQ (TXR05HD65)</td><td class="l">General Permit Authorization</td><td class="r">10,870 m</td><td class="r">9,353 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE BROWNSVILLE MATERIAL MANAGEMENT SITE ST12</td><td class="l">TCEQ (TXR05GY56)</td><td class="l">General Permit Authorization</td><td class="r">20,982 m</td><td class="r">19,198 m</td>
+          </tr>
+          <tr>
+            <td class="l">SPACEX BILLY MITCHELL SITE</td><td class="l">TCEQ (TXRNEBY28)</td><td class="l">General Permit No Exposure</td><td class="r">21,676 m</td><td class="r">19,894 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE WWTP</td><td class="l">EPA NPDES (TX0144533)</td><td class="l">Federal NPDES</td><td class="r">0 m (Inside)</td><td class="r">57 m</td>
+          </tr>
+          <tr>
+            <td class="l">SPACEX TEXAS LAUNCH SITE</td><td class="l">EPA NPDES (TX0141607)</td><td class="l">Federal NPDES</td><td class="r">0 m (Inside)</td><td class="r">115 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE - PAD 2</td><td class="l">EPA NPDES (TXR1515PQ)</td><td class="l">Federal NPDES</td><td class="r">0 m (Inside)</td><td class="r">201 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE LAUNCH PAD SITE</td><td class="l">EPA NPDES (TX0146251)</td><td class="l">Federal NPDES</td><td class="r">0 m (Inside)</td><td class="r">388 m</td>
+          </tr>
+          <tr>
+            <td class="l">STARBASE AD ASTRA - HUDDLESTON SITE</td><td class="l">EPA NPDES (TXR1554TF)</td><td class="l">Federal NPDES</td><td class="r">991 m</td><td class="r">126 m</td>
+          </tr>
+          <tr>
+            <td class="l">SPACEX BOCA CHICA - MASSEY SITE</td><td class="l">EPA NPDES (TXR1596ZR)</td><td class="l">Federal NPDES</td><td class="r">2,603 m</td><td class="r">1,343 m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> TCEQ and EPA permit coordinates represent facility reference points rather than individual physical outfall pipe tips, and multiple federal construction/stormwater NPDES permits can share one facility registry location (deduplicated here by REGISTRY_ID + PGM_SYS_ID). Piping Plover habitat is ESA Final, while rufa red knot critical habitat is USFWS Proposed. The Massey test stand (2.6 km west of Piping Plover habitat) and Brownsville Weld-Fab/ST12 facilities sit farther inland along Highway 4 and the Ship Channel.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/starbase-and-energy/tceq-wastewater-permits/collection.json">TCEQ Wastewater Permits</a> <a class="ds-chip" href="/#/starbase-and-energy/epa-npdes-permits/collection.json">EPA NPDES Outfalls</a> <a class="ds-chip" href="/#/environment-and-water/usfws-critical-habitat/collection.json">USFWS Critical Habitat</a> <a class="ds-chip" href="/#/environment-and-water/usfws-nwi-wetlands/collection.json">USFWS NWI Wetlands</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH ch AS (
+  SELECT comname, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/usfws-critical-habitat/usfws-critical-habitat.parquet&#39;)
+),
+tceq AS (
+  SELECT permit_number, site_name, permit_program,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/starbase-and-energy/tceq-wastewater-permits/tceq-wastewater-permits.parquet&#39;)
+  WHERE permittee_name ILIKE &#39;%SPACE%&#39; OR site_name ILIKE &#39;%STARBASE%&#39;
+)
+SELECT tceq.permit_number, tceq.site_name,
+       round(min(CASE WHEN ch.comname = &#39;Piping Plover&#39; THEN ST_Distance(tceq.g, ch.g) END), 1) AS dist_plover_m,
+       round(min(CASE WHEN ch.comname = &#39;rufa red knot&#39; THEN ST_Distance(tceq.g, ch.g) END), 1) AS dist_redknot_m
+FROM tceq CROSS JOIN ch
+GROUP BY 1, 2 ORDER BY dist_plover_m;">Copy SQL</button>
+      </div>
+      <pre><code>WITH ch AS (
+  SELECT comname, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/usfws-critical-habitat/usfws-critical-habitat.parquet&#39;)
+),
+tceq AS (
+  SELECT permit_number, site_name, permit_program,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/starbase-and-energy/tceq-wastewater-permits/tceq-wastewater-permits.parquet&#39;)
+  WHERE permittee_name ILIKE &#39;%SPACE%&#39; OR site_name ILIKE &#39;%STARBASE%&#39;
+)
+SELECT tceq.permit_number, tceq.site_name,
+       round(min(CASE WHEN ch.comname = &#39;Piping Plover&#39; THEN ST_Distance(tceq.g, ch.g) END), 1) AS dist_plover_m,
+       round(min(CASE WHEN ch.comname = &#39;rufa red knot&#39; THEN ST_Distance(tceq.g, ch.g) END), 1) AS dist_redknot_m
+FROM tceq CROSS JOIN ch
+GROUP BY 1, 2 ORDER BY dist_plover_m;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Starbase TX, SpaceX &amp; Aerospace Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/starbase-city-limits-parcel-tax-base/">
+        <span class="item-title">Inside America&#39;s newest company town</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much 2026 appraised property value, industrial vs. residential acreage, and building square footage sits inside the newly incorporated City of Starbase — and where does the official 2026 Census boundary differ from Cameron County&#39;s incorporation polygon?</span>
+      </a></li>
+      <li><a href="/questions/starbase-cat1-cat5-storm-surge-exposure/">
+        <span class="item-title">SpaceX&#39;s 502-ft launch tower vs. hurricane storm surge</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How deep does NOAA SLOSH Category 1, 3, and 5 hurricane storm surge submerge the City of Starbase, SpaceX&#39;s 502-ft orbital launch tower and 325-ft MegaBay, and surrounding FEMA Zone VE wave-action areas?</span>
+      </a></li>
+      <li><a href="/questions/boca-chica-cbrs-no-federal-flood-insurance/">
+        <span class="item-title">Structures built where federal flood insurance is barred</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many building footprints and 2026 appraised parcels across Boca Chica, Starbase, and northern South Padre Island sit inside federal Coastal Barrier Resources System (CBRS) units where federal flood insurance is prohibited, as seen in 60cm NAIP 2024 imagery?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

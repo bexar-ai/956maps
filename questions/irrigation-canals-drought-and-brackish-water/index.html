@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turning Underground: 471 Brackish Wells and 2,776 Driller Reports Overlap Cameron&#39;s 269,367-Acre Irrigation Network — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="With Falcon and Amistad reservoirs strained by multi-year Rio Grande drought, Cameron County&#39;s 13 surface-water irrigation districts (269,367 acres) are increa…">
+  <link rel="canonical" href="https://956maps.com/questions/irrigation-canals-drought-and-brackish-water/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/irrigation-canals-drought-and-brackish-water/">
+  <meta property="og:title" content="Turning Underground: 471 Brackish Wells and 2,776 Driller Reports Overlap Cameron&#39;s 269,367-Acre Irrigation Network — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="With Falcon and Amistad reservoirs strained by multi-year Rio Grande drought, Cameron County&#39;s 13 surface-water irrigation districts (269,367 acres) are increa…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turning Underground: 471 Brackish Wells and 2,776 Driller Reports Overlap Cameron&#39;s 269,367-Acre Irrigation Network — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="With Falcon and Amistad reservoirs strained by multi-year Rio Grande drought, Cameron County&#39;s 13 surface-water irrigation districts (269,367 acres) are increa…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Turning Underground: 471 Brackish Wells and 2,776 Driller Reports Overlap Cameron's 269,367-Acre Irrigation Network",
+  "description": "With Falcon and Amistad reservoirs strained by multi-year Rio Grande drought, Cameron County's 13 surface-water irrigation districts (269,367 acres) are increasingly looking below ground. In the county's largest district — Cameron County Irrigation District No. 2 (79,883 ac, San Benito to Los Fresnos) — 615 mapped conveyance segments total 543.0 miles, including 190.1 miles of unlined earthen canals vulnerable to seepage and evaporation alongside 146.1 miles of concrete/PVC pipelines and lined channels. Spatially overlaying TWDB's 471 Gulf Coast Aquifer BRACS brackish groundwater wells (284 water-withdrawal wells, median 205 ft deep) and 2,776 water-well driller reports (2000–2026; 327 irrigation, 28 public supply, 488 completed since 2020) shows intense western and central overlap: CCID2 leads with 58 BRACS wells (plus 227 driller reports), while La Feria ID #3 (596 driller reports, 72 irrigation, 89 since 2020) and CCID1 around Harlingen (561 reports, 97 irrigation, 97 since 2020) account for the busiest modern drilling. By contrast, eastern Bayview ID #11 and Valley Acres have zero mapped BRACS brackish wells.",
+  "url": "https://956maps.com/questions/irrigation-canals-drought-and-brackish-water/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Laguna Madre Ecology, Agriculture &amp; Coastal Gems</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Laguna Madre Ecology, Agriculture &amp; Coastal Gems</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">As Rio Grande drought squeezes Valley farms and cities, where do Cameron County&#39;s 13 irrigation districts and 615 CCID2 canal segments overlap TWDB&#39;s 471 brackish groundwater (BRACS) wells and 2,776 submitted water-well driller reports?</p>
+    <h1>Turning Underground: 471 Brackish Wells and 2,776 Driller Reports Overlap Cameron&#39;s 269,367-Acre Irrigation Network</h1>
+    <p class="lead">With Falcon and Amistad reservoirs strained by multi-year Rio Grande drought, Cameron County&#39;s 13 surface-water irrigation districts (269,367 acres) are increasingly looking below ground. In the county&#39;s largest district — Cameron County Irrigation District No. 2 (79,883 ac, San Benito to Los Fresnos) — 615 mapped conveyance segments total 543.0 miles, including 190.1 miles of unlined earthen canals vulnerable to seepage and evaporation alongside 146.1 miles of concrete/PVC pipelines and lined channels. Spatially overlaying TWDB&#39;s 471 Gulf Coast Aquifer BRACS brackish groundwater wells (284 water-withdrawal wells, median 205 ft deep) and 2,776 water-well driller reports (2000–2026; 327 irrigation, 28 public supply, 488 completed since 2020) shows intense western and central overlap: CCID2 leads with 58 BRACS wells (plus 227 driller reports), while La Feria ID #3 (596 driller reports, 72 irrigation, 89 since 2020) and CCID1 around Harlingen (561 reports, 97 irrigation, 97 since 2020) account for the busiest modern drilling. By contrast, eastern Bayview ID #11 and Valley Acres have zero mapped BRACS brackish wells.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/irrigation-canals-drought-and-brackish-water/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for cameron-irrigation-districts, cameron-ccid2-canals, twdb-brackish-groundwater, and twdb-well-driller-reports. As Rio Grande drought squeezes Valley farms and cities, where do Cameron County&#39;s 13 irrigation districts and 615 CCID2 canal segments overlap TWDB&#39;s 471 brackish groundwater (BRACS) wells and 2,776 submitted water-well driller reports? Summarize cameron-ccid2-canals total LENGTH_MI by TYPE and LINING (earthen vs. concrete/pipeline) across cameron-irrigation-districts (District_N, Acreage), then spatially count twdb-brackish-groundwater (DepthTotal, WellType) and recent twdb-well-driller-reports (ProposedUse, BoreholeDepthFt, DateOfWellCompletion) per irrigation district." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Irrigation District Footprint</div>
+      <div class="kpi-val">269,367 ac</div>
+      <div class="kpi-detail">13 districts led by CCID2 (79,883 ac), CCID1 (56,903 ac) &amp; La Feria ID #3 (36,800 ac)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">CCID2 Unlined Earthen Canals</div>
+      <div class="kpi-val">190.1 mi</div>
+      <div class="kpi-detail">vs. 146.1 mi concrete/PVC pipeline &amp; lined channels across 615 segments</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">TWDB Brackish (BRACS) Wells</div>
+      <div class="kpi-val">471 wells</div>
+      <div class="kpi-detail">284 water withdrawal (median 205 ft); 188 inside irrigation districts</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Driller Reports (2000–2026)</div>
+      <div class="kpi-val">2,776 wells</div>
+      <div class="kpi-detail">327 irrigation &amp; 28 public supply; 488 drilled 2020–2026</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Cameron County Irrigation Districts, CCID2 Canals &amp; TWDB Brackish / Irrigation Wells">
+    <div id="sa-q-map-root" data-question-id="irrigation-canals-drought-and-brackish-water" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Cameron County Irrigation Districts, CCID2 Canals &amp; TWDB Brackish / Irrigation Wells</h2>
+          <p class="sa-q-map-sub">13 irrigation districts shaded by groundwater well overlap, overlaid with CCID2 earthen vs. piped canals, BRACS wells, and irrigation/public-supply wells</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">All 13 Cameron County Irrigation Districts: Surface Acreage, BRACS Brackish Wells &amp; Driller Activity</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Irrigation District</th><th class="r">Acreage</th><th class="r">BRACS Wells</th><th class="r">Driller Reports</th><th class="r">Irrigation Wells</th><th class="r">Drilled 2020+</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Irrigation District No.2</td><td class="r">79,883</td><td class="r">58</td><td class="r">227</td><td class="r">40</td><td class="r">39</td>
+          </tr>
+          <tr>
+            <td class="l">Irrigation District No.1</td><td class="r">56,903</td><td class="r">35</td><td class="r">561</td><td class="r">97</td><td class="r">97</td>
+          </tr>
+          <tr>
+            <td class="l">La Feria Irrigation District No.3</td><td class="r">36,800</td><td class="r">27</td><td class="r">596</td><td class="r">72</td><td class="r">89</td>
+          </tr>
+          <tr>
+            <td class="l">Irrigation District No.6</td><td class="r">33,449</td><td class="r">29</td><td class="r">102</td><td class="r">7</td><td class="r">10</td>
+          </tr>
+          <tr>
+            <td class="l">Brownsville Irrigation District</td><td class="r">21,912</td><td class="r">1</td><td class="r">110</td><td class="r">7</td><td class="r">38</td>
+          </tr>
+          <tr>
+            <td class="l">Irrigation District No.19, Adams Gardens Irrigation District 19</td><td class="r">10,653</td><td class="r">15</td><td class="r">175</td><td class="r">55</td><td class="r">15</td>
+          </tr>
+          <tr>
+            <td class="l">Bayview Irrigation District No.11</td><td class="r">9,159</td><td class="r">0</td><td class="r">12</td><td class="r">2</td><td class="r">2</td>
+          </tr>
+          <tr>
+            <td class="l">Cameron County Water Improvement District No.10</td><td class="r">4,753</td><td class="r">1</td><td class="r">4</td><td class="r">2</td><td class="r">1</td>
+          </tr>
+          <tr>
+            <td class="l">Irrigation District MUD #2</td><td class="r">4,737</td><td class="r">12</td><td class="r">0</td><td class="r">0</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Irrigation District No.4</td><td class="r">4,072</td><td class="r">5</td><td class="r">13</td><td class="r">1</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Hidalgo &amp; Cameron County Irrigation Dist. 9</td><td class="r">3,323</td><td class="r">4</td><td class="r">46</td><td class="r">6</td><td class="r">12</td>
+          </tr>
+          <tr>
+            <td class="l">Irrigation District No.16</td><td class="r">2,176</td><td class="r">1</td><td class="r">3</td><td class="r">3</td><td class="r">0</td>
+          </tr>
+          <tr>
+            <td class="l">Valley Acres Water District</td><td class="r">1,547</td><td class="r">0</td><td class="r">3</td><td class="r">1</td><td class="r">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Canal segment lengths reflect CCID2&#39;s detailed GIS conveyance inventory (615 segments); other irrigation districts do not publish equivalent canal-lining GIS layers. TWDB BRACS includes 284 water withdrawal wells, 59 test holes, and 128 deep oil/gas geophysical log wells used to map brackish aquifers; map markers show the deepest 200 water-withdrawal and test-hole wells plus 150 recent irrigation and public-supply driller reports, while KPIs and table rows aggregate 100% of records.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/infrastructure-and-utilities/cameron-irrigation-districts/collection.json">Irrigation Districts</a> <a class="ds-chip" href="/#/infrastructure-and-utilities/cameron-ccid2-canals/collection.json">CCID2 Irrigation Canals</a> <a class="ds-chip" href="/#/environment-and-water/twdb-brackish-groundwater/collection.json">TWDB Brackish Wells</a> <a class="ds-chip" href="/#/environment-and-water/twdb-well-driller-reports/collection.json">TWDB Well Driller Reports</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH irr AS (
+  SELECT Irrigation, Acreage, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/cameron-irrigation-districts/cameron-irrigation-districts.parquet&#39;)
+),
+br AS (
+  SELECT ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/twdb-brackish-groundwater/twdb-brackish-groundwater.parquet&#39;)
+),
+dr AS (
+  SELECT ProposedUse, EXTRACT(YEAR FROM DateOfWellCompletion) AS yr,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/twdb-well-driller-reports/twdb-well-driller-reports.parquet&#39;)
+)
+SELECT i.Irrigation, i.Acreage,
+       (SELECT COUNT(*) FROM br WHERE ST_Intersects(i.g, br.g)) AS bracs_wells,
+       (SELECT COUNT(*) FROM dr WHERE ST_Intersects(i.g, dr.g)) AS driller_reports,
+       (SELECT COUNT(*) FROM dr WHERE ST_Intersects(i.g, dr.g) AND dr.ProposedUse = &#39;Irrigation&#39;) AS irr_wells
+FROM irr i ORDER BY i.Acreage DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH irr AS (
+  SELECT Irrigation, Acreage, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/infrastructure-and-utilities/cameron-irrigation-districts/cameron-irrigation-districts.parquet&#39;)
+),
+br AS (
+  SELECT ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/twdb-brackish-groundwater/twdb-brackish-groundwater.parquet&#39;)
+),
+dr AS (
+  SELECT ProposedUse, EXTRACT(YEAR FROM DateOfWellCompletion) AS yr,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/twdb-well-driller-reports/twdb-well-driller-reports.parquet&#39;)
+)
+SELECT i.Irrigation, i.Acreage,
+       (SELECT COUNT(*) FROM br WHERE ST_Intersects(i.g, br.g)) AS bracs_wells,
+       (SELECT COUNT(*) FROM dr WHERE ST_Intersects(i.g, dr.g)) AS driller_reports,
+       (SELECT COUNT(*) FROM dr WHERE ST_Intersects(i.g, dr.g) AND dr.ProposedUse = &#39;Irrigation&#39;) AS irr_wells
+FROM irr i ORDER BY i.Acreage DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Laguna Madre Ecology, Agriculture &amp; Coastal Gems Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/ocelot-refuge-corridors-vs-turbines-highways/">
+        <span class="item-title">America&#39;s last wild ocelots hemmed in by fast roads and 258 turbines</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Laguna Atascosa and Lower Rio Grande Valley National Wildlife Refuges and TPWD&#39;s highest-scoring Tamaulipan thornscrub corridors collide with severe vehicle crash corridors and 258 utility-scale wind turbines?</span>
+      </a></li>
+      <li><a href="/questions/prime-rgv-cropland-vs-subdivision-sprawl/">
+        <span class="item-title">Sorghum, cotton, and citrus fields earmarked for rooftops</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many acres of active 2024 USDA cropland and prime SSURGO farmland soils around Harlingen are already covered by newly platted subdivisions and Harlingen&#39;s Future Land Use residential and commercial conversion zones?</span>
+      </a></li>
+      <li><a href="/questions/caracara-trails-bike-crashes-and-sidewalks/">
+        <span class="item-title">Finding the dangerous road gaps across Cameron&#39;s 428-mile trail network</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Cameron County&#39;s 229 geocoded bicycle crashes cluster along the flagship Caracara Trails network and Brownsville bike lanes — and are federally funded RGVMPO TASA bike-and-pedestrian projects targeting those exact danger spots?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

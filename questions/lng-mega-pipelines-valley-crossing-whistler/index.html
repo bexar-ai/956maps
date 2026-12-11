@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>739 Homes and 9 Colonias Sit Within 500 Meters of Cameron&#39;s 24–54&quot; Natural Gas Arteries — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Texas Railroad Commission T4 permits map 108.0 miles of massive 42- to 54-inch high-pressure natural gas pipelines operated by Valley Crossing Pipeline (AGUA-B…">
+  <link rel="canonical" href="https://956maps.com/questions/lng-mega-pipelines-valley-crossing-whistler/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/lng-mega-pipelines-valley-crossing-whistler/">
+  <meta property="og:title" content="739 Homes and 9 Colonias Sit Within 500 Meters of Cameron&#39;s 24–54&quot; Natural Gas Arteries — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Texas Railroad Commission T4 permits map 108.0 miles of massive 42- to 54-inch high-pressure natural gas pipelines operated by Valley Crossing Pipeline (AGUA-B…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="739 Homes and 9 Colonias Sit Within 500 Meters of Cameron&#39;s 24–54&quot; Natural Gas Arteries — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Texas Railroad Commission T4 permits map 108.0 miles of massive 42- to 54-inch high-pressure natural gas pipelines operated by Valley Crossing Pipeline (AGUA-B…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "739 Homes and 9 Colonias Sit Within 500 Meters of Cameron's 24–54\" Natural Gas Arteries",
+  "description": "Texas Railroad Commission T4 permits map 108.0 miles of massive 42- to 54-inch high-pressure natural gas pipelines operated by Valley Crossing Pipeline (AGUA-BROW and BROW-EOLN offshore export trunk) and WWM Operating (Whistler Pipeline), alongside 36.8 miles of BPUB's 24-inch Cross Valley line (144.8 miles total >=24 inches). A 500-meter corridor around these lines encompasses 914 building footprints—including 739 residential homes (620 buildings and 505 homes within 500 m of the 42–48\" Valley Crossing and Whistler lines alone)—plus 9 Texas OAG colonias housing an estimated 3,457 residents (6 colonias / 3,210 residents along the 42–48\" mega-pipes). Four colonias are crossed directly at 0 meters: Arroyo Colorado Estates (791 est. pop), infrastructure-deficient Red colonias Del Mar Heights (371) and Nogal St. (29), and Yellow colonia Yznaga #1 (49), while Green Valley Farms (836) sits just 14–32 meters from all three lines. Zero public school campuses fall inside 500 meters; the closest is Rancho Verde Elem (Los Fresnos CISD) at 619 meters from the 24\" BPUB line (and Palmer-Laakso Elementary at 1,589 m from 42\" Whistler).",
+  "url": "https://956maps.com/questions/lng-mega-pipelines-valley-crossing-whistler/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; LNG Boom, Wind Energy &amp; Data Center Grid</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">LNG Boom, Wind Energy &amp; Data Center Grid</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">Where do the massive 48- and 54-inch Valley Crossing and Whistler natural gas transmission pipelines pass within 500 meters of Cameron County homes, colonias, and public schools on their run to the Ship Channel and Mexico?</p>
+    <h1>739 Homes and 9 Colonias Sit Within 500 Meters of Cameron&#39;s 24–54&quot; Natural Gas Arteries</h1>
+    <p class="lead">Texas Railroad Commission T4 permits map 108.0 miles of massive 42- to 54-inch high-pressure natural gas pipelines operated by Valley Crossing Pipeline (AGUA-BROW and BROW-EOLN offshore export trunk) and WWM Operating (Whistler Pipeline), alongside 36.8 miles of BPUB&#39;s 24-inch Cross Valley line (144.8 miles total &gt;=24 inches). A 500-meter corridor around these lines encompasses 914 building footprints—including 739 residential homes (620 buildings and 505 homes within 500 m of the 42–48&quot; Valley Crossing and Whistler lines alone)—plus 9 Texas OAG colonias housing an estimated 3,457 residents (6 colonias / 3,210 residents along the 42–48&quot; mega-pipes). Four colonias are crossed directly at 0 meters: Arroyo Colorado Estates (791 est. pop), infrastructure-deficient Red colonias Del Mar Heights (371) and Nogal St. (29), and Yellow colonia Yznaga #1 (49), while Green Valley Farms (836) sits just 14–32 meters from all three lines. Zero public school campuses fall inside 500 meters; the closest is Rancho Verde Elem (Los Fresnos CISD) at 619 meters from the 24&quot; BPUB line (and Palmer-Laakso Elementary at 1,589 m from 42&quot; Whistler).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/lng-mega-pipelines-valley-crossing-whistler/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for rrc-regulated-pipelines, usa-structures-buildings, tx-oag-colonias-2020, and tea-cameron-schools. Where do the massive 48- and 54-inch Valley Crossing and Whistler natural gas transmission pipelines pass within 500 meters of Cameron County homes, colonias, and public schools on their run to the Ship Channel and Mexico? Filter rrc-regulated-pipelines (DIAMETER &gt;= 24, highlighting OPERATOR IN (&#39;VALLEY CROSSING PIPELINE, LLC&#39;, &#39;WWM OPERATING, LLC&#39;) and SYSTEM_NAME), buffer by 500m in EPSG:26914, and count intersecting usa-structures-buildings, tx-oag-colonias-2020 (COMM_NM, COLOR_CLAS), and tea-cameron-schools (name, district_name)." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Homes Within 500 m</div>
+      <div class="kpi-val">739 homes</div>
+      <div class="kpi-detail">914 total buildings (505 homes within 500 m of 42–48&quot; lines)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Colonias Within 500 m</div>
+      <div class="kpi-val">9 (3,457 pop)</div>
+      <div class="kpi-detail">3 Red + 3 Yellow + 3 Green; 4 crossed at 0 m</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Schools Within 500 m</div>
+      <div class="kpi-val">0 campuses</div>
+      <div class="kpi-detail">Closest: Rancho Verde Elem at 619 m (1,589 m to 42&quot; Whistler)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Mega-Pipeline Mileage</div>
+      <div class="kpi-val">108.0 mi (42–54&quot;)</div>
+      <div class="kpi-detail">144.8 mi total &gt;=24&quot; incl. 36.8 mi BPUB Cross Valley</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Valley Crossing, Whistler &amp; BPUB 24–54&quot; Gas Pipelines vs. Colonias, Homes &amp; Schools">
+    <div id="sa-q-map-root" data-question-id="lng-mega-pipelines-valley-crossing-whistler" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Valley Crossing, Whistler &amp; BPUB 24–54&quot; Gas Pipelines vs. Colonias, Homes &amp; Schools</h2>
+          <p class="sa-q-map-sub">Click any pipeline corridor, colonia polygon, home dot, or nearby school to inspect diameters and 500-meter proximity.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Cameron County Colonias Within 500 Meters of &gt;=24&quot; Gas Transmission Pipelines</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Colonia / Nearest School</th><th class="l">OAG Tier / Type</th><th class="r">Est. Pop</th><th class="r">Min Distance</th><th class="l">Nearby Pipeline Systems</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Arroyo Colorado Estates</td><td class="l">Green Colonia</td><td class="r">791</td><td class="r">0 m (Direct Cross)</td><td class="l">CROSS VALLEY PIPELINE SYSTEM (24&quot;), AGUA-BROW (48&quot;), WHISTLER PIPELINE (42&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Del Mar Heights</td><td class="l">Red Colonia</td><td class="r">371</td><td class="r">0 m (Direct Cross)</td><td class="l">WHISTLER PIPELINE (42&quot;), AGUA-BROW (48&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Yznaga #1</td><td class="l">Yellow Colonia</td><td class="r">49</td><td class="r">0 m (Direct Cross)</td><td class="l">CROSS VALLEY PIPELINE SYSTEM (24&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Nogal St.</td><td class="l">Red Colonia</td><td class="r">29</td><td class="r">0 m (Direct Cross)</td><td class="l">WHISTLER PIPELINE (42&quot;), AGUA-BROW (48&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Green Valley Farms</td><td class="l">Yellow Colonia</td><td class="r">836</td><td class="r">14 m</td><td class="l">WHISTLER PIPELINE (42&quot;), CROSS VALLEY PIPELINE SYSTEM (24&quot;), AGUA-BROW (48&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Lantana Acres</td><td class="l">Green Colonia</td><td class="r">66</td><td class="r">70 m</td><td class="l">CROSS VALLEY PIPELINE SYSTEM (24&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Glenwood Acres</td><td class="l">Yellow Colonia</td><td class="r">902</td><td class="r">99 m</td><td class="l">WHISTLER PIPELINE (42&quot;), CROSS VALLEY PIPELINE SYSTEM (24&quot;), AGUA-BROW (48&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Villa del Sol</td><td class="l">Green Colonia</td><td class="r">132</td><td class="r">253 m</td><td class="l">CROSS VALLEY PIPELINE SYSTEM (24&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Santa Elena</td><td class="l">Red Colonia</td><td class="r">281</td><td class="r">433 m</td><td class="l">AGUA-BROW (48&quot;), WHISTLER PIPELINE (42&quot;)</td>
+          </tr>
+          <tr>
+            <td class="l">Nearest School: Rancho Verde Elem (Los Fresnos CISD)</td><td class="l">TEA Public School</td><td class="r">—</td><td class="r">619 m</td><td class="l">24&quot; CROSS VALLEY PIPELINE SYSTEM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> RRC T4 pipeline alignments represent regulated transmission centerlines at roughly ±150 m public mapping accuracy; exact right-of-way easements should be verified via Texas811 before excavation. The 54-inch Valley Crossing segment is a short interconnect stub on the AGUA-BROW system, while the main onshore runs are 48&quot; and 42&quot; (Valley Crossing &amp; Whistler) and 24&quot; (BPUB Cross Valley). Proposed Rio Bravo LNG feed pipelines not yet in RRC &quot;In Service&quot; T4 GIS are not included.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/starbase-and-energy/rrc-regulated-pipelines/collection.json">RRC Gas Pipelines</a> <a class="ds-chip" href="/#/parcels-and-property/usa-structures-buildings/collection.json">USA Structures Buildings</a> <a class="ds-chip" href="/#/economy-and-housing/tx-oag-colonias-2020/collection.json">Texas OAG Colonias</a> <a class="ds-chip" href="/#/civic-and-boundaries/tea-cameron-schools/collection.json">TEA Schools (2025 A–F)</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH pipes AS (
+  SELECT OPERATOR, SYSTEM_NAME, DIAMETER,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/starbase-and-energy/rrc-regulated-pipelines/rrc-regulated-pipelines.parquet&#39;)
+  WHERE DIAMETER &gt;= 24
+),
+col AS (
+  SELECT COMM_NM, COLOR_CLAS, EST_POP,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/tx-oag-colonias-2020/tx-oag-colonias-2020.parquet&#39;)
+)
+SELECT col.COMM_NM, col.COLOR_CLAS, col.EST_POP,
+       round(min(ST_Distance(col.g, pipes.g)), 0) AS min_dist_m,
+       max(pipes.DIAMETER) AS max_diam_in
+FROM col JOIN pipes ON ST_DWithin(col.g, pipes.g, 500)
+GROUP BY 1, 2, 3 ORDER BY min_dist_m, col.EST_POP DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH pipes AS (
+  SELECT OPERATOR, SYSTEM_NAME, DIAMETER,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/starbase-and-energy/rrc-regulated-pipelines/rrc-regulated-pipelines.parquet&#39;)
+  WHERE DIAMETER &gt;= 24
+),
+col AS (
+  SELECT COMM_NM, COLOR_CLAS, EST_POP,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/economy-and-housing/tx-oag-colonias-2020/tx-oag-colonias-2020.parquet&#39;)
+)
+SELECT col.COMM_NM, col.COLOR_CLAS, col.EST_POP,
+       round(min(ST_Distance(col.g, pipes.g)), 0) AS min_dist_m,
+       max(pipes.DIAMETER) AS max_diam_in
+FROM col JOIN pipes ON ST_DWithin(col.g, pipes.g, 500)
+GROUP BY 1, 2, 3 ORDER BY min_dist_m, col.EST_POP DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related LNG Boom, Wind Energy &amp; Data Center Grid Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/ship-channel-lng-megaprojects-justice40/">
+        <span class="item-title">Who lives within 5 miles of Brownsville&#39;s LNG export boom?</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many homes, residents, and Justice40 / high-burden EPA EJScreen block groups in Port Isabel, Laguna Heights, and eastern Brownsville sit within 5 miles of the Rio Grande LNG, Texas LNG, and Annova LNG terminal sites?</span>
+      </a></li>
+      <li><a href="/questions/cameron-data-center-power-siting-corridors/">
+        <span class="item-title">Where ERCOT power, wind megawatts, and dry ground converge</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where in Cameron County do high-voltage 138–345 kV ERCOT transmission lines, HIFLD substations, and 2,058 MW of utility-scale power plants converge outside FEMA 100-year floodplains for prime data-center or industrial siting?</span>
+      </a></li>
+      <li><a href="/questions/wind-turbine-boom-rural-land-and-tax-rolls/">
+        <span class="item-title">How utility-scale wind farms reshape rural school tax bases</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Cameron County school districts and rural parcels host the county&#39;s 258 USGS-verified wind turbines (La Chalupa, Cameron Wind, Palmas Altas, San Roman, Los Vientos) — and how many megawatts of wind power sit inside each ISD?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>

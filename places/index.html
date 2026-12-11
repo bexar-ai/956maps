@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cameron County Cities, Communities &amp; Places (147 Places) | 956maps</title>
+  <meta name="description" content="Directory of 147 Cameron County municipalities, colonias, communities, and landmarks with interactive map briefings and DuckDB SQL queries on 956maps.">
+  <link rel="canonical" href="https://956maps.com/places/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://956maps.com/places/">
+  <meta property="og:title" content="Cameron County Places (147 Places) | 956maps">
+  <meta property="og:description" content="Directory of 147 Cameron County municipalities, colonias, communities, and landmarks with interactive map briefings and DuckDB SQL queries on 956maps.">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Cameron County Cities, Communities & Places (147 Places)",
+  "url": "https://956maps.com/places/",
+  "description": "Directory of 147 Cameron County municipalities, colonias, communities, and landmarks with interactive map briefings and DuckDB SQL queries on 956maps.",
+  "dateModified": "2026-12-11",
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h1>Cameron County Cities, Communities &amp; Places</h1>
+    <p class="lead">Municipalities, colonias, Census Designated Places, and landmarks across Cameron County, South Texas — each linked to live coastal flood, storm surge, parcel, and civic briefings on 956maps.</p>
+    <div class="actions" style="margin-top:0.75rem;">
+      <a class="btn-primary" href="/">Open Interactive Map &amp; Address Lookup &rarr;</a>
+      <a class="btn-secondary" href="/datasets/cameron-cad-parcels-2026.html">Parcels Dataset</a>
+      <a class="btn-secondary" href="/datasets/fema-nfhl-flood-zones.html">FEMA Flood Zones</a>
+      <a class="btn-secondary" href="/llms.txt">Query Guide (llms.txt)</a>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="all-places-heading">
+    <h2 id="all-places-heading" style="margin-top:0;">All 147 Cameron County Places (A–Z)</h2>
+    <ul class="list">
+      <li><a href="/places/alabama-arkansas-colonia/">
+        <span class="item-title">Alabama/Arkansas (Colonia)</span>
+        <span class="item-meta">194 parcels · $159,682 median · ZIP 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/arroyo-colorado-estates/">
+        <span class="item-title">Arroyo Colorado Estates</span>
+        <span class="item-meta">967 parcels · $93,613 median · ZIP 78586, 78583</span>
+      </a></li>
+      <li><a href="/places/arroyo-colorado-estates-colonia/">
+        <span class="item-title">Arroyo Colorado Estates (Colonia)</span>
+        <span class="item-meta">959 parcels · $93,613 median · ZIP 78586, 78583</span>
+      </a></li>
+      <li><a href="/places/arroyo-gardens/">
+        <span class="item-title">Arroyo Gardens</span>
+        <span class="item-meta">305 parcels · $120,542 median · ZIP 78586, 78583, 78566, 78520</span>
+      </a></li>
+      <li><a href="/places/barreda-gardens-subdivision/">
+        <span class="item-title">Barreda Gardens Subdivision</span>
+        <span class="item-meta">737 parcels · $147,856 median · ZIP 78520, 78586, 78521, 78526</span>
+      </a></li>
+      <li><a href="/places/bautista-colonia/">
+        <span class="item-title">Bautista (Colonia)</span>
+        <span class="item-meta">11 parcels · $165,161 median · ZIP 78521</span>
+      </a></li>
+      <li><a href="/places/bayview/">
+        <span class="item-title">Bayview</span>
+        <span class="item-meta">515 parcels · $315,709 median · ZIP 78566</span>
+      </a></li>
+      <li><a href="/places/bixby/">
+        <span class="item-title">Bixby</span>
+        <span class="item-meta">222 parcels · $194,962 median · ZIP 78559</span>
+      </a></li>
+      <li><a href="/places/bluetown/">
+        <span class="item-title">Bluetown</span>
+        <span class="item-meta">293 parcels · $83,616 median · ZIP 78559, 78586, 78592</span>
+      </a></li>
+      <li><a href="/places/boca-chica-state-park/">
+        <span class="item-title">Boca Chica State Park</span>
+        <span class="item-meta">99 parcels · $3,420 median · ZIP 78521, 78520, 78529</span>
+      </a></li>
+      <li><a href="/places/brownsville/">
+        <span class="item-title">Brownsville</span>
+        <span class="item-meta">67,615 parcels · $187,283 median · ZIP 78520, 78521, 78526, 78566</span>
+      </a></li>
+      <li><a href="/places/brownsville-original-townsite-vol-5-pg-13-mrcc/">
+        <span class="item-title">Brownsville Original Townsite (Vol 5 Pg 13 Mrcc)</span>
+        <span class="item-meta">1,930 parcels · $89,145 median · ZIP 78520, 78521, 78526</span>
+      </a></li>
+      <li><a href="/places/cameron-park/">
+        <span class="item-title">Cameron Park</span>
+        <span class="item-meta">1,502 parcels · $76,688 median · ZIP 78526, 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/cameron-park-colonia/">
+        <span class="item-title">Cameron Park (Colonia)</span>
+        <span class="item-meta">1,572 parcels · $76,793 median · ZIP 78526, 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/cameron-park-subdivision/">
+        <span class="item-title">Cameron Park Subdivision</span>
+        <span class="item-meta">763 parcels · $80,840 median · ZIP 78526, 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/cameron-park-subdivision-2nd-installment/">
+        <span class="item-title">Cameron Park Subdivision 2Nd Installment</span>
+        <span class="item-meta">769 parcels · $73,646 median · ZIP 78526, 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/casa-del-rey-colonia/">
+        <span class="item-title">Casa del Rey (Colonia)</span>
+        <span class="item-meta">167 parcels · $95,728 median · ZIP 78566, 78586</span>
+      </a></li>
+      <li><a href="/places/central-estates-colonia/">
+        <span class="item-title">Central Estates (Colonia)</span>
+        <span class="item-meta">25 parcels · $119,825 median · ZIP 78526</span>
+      </a></li>
+      <li><a href="/places/chula-vista/">
+        <span class="item-title">Chula Vista</span>
+        <span class="item-meta">98 parcels · $122,220 median · ZIP 78566</span>
+      </a></li>
+      <li><a href="/places/colonia-acacia-subdivision/">
+        <span class="item-title">Colonia Acacia Subdivision</span>
+        <span class="item-meta">462 parcels · $101,078 median · ZIP 78521, 78520, 78526</span>
+      </a></li>
+      <li><a href="/places/colonia-victoria-subdivision-vol-3-pg-6-mrcc/">
+        <span class="item-title">Colonia Victoria Subdivision (Vol 3 Pg 6 Mrcc)</span>
+        <span class="item-meta">520 parcels · $91,805 median · ZIP 78521, 78520, 78522, 78526</span>
+      </a></li>
+      <li><a href="/places/combes/">
+        <span class="item-title">Combes</span>
+        <span class="item-meta">1,662 parcels · $137,896 median · ZIP 78552, 78535, 78550, 78553</span>
+      </a></li>
+      <li><a href="/places/combes-colonia/">
+        <span class="item-title">Combes (Colonia)</span>
+        <span class="item-meta">1,249 parcels · $135,589 median · ZIP 78552, 78535, 78550, 78553</span>
+      </a></li>
+      <li><a href="/places/del-mar-heights/">
+        <span class="item-title">Del Mar Heights</span>
+        <span class="item-meta">845 parcels · $35,367 median · ZIP 78566, 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/del-mar-heights-subdivision/">
+        <span class="item-title">del Mar Heights Subdivision</span>
+        <span class="item-meta">907 parcels · $33,630 median · ZIP 78566, 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/downtown-brownsville/">
+        <span class="item-title">Downtown Brownsville (Market Square)</span>
+        <span class="item-meta">3,383 parcels · $88,348 median · ZIP 78520, 78521, 78526, 78522</span>
+      </a></li>
+      <li><a href="/places/downtown-harlingen/">
+        <span class="item-title">Downtown Harlingen (Jackson Street)</span>
+        <span class="item-meta">4,392 parcels · $114,616 median · ZIP 78550, 78520, 78552</span>
+      </a></li>
+      <li><a href="/places/east-brownsville-addition/">
+        <span class="item-title">East Brownsville Addition</span>
+        <span class="item-meta">1,040 parcels · $109,299 median · ZIP 78521, 78520, 78526, 78522</span>
+      </a></li>
+      <li><a href="/places/ebony-heights-subdivision-brownsville/">
+        <span class="item-title">Ebony Heights Subdivision Brownsville</span>
+        <span class="item-meta">460 parcels · $120,106 median · ZIP 78520, 78521, 78526, 78522</span>
+      </a></li>
+      <li><a href="/places/el-camino-angosto/">
+        <span class="item-title">El Camino Angosto</span>
+        <span class="item-meta">93 parcels · $142,883 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/el-jardin-resubdivision/">
+        <span class="item-title">El Jardin Resubdivision</span>
+        <span class="item-meta">1,225 parcels · $142,217 median · ZIP 78521, 78526, 78520, 78566</span>
+      </a></li>
+      <li><a href="/places/encantada-ranchito-el-calaboz/">
+        <span class="item-title">Encantada-Ranchito-El Calaboz</span>
+        <span class="item-meta">992 parcels · $130,799 median · ZIP 78586, 78552</span>
+      </a></li>
+      <li><a href="/places/fresnos-land-irrg-co-subdivision-abst-2/">
+        <span class="item-title">Fresnos Land &amp; Irrg Co Subdivision Abst 2</span>
+        <span class="item-meta">659 parcels · $139,658 median · ZIP 78566, 78586, 78520, 78556</span>
+      </a></li>
+      <li><a href="/places/galpin-colonia/">
+        <span class="item-title">Galpin (Colonia)</span>
+        <span class="item-meta">4 parcels · $172,020 median · ZIP 78559</span>
+      </a></li>
+      <li><a href="/places/garden-park-subdivision-vol-7-pg-13-mrcc/">
+        <span class="item-title">Garden Park Subdivision (Vol 7 Pg 13 Mrcc)</span>
+        <span class="item-meta">524 parcels · $124,375 median · ZIP 78520, 78521, 78526</span>
+      </a></li>
+      <li><a href="/places/gateway-international-bridge/">
+        <span class="item-title">Gateway International Bridge</span>
+        <span class="item-meta">667 parcels · $100,098 median · ZIP 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/gladys-porter-zoo/">
+        <span class="item-title">Gladys Porter Zoo</span>
+        <span class="item-meta">925 parcels · $110,783 median · ZIP 78520, 78521, 78526, 78523</span>
+      </a></li>
+      <li><a href="/places/glenwood-acres-colonia/">
+        <span class="item-title">Glenwood Acres (Colonia)</span>
+        <span class="item-meta">59 parcels · $118,555 median · ZIP 78586, 78566</span>
+      </a></li>
+      <li><a href="/places/green-valley-farms/">
+        <span class="item-title">Green Valley Farms</span>
+        <span class="item-meta">435 parcels · $151,361 median · ZIP 78586, 78566</span>
+      </a></li>
+      <li><a href="/places/green-valley-farms-colonia/">
+        <span class="item-title">Green Valley Farms (Colonia)</span>
+        <span class="item-meta">243 parcels · $160,635 median · ZIP 78586, 78566</span>
+      </a></li>
+      <li><a href="/places/harlingen/">
+        <span class="item-title">Harlingen</span>
+        <span class="item-meta">27,645 parcels · $166,656 median · ZIP 78550, 78552, 78586, 78553</span>
+      </a></li>
+      <li><a href="/places/harlingen-original-townsite-vol-2-pg-14-mrcc/">
+        <span class="item-title">Harlingen Original Townsite (Vol 2 Pg 14 Mrcc)</span>
+        <span class="item-meta">1,293 parcels · $116,529 median · ZIP 78550</span>
+      </a></li>
+      <li><a href="/places/holly-beach-townsite-ammended/">
+        <span class="item-title">Holly Beach Townsite Ammended</span>
+        <span class="item-meta">479 parcels · $22,829 median · ZIP 78578, 78520, 78521, 78566</span>
+      </a></li>
+      <li><a href="/places/iglesia-antigua/">
+        <span class="item-title">Iglesia Antigua</span>
+        <span class="item-meta">186 parcels · $137,706 median · ZIP 78559, 78592</span>
+      </a></li>
+      <li><a href="/places/indian-lake/">
+        <span class="item-title">Indian Lake</span>
+        <span class="item-meta">449 parcels · $76,615 median · ZIP 78566, 78586</span>
+      </a></li>
+      <li><a href="/places/indian-lake-colonia/">
+        <span class="item-title">Indian Lake (Colonia)</span>
+        <span class="item-meta">445 parcels · $76,107 median · ZIP 78566, 78586</span>
+      </a></li>
+      <li><a href="/places/isla-blanca-park/">
+        <span class="item-title">Isla Blanca Park (South Padre Island)</span>
+        <span class="item-meta">34 parcels · $496,971 median · ZIP 78597</span>
+      </a></li>
+      <li><a href="/places/juarez/">
+        <span class="item-title">Juarez</span>
+        <span class="item-meta">221 parcels · $81,454 median · ZIP 78552, 78550</span>
+      </a></li>
+      <li><a href="/places/juarez-colonia/">
+        <span class="item-title">Juarez (Colonia)</span>
+        <span class="item-meta">156 parcels · $74,180 median · ZIP 78552, 78550</span>
+      </a></li>
+      <li><a href="/places/la-feria/">
+        <span class="item-title">La Feria</span>
+        <span class="item-meta">3,306 parcels · $130,583 median · ZIP 78559, 78550</span>
+      </a></li>
+      <li><a href="/places/la-feria-north/">
+        <span class="item-title">La Feria North</span>
+        <span class="item-meta">234 parcels · $222,401 median · ZIP 78559</span>
+      </a></li>
+      <li><a href="/places/la-feria-original-townsite-vol-1-pg-30/">
+        <span class="item-title">La Feria Original Townsite (Vol 1 Pg 30)</span>
+        <span class="item-meta">428 parcels · $135,995 median · ZIP 78559</span>
+      </a></li>
+      <li><a href="/places/la-paloma/">
+        <span class="item-title">La Paloma</span>
+        <span class="item-meta">1,241 parcels · $119,094 median · ZIP 78586, 78566</span>
+      </a></li>
+      <li><a href="/places/la-paloma-colonia/">
+        <span class="item-title">La Paloma (Colonia)</span>
+        <span class="item-meta">158 parcels · $84,272 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/la-posada-south-subdivision-sec-iii/">
+        <span class="item-title">La Posada South Subdivision Sec. III</span>
+        <span class="item-meta">596 parcels · $131,242 median · ZIP 78521, 78520, 78550, 78526</span>
+      </a></li>
+      <li><a href="/places/la-tina-ranch/">
+        <span class="item-title">La Tina Ranch</span>
+        <span class="item-meta">478 parcels · $146,955 median · ZIP 78583, 78566, 78586, 78520</span>
+      </a></li>
+      <li><a href="/places/lago/">
+        <span class="item-title">Lago</span>
+        <span class="item-meta">69 parcels · $97,764 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/lago-colonia/">
+        <span class="item-title">Lago (Colonia)</span>
+        <span class="item-meta">72 parcels · $98,456 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/laguna-atascosa-nwr/">
+        <span class="item-title">Laguna Atascosa National Wildlife Refuge</span>
+        <span class="item-meta">169 parcels · $84,120 median · ZIP 78566, 78583</span>
+      </a></li>
+      <li><a href="/places/laguna-heights/">
+        <span class="item-title">Laguna Heights</span>
+        <span class="item-meta">350 parcels · $53,557 median · ZIP 78578</span>
+      </a></li>
+      <li><a href="/places/laguna-madre-beach-subdivision/">
+        <span class="item-title">Laguna Madre Beach Subdivision</span>
+        <span class="item-meta">381 parcels · $262,063 median · ZIP 78520, 78521, 78597, 78550</span>
+      </a></li>
+      <li><a href="/places/laguna-vista/">
+        <span class="item-title">Laguna Vista</span>
+        <span class="item-meta">2,209 parcels · $342,426 median · ZIP 78578, 78587</span>
+      </a></li>
+      <li><a href="/places/laguna-vista-original-townsite-vol-1-pg-14-mrcc/">
+        <span class="item-title">Laguna Vista Original Townsite (Vol 1 Pg 14 Mrcc)</span>
+        <span class="item-meta">435 parcels · $305,527 median · ZIP 78578</span>
+      </a></li>
+      <li><a href="/places/las-palmas-colonia/">
+        <span class="item-title">Las Palmas (Colonia)</span>
+        <span class="item-meta">287 parcels · $79,558 median · ZIP 78552, 78550, 78586</span>
+      </a></li>
+      <li><a href="/places/las-palmas-ii/">
+        <span class="item-title">Las Palmas II</span>
+        <span class="item-meta">365 parcels · $88,993 median · ZIP 78552, 78550, 78586</span>
+      </a></li>
+      <li><a href="/places/lasana/">
+        <span class="item-title">Lasana</span>
+        <span class="item-meta">97 parcels · $241,292 median · ZIP 78550</span>
+      </a></li>
+      <li><a href="/places/laureles/">
+        <span class="item-title">Laureles</span>
+        <span class="item-meta">2,031 parcels · $109,768 median · ZIP 78566, 78586, 78520</span>
+      </a></li>
+      <li><a href="/places/laureles-colonia/">
+        <span class="item-title">Laureles (Colonia)</span>
+        <span class="item-meta">432 parcels · $109,154 median · ZIP 78586, 78566, 78520</span>
+      </a></li>
+      <li><a href="/places/los-fresnos/">
+        <span class="item-title">Los Fresnos</span>
+        <span class="item-meta">3,286 parcels · $200,710 median · ZIP 78566, 78586, 78556, 78520</span>
+      </a></li>
+      <li><a href="/places/los-fresnos-original-townsite/">
+        <span class="item-title">Los Fresnos Original Townsite</span>
+        <span class="item-meta">947 parcels · $175,900 median · ZIP 78566, 78520</span>
+      </a></li>
+      <li><a href="/places/los-indios/">
+        <span class="item-title">Los Indios</span>
+        <span class="item-meta">594 parcels · $144,562 median · ZIP 78586, 78567</span>
+      </a></li>
+      <li><a href="/places/los-indios-colonia/">
+        <span class="item-title">Los Indios (Colonia)</span>
+        <span class="item-meta">223 parcels · $122,271 median · ZIP 78567, 78586</span>
+      </a></li>
+      <li><a href="/places/lozano/">
+        <span class="item-title">Lozano</span>
+        <span class="item-meta">127 parcels · $79,779 median · ZIP 78583, 78586, 78568</span>
+      </a></li>
+      <li><a href="/places/olmito/">
+        <span class="item-title">Olmito</span>
+        <span class="item-meta">582 parcels · $114,968 median · ZIP 78566, 78575, 78526, 78550</span>
+      </a></li>
+      <li><a href="/places/olmito-colonia/">
+        <span class="item-title">Olmito (Colonia)</span>
+        <span class="item-meta">1,332 parcels · $184,186 median · ZIP 78566, 78575, 78520, 78586</span>
+      </a></li>
+      <li><a href="/places/olmito-original-townsite/">
+        <span class="item-title">Olmito Original Townsite</span>
+        <span class="item-meta">536 parcels · $124,308 median · ZIP 78566, 78575, 78520, 78526</span>
+      </a></li>
+      <li><a href="/places/orason/">
+        <span class="item-title">Orason</span>
+        <span class="item-meta">49 parcels · $125,469 median · ZIP 78566</span>
+      </a></li>
+      <li><a href="/places/outdoor-resorts-so-padre/">
+        <span class="item-title">Outdoor Resorts/So Padre</span>
+        <span class="item-meta">894 parcels · $232,177 median · ZIP 78578, 78597, 78521</span>
+      </a></li>
+      <li><a href="/places/padre-beach-subdivision/">
+        <span class="item-title">Padre Beach Subdivision</span>
+        <span class="item-meta">1,665 parcels · $651,278 median · ZIP 78597, 78575, 78504, 78520</span>
+      </a></li>
+      <li><a href="/places/padre-isabel-estates-subdivision/">
+        <span class="item-title">Padre Isabel Estates Subdivision</span>
+        <span class="item-meta">1,474 parcels · $4,040 median · ZIP 78521</span>
+      </a></li>
+      <li><a href="/places/palm-valley/">
+        <span class="item-title">Palm Valley</span>
+        <span class="item-meta">716 parcels · $241,961 median · ZIP 78552, 78550, 78551, 78522</span>
+      </a></li>
+      <li><a href="/places/palmer/">
+        <span class="item-title">Palmer</span>
+        <span class="item-meta">543 parcels · $82,706 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/palo-alto-battlefield/">
+        <span class="item-title">Palo Alto Battlefield National Historical Park</span>
+        <span class="item-meta">34 parcels · $29,592 median · ZIP 78526, 78566</span>
+      </a></li>
+      <li><a href="/places/paredes-tract-addition-bella-vista-addition/">
+        <span class="item-title">Paredes Tract Addition/Bella Vista Addition</span>
+        <span class="item-meta">523 parcels · $76,595 median · ZIP 78520, 78521, 78526, 78522</span>
+      </a></li>
+      <li><a href="/places/point-isabel-lighthouse/">
+        <span class="item-title">Point Isabel Lighthouse</span>
+        <span class="item-meta">1,048 parcels · $190,455 median · ZIP 78578, 78550</span>
+      </a></li>
+      <li><a href="/places/port-isabel/">
+        <span class="item-title">Port Isabel</span>
+        <span class="item-meta">2,660 parcels · $192,762 median · ZIP 78578, 78597, 78575, 78550</span>
+      </a></li>
+      <li><a href="/places/port-isabel-original-townsite-vol-7-pg-23-mrcc/">
+        <span class="item-title">Port Isabel Original Townsite (Vol 7 Pg 23 Mrcc)</span>
+        <span class="item-meta">932 parcels · $217,290 median · ZIP 78578, 78597, 78575, 78550</span>
+      </a></li>
+      <li><a href="/places/port-of-brownsville/">
+        <span class="item-title">Port of Brownsville</span>
+        <span class="item-meta">2,995 parcels · $149,292 median · ZIP 78521, 78526, 78520</span>
+      </a></li>
+      <li><a href="/places/primera/">
+        <span class="item-title">Primera</span>
+        <span class="item-meta">2,093 parcels · $196,875 median · ZIP 78552, 78550, 78522</span>
+      </a></li>
+      <li><a href="/places/primera-colonia/">
+        <span class="item-title">Primera (Colonia)</span>
+        <span class="item-meta">1,214 parcels · $174,030 median · ZIP 78552, 78550, 78582</span>
+      </a></li>
+      <li><a href="/places/ranchito-colonia/">
+        <span class="item-title">Ranchito (Colonia)</span>
+        <span class="item-meta">392 parcels · $156,678 median · ZIP 78586, 78552</span>
+      </a></li>
+      <li><a href="/places/rancho-viejo/">
+        <span class="item-title">Rancho Viejo</span>
+        <span class="item-meta">1,434 parcels · $341,014 median · ZIP 78575, 78520, 78585, 78578</span>
+      </a></li>
+      <li><a href="/places/rangerville/">
+        <span class="item-title">Rangerville</span>
+        <span class="item-meta">207 parcels · $209,185 median · ZIP 78586, 78550</span>
+      </a></li>
+      <li><a href="/places/ratamosa/">
+        <span class="item-title">Ratamosa</span>
+        <span class="item-meta">177 parcels · $156,942 median · ZIP 78559, 78593, 78586</span>
+      </a></li>
+      <li><a href="/places/reid-hope-king/">
+        <span class="item-title">Reid Hope King</span>
+        <span class="item-meta">260 parcels · $131,502 median · ZIP 78521, 78520, 78550</span>
+      </a></li>
+      <li><a href="/places/reid-hope-king-colonia/">
+        <span class="item-title">Reid Hope King (Colonia)</span>
+        <span class="item-meta">117 parcels · $113,378 median · ZIP 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/resaca-de-la-palma/">
+        <span class="item-title">Resaca de la Palma State Park</span>
+        <span class="item-meta">21 parcels · $155,132 median · ZIP 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/rice-tracts/">
+        <span class="item-title">Rice Tracts</span>
+        <span class="item-meta">389 parcels · $371,953 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/rio-grande-lng/">
+        <span class="item-title">Rio Grande LNG Terminal Site</span>
+        <span class="item-meta">Landmark · ZIP 78521, 78578</span>
+      </a></li>
+      <li><a href="/places/rio-hondo/">
+        <span class="item-title">Rio Hondo</span>
+        <span class="item-meta">951 parcels · $143,904 median · ZIP 78583, 78550, 78520</span>
+      </a></li>
+      <li><a href="/places/rio-hondo-original-townsite/">
+        <span class="item-title">Rio Hondo Original Townsite</span>
+        <span class="item-meta">437 parcels · $123,329 median · ZIP 78583, 78584, 78550, 78520</span>
+      </a></li>
+      <li><a href="/places/rutherford-harding-addition/">
+        <span class="item-title">Rutherford- Harding Addition</span>
+        <span class="item-meta">499 parcels · $66,426 median · ZIP 78578, 78587</span>
+      </a></li>
+      <li><a href="/places/rutherford-harding-addition-colonia/">
+        <span class="item-title">Rutherford-Harding Addition (Colonia)</span>
+        <span class="item-meta">554 parcels · $64,470 median · ZIP 78578, 78587</span>
+      </a></li>
+      <li><a href="/places/sabal-palm-sanctuary/">
+        <span class="item-title">Sabal Palm Sanctuary</span>
+        <span class="item-meta">112 parcels · $185,718 median · ZIP 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/san-benito/">
+        <span class="item-title">San Benito</span>
+        <span class="item-meta">9,674 parcels · $133,946 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/san-benito-original-townsite/">
+        <span class="item-title">San Benito Original Townsite</span>
+        <span class="item-meta">436 parcels · $102,814 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/san-benito-third-addition/">
+        <span class="item-title">San Benito Third Addition</span>
+        <span class="item-meta">359 parcels · $138,187 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/san-pedro/">
+        <span class="item-title">San Pedro</span>
+        <span class="item-meta">241 parcels · $82,170 median · ZIP 78520</span>
+      </a></li>
+      <li><a href="/places/san-pedro-colonia/">
+        <span class="item-title">San Pedro (Colonia)</span>
+        <span class="item-meta">549 parcels · $152,641 median · ZIP 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/santa-maria/">
+        <span class="item-title">Santa Maria</span>
+        <span class="item-meta">351 parcels · $85,271 median · ZIP 78592, 78559</span>
+      </a></li>
+      <li><a href="/places/santa-maria-colonia/">
+        <span class="item-title">Santa Maria (Colonia)</span>
+        <span class="item-meta">253 parcels · $87,740 median · ZIP 78592, 78559</span>
+      </a></li>
+      <li><a href="/places/santa-rosa/">
+        <span class="item-title">Santa Rosa</span>
+        <span class="item-meta">1,133 parcels · $100,060 median · ZIP 78593, 78596, 78559, 78539</span>
+      </a></li>
+      <li><a href="/places/santa-rosa-original-townsite/">
+        <span class="item-title">Santa Rosa Original Townsite</span>
+        <span class="item-meta">395 parcels · $105,964 median · ZIP 78593, 78596</span>
+      </a></li>
+      <li><a href="/places/solis/">
+        <span class="item-title">Solis</span>
+        <span class="item-meta">412 parcels · $177,212 median · ZIP 78559, 78550</span>
+      </a></li>
+      <li><a href="/places/south-padre-island/">
+        <span class="item-title">South Padre Island</span>
+        <span class="item-meta">3,188 parcels · $623,805 median · ZIP 78597, 78578, 78575, 78504</span>
+      </a></li>
+      <li><a href="/places/south-point/">
+        <span class="item-title">South Point</span>
+        <span class="item-meta">476 parcels · $122,611 median · ZIP 78521, 78520, 78526</span>
+      </a></li>
+      <li><a href="/places/south-shores-1-subdivision/">
+        <span class="item-title">South Shores 1 Subdivision</span>
+        <span class="item-meta">375 parcels · $9,720 median · ZIP 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/starbase/">
+        <span class="item-title">Starbase</span>
+        <span class="item-meta">836 parcels · $238,565 median · ZIP 78521, 78520, 78597, 78529</span>
+      </a></li>
+      <li><a href="/places/starbase-rocket-rd/">
+        <span class="item-title">Starbase Launch Site (Boca Chica)</span>
+        <span class="item-meta">98 parcels · $2,330 median · ZIP 78520, 78521, 78529</span>
+      </a></li>
+      <li><a href="/places/stewart-colonia/">
+        <span class="item-title">Stewart (Colonia)</span>
+        <span class="item-meta">141 parcels · $104,186 median · ZIP 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/stillman-extention-brownsville-vol-1-pg-32-mrcc/">
+        <span class="item-title">Stillman Extention Brownsville (Vol 1 Pg 32 Mrcc)</span>
+        <span class="item-meta">462 parcels · $86,865 median · ZIP 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/the-woods-subdivision/">
+        <span class="item-title">The Woods Subdivision</span>
+        <span class="item-meta">354 parcels · $420,705 median · ZIP 78526, 78521, 78520, 78575</span>
+      </a></li>
+      <li><a href="/places/tierra-bonita/">
+        <span class="item-title">Tierra Bonita</span>
+        <span class="item-meta">82 parcels · $143,869 median · ZIP 78593</span>
+      </a></li>
+      <li><a href="/places/utrgv-brownsville/">
+        <span class="item-title">UTRGV Brownsville</span>
+        <span class="item-meta">1,611 parcels · $92,735 median · ZIP 78520, 78521, 78526</span>
+      </a></li>
+      <li><a href="/places/valley-international-airport/">
+        <span class="item-title">Valley International Airport (HRL)</span>
+        <span class="item-meta">93 parcels · $108,000 median · ZIP 78550, 78583</span>
+      </a></li>
+      <li><a href="/places/villa-del-sol/">
+        <span class="item-title">Villa del Sol</span>
+        <span class="item-meta">58 parcels · $130,426 median · ZIP 78586, 78583</span>
+      </a></li>
+      <li><a href="/places/villa-pancho/">
+        <span class="item-title">Villa Pancho</span>
+        <span class="item-meta">163 parcels · $135,462 median · ZIP 78521, 78520</span>
+      </a></li>
+      <li><a href="/places/west-brownsville-addition-vol-1-pg-18-mrcc/">
+        <span class="item-title">West Brownsville Addition ( Vol 1 Pg 18 Mrcc)</span>
+        <span class="item-meta">632 parcels · $117,000 median · ZIP 78520, 78521</span>
+      </a></li>
+      <li><a href="/places/wilson-tract-subdivision/">
+        <span class="item-title">Wilson Tract Subdivision</span>
+        <span class="item-meta">566 parcels · $203,096 median · ZIP 78552, 78550, 78535, 78522</span>
+      </a></li>
+      <li><a href="/places/yznaga/">
+        <span class="item-title">Yznaga</span>
+        <span class="item-meta">181 parcels · $123,350 median · ZIP 78593, 78569, 78586, 78594</span>
+      </a></li>
+      <li><a href="/places/zip-78520/">
+        <span class="item-title">ZIP Code 78520</span>
+        <span class="item-meta">23,636 parcels · $171,438 median · ZIP 78520</span>
+      </a></li>
+      <li><a href="/places/zip-78521/">
+        <span class="item-title">ZIP Code 78521</span>
+        <span class="item-meta">29,394 parcels · $170,490 median · ZIP 78521</span>
+      </a></li>
+      <li><a href="/places/zip-78526/">
+        <span class="item-title">ZIP Code 78526</span>
+        <span class="item-meta">25,803 parcels · $215,112 median · ZIP 78526</span>
+      </a></li>
+      <li><a href="/places/zip-78535/">
+        <span class="item-title">ZIP Code 78535</span>
+        <span class="item-meta">466 parcels · $88,521 median · ZIP 78535</span>
+      </a></li>
+      <li><a href="/places/zip-78550/">
+        <span class="item-title">ZIP Code 78550</span>
+        <span class="item-meta">21,374 parcels · $157,312 median · ZIP 78550</span>
+      </a></li>
+      <li><a href="/places/zip-78552/">
+        <span class="item-title">ZIP Code 78552</span>
+        <span class="item-meta">18,182 parcels · $190,000 median · ZIP 78552</span>
+      </a></li>
+      <li><a href="/places/zip-78559/">
+        <span class="item-title">ZIP Code 78559</span>
+        <span class="item-meta">7,123 parcels · $144,792 median · ZIP 78559</span>
+      </a></li>
+      <li><a href="/places/zip-78566/">
+        <span class="item-title">ZIP Code 78566</span>
+        <span class="item-meta">13,843 parcels · $178,017 median · ZIP 78566</span>
+      </a></li>
+      <li><a href="/places/zip-78567/">
+        <span class="item-title">ZIP Code 78567</span>
+        <span class="item-meta">345 parcels · $122,271 median · ZIP 78567</span>
+      </a></li>
+      <li><a href="/places/zip-78569/">
+        <span class="item-title">ZIP Code 78569</span>
+        <span class="item-meta">196 parcels · $120,758 median · ZIP 78569</span>
+      </a></li>
+      <li><a href="/places/zip-78575/">
+        <span class="item-title">ZIP Code 78575</span>
+        <span class="item-meta">2,964 parcels · $281,901 median · ZIP 78575</span>
+      </a></li>
+      <li><a href="/places/zip-78578/">
+        <span class="item-title">ZIP Code 78578</span>
+        <span class="item-meta">6,685 parcels · $267,620 median · ZIP 78578</span>
+      </a></li>
+      <li><a href="/places/zip-78583/">
+        <span class="item-title">ZIP Code 78583</span>
+        <span class="item-meta">4,716 parcels · $157,081 median · ZIP 78583</span>
+      </a></li>
+      <li><a href="/places/zip-78586/">
+        <span class="item-title">ZIP Code 78586</span>
+        <span class="item-meta">24,569 parcels · $133,848 median · ZIP 78586</span>
+      </a></li>
+      <li><a href="/places/zip-78592/">
+        <span class="item-title">ZIP Code 78592</span>
+        <span class="item-meta">425 parcels · $85,620 median · ZIP 78592</span>
+      </a></li>
+      <li><a href="/places/zip-78593/">
+        <span class="item-title">ZIP Code 78593</span>
+        <span class="item-meta">3,416 parcels · $112,850 median · ZIP 78593</span>
+      </a></li>
+      <li><a href="/places/zip-78597/">
+        <span class="item-title">ZIP Code 78597</span>
+        <span class="item-meta">4,779 parcels · $622,848 median · ZIP 78597</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+</body>
+</html>

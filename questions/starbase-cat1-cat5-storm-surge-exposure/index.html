@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat 5 Storm Surge Submerges 87.8% of Starbase Under Up to 19 Feet of Water — Cameron County Data Map | 956maps</title>
+  <meta name="description" content="Stacking NOAA&#39;s 3-band SLOSH Maximum of Maximums (MOM) storm-surge raster beneath the 1,012-acre City of Starbase exposes extreme hurricane vulnerability acros…">
+  <link rel="canonical" href="https://956maps.com/questions/starbase-cat1-cat5-storm-surge-exposure/">
+  <link rel="alternate" type="text/markdown" href="https://956maps.com/llms.txt" title="956maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://956maps.com/questions/starbase-cat1-cat5-storm-surge-exposure/">
+  <meta property="og:title" content="Cat 5 Storm Surge Submerges 87.8% of Starbase Under Up to 19 Feet of Water — Cameron County Data Map | 956maps">
+  <meta property="og:description" content="Stacking NOAA&#39;s 3-band SLOSH Maximum of Maximums (MOM) storm-surge raster beneath the 1,012-acre City of Starbase exposes extreme hurricane vulnerability acros…">
+  <meta property="og:image" content="https://956maps.com/og-card.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <meta property="og:site_name" content="956maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cat 5 Storm Surge Submerges 87.8% of Starbase Under Up to 19 Feet of Water — Cameron County Data Map | 956maps">
+  <meta name="twitter:description" content="Stacking NOAA&#39;s 3-band SLOSH Maximum of Maximums (MOM) storm-surge raster beneath the 1,012-acre City of Starbase exposes extreme hurricane vulnerability acros…">
+  <meta name="twitter:image" content="https://956maps.com/og-card.png?v=1">
+  <meta name="twitter:image:alt" content="956maps — Cameron County & South Texas Open Data with Point Isabel Lighthouse emblem and coastal map illustration">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #0d9488;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-DFH3SzNd.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-DObIvbz_.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cat 5 Storm Surge Submerges 87.8% of Starbase Under Up to 19 Feet of Water",
+  "description": "Stacking NOAA's 3-band SLOSH Maximum of Maximums (MOM) storm-surge raster beneath the 1,012-acre City of Starbase exposes extreme hurricane vulnerability across Boca Chica's low-lying barrier peninsula. Even a Category 1 hurricane inundates 57.3% of the municipality (median 3 ft, max 7 ft), jumping to 83.2% under Category 3 (median 7 ft, max 12 ft) and 87.8% under Category 5 (median 14 ft, max 19 ft). At ground level beneath SpaceX's 502-ft orbital launch tower (OAS 48-210367, FEMA Zone AE), modeled surge reaches 3 ft in Cat 1, 8 ft in Cat 3, and 15 ft in Cat 5; the 325-ft MegaBay two miles inland faces 1 ft, 6 ft, and 13 ft. Overall, 94.7% of Starbase (958.2 acres) lies inside FEMA 100-year Special Flood Hazard Areas—including 411.7 acres (40.7%) in high-velocity coastal wave-action Zone VE (BFE 11–14 ft).",
+  "url": "https://956maps.com/questions/starbase-cat1-cat5-storm-surge-exposure/",
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "Cameron County & South Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; Cameron County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="" width="26" height="26">
+      <span>956maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/">Interactive Browser</a>
+      <a href="/questions/">Questions</a>
+      <a href="/datasets/">All Datasets</a>
+      <a href="/places/">Places</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">956maps</a> &rsaquo; <a href="/questions/">Questions</a> &rsaquo; Starbase TX, SpaceX &amp; Aerospace</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Starbase TX, SpaceX &amp; Aerospace</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-07</span>
+    </div>
+    <p class="resident-q">How deep does NOAA SLOSH Category 1, 3, and 5 hurricane storm surge submerge the City of Starbase, SpaceX&#39;s 502-ft orbital launch tower and 325-ft MegaBay, and surrounding FEMA Zone VE wave-action areas?</p>
+    <h1>Cat 5 Storm Surge Submerges 87.8% of Starbase Under Up to 19 Feet of Water</h1>
+    <p class="lead">Stacking NOAA&#39;s 3-band SLOSH Maximum of Maximums (MOM) storm-surge raster beneath the 1,012-acre City of Starbase exposes extreme hurricane vulnerability across Boca Chica&#39;s low-lying barrier peninsula. Even a Category 1 hurricane inundates 57.3% of the municipality (median 3 ft, max 7 ft), jumping to 83.2% under Category 3 (median 7 ft, max 12 ft) and 87.8% under Category 5 (median 14 ft, max 19 ft). At ground level beneath SpaceX&#39;s 502-ft orbital launch tower (OAS 48-210367, FEMA Zone AE), modeled surge reaches 3 ft in Cat 1, 8 ft in Cat 3, and 15 ft in Cat 5; the 325-ft MegaBay two miles inland faces 1 ft, 6 ft, and 13 ft. Overall, 94.7% of Starbase (958.2 acres) lies inside FEMA 100-year Special Flood Hazard Areas—including 411.7 acres (40.7%) in high-velocity coastal wave-action Zone VE (BFE 11–14 ft).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 956maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://956maps.com/questions/starbase-cat1-cat5-storm-surge-exposure/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://956maps.com/llms.txt for census-starbase-boundary-2026, faa-digital-obstacles, fema-nfhl-flood-zones, and noaa-slosh-storm-surge. How deep does NOAA SLOSH Category 1, 3, and 5 hurricane storm surge submerge the City of Starbase, SpaceX&#39;s 502-ft orbital launch tower and 325-ft MegaBay, and surrounding FEMA Zone VE wave-action areas? Filter faa-digital-obstacles to Starbase (CAST(Long_DD AS DOUBLE) &gt; -97.25 AND CAST(Lat_DD AS DOUBLE) &lt; 26.05, inspect Type_Code, AGL, AMSL). Sample noaa-slosh-storm-surge bands 1–3 (cat1_surge_ft, cat3_surge_ft, cat5_surge_ft) over census-starbase-boundary-2026 and obstacle points, and intersect fema-nfhl-flood-zones (FLD_ZONE, ZONE_SUBTY, STATIC_BFE)." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Cat 5 Inundated Share</div>
+      <div class="kpi-val">87.8%</div>
+      <div class="kpi-detail">Median 14 ft, max 19 ft across Starbase</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">502-ft Launch Tower Surge</div>
+      <div class="kpi-val">3 / 8 / 15 ft</div>
+      <div class="kpi-detail">Cat 1 / Cat 3 / Cat 5 depth (FEMA Zone AE, BFE 10 ft)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">325-ft MegaBay Surge</div>
+      <div class="kpi-val">1 / 6 / 13 ft</div>
+      <div class="kpi-detail">Cat 1 / Cat 3 / Cat 5 depth (FEMA Zone AE)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">FEMA Zone VE Wave-Action</div>
+      <div class="kpi-val">411.7 ac (40.7%)</div>
+      <div class="kpi-detail">94.7% of Starbase in SFHA (Zone VE + 546.5 ac Zone AE)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Starbase Hurricane Surge Depths, FEMA Coastal Zones &amp; 502-ft Launch Tower">
+    <div id="sa-q-map-root" data-question-id="starbase-cat1-cat5-storm-surge-exposure" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Starbase Hurricane Surge Depths, FEMA Coastal Zones &amp; 502-ft Launch Tower</h2>
+          <p class="sa-q-map-sub">Click any FAA tower/MegaBay marker, FEMA flood zone, or Cat 3 SLOSH depth band to inspect surge exposure.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">NOAA SLOSH Storm-Surge Depths &amp; FEMA Flood Zones at Starbase Assets</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Starbase Area / FAA Structure</th><th class="l">Height &amp; FEMA Zone</th><th class="r">Cat 1 Surge</th><th class="r">Cat 3 Surge</th><th class="r">Cat 5 Surge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">City of Starbase (All 1,012 ac)</td><td class="l">94.7% in FEMA SFHA (40.7% Zone VE)</td><td class="r">57.3% wet (med 3 ft, max 7 ft)</td><td class="r">83.2% wet (med 7 ft, max 12 ft)</td><td class="r">87.8% wet (med 14 ft, max 19 ft)</td>
+          </tr>
+          <tr>
+            <td class="l">Orbital Launch Tower (Mechazilla, 502 ft)</td><td class="l">502 ft AGL · Zone AE</td><td class="r">3 ft</td><td class="r">8 ft</td><td class="r">15 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Boca Chica Communications Tower (388 ft)</td><td class="l">388 ft AGL · Zone X</td><td class="r">Dry</td><td class="r">Dry</td><td class="r">5 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Starbase MegaBay (325 ft)</td><td class="l">325 ft AGL · Zone AE</td><td class="r">1 ft</td><td class="r">6 ft</td><td class="r">13 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Starbase High Bay / MegaBay (262 ft)</td><td class="l">262 ft AGL · Zone AE</td><td class="r">1 ft</td><td class="r">6 ft</td><td class="r">14 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Massey Test Area Tower (219 ft)</td><td class="l">219 ft AGL · Zone AE</td><td class="r">Dry</td><td class="r">1 ft</td><td class="r">8 ft</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> NOAA SLOSH MOM grids represent worst-case peak storm-surge depths above ground across thousands of hypothetical hurricane tracks at mean high tide, not the footprint of a single storm; they exclude breaking wave height and freshwater rainfall flooding. The remaining ~12% dry pixels in Cat 5 mostly reflect elevated engineered pads, dunes, or open-water nodata cells in the coastal raster.</p>
+    <div class="meta-k">Source datasets on 956maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/starbase-and-energy/census-starbase-boundary-2026/collection.json">Starbase Census Boundary</a> <a class="ds-chip" href="/#/starbase-and-energy/faa-digital-obstacles/collection.json">FAA Digital Obstacles</a> <a class="ds-chip" href="/#/environment-and-water/fema-nfhl-flood-zones/collection.json">FEMA NFHL Flood Zones</a> <a class="ds-chip" href="/#/imagery-and-elevation/noaa-slosh-storm-surge/collection.json">NOAA SLOSH Storm Surge</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- FEMA Flood Zone Area inside Starbase + FAA Obstacle Inventory
+WITH sb AS (
+  SELECT ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/starbase-and-energy/census-starbase-boundary-2026/census-starbase-boundary-2026.parquet&#39;)
+),
+fema AS (
+  SELECT FLD_ZONE, SFHA_TF, STATIC_BFE,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/fema-nfhl-flood-zones/fema-nfhl-flood-zones.parquet&#39;)
+)
+SELECT fema.FLD_ZONE, fema.SFHA_TF,
+       round(sum(ST_Area(ST_Intersection(fema.g, sb.g))) / 4046.8564224, 1) AS acres,
+       min(fema.STATIC_BFE) AS min_bfe_ft, max(fema.STATIC_BFE) AS max_bfe_ft
+FROM fema, sb WHERE ST_Intersects(fema.g, sb.g)
+GROUP BY 1, 2 ORDER BY acres DESC;
+-- NOAA SLOSH 3-band COG (https://data.source.coop/isaaccorley/956maps/imagery-and-elevation/noaa-slosh-storm-surge/noaa-slosh-storm-surge.tif)
+-- sampled via rasterio over the Starbase polygon and FAA obstacle coordinates.">Copy SQL</button>
+      </div>
+      <pre><code>-- FEMA Flood Zone Area inside Starbase + FAA Obstacle Inventory
+WITH sb AS (
+  SELECT ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/starbase-and-energy/census-starbase-boundary-2026/census-starbase-boundary-2026.parquet&#39;)
+),
+fema AS (
+  SELECT FLD_ZONE, SFHA_TF, STATIC_BFE,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:26914&#39;, true) AS g
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/956maps/environment-and-water/fema-nfhl-flood-zones/fema-nfhl-flood-zones.parquet&#39;)
+)
+SELECT fema.FLD_ZONE, fema.SFHA_TF,
+       round(sum(ST_Area(ST_Intersection(fema.g, sb.g))) / 4046.8564224, 1) AS acres,
+       min(fema.STATIC_BFE) AS min_bfe_ft, max(fema.STATIC_BFE) AS max_bfe_ft
+FROM fema, sb WHERE ST_Intersects(fema.g, sb.g)
+GROUP BY 1, 2 ORDER BY acres DESC;
+-- NOAA SLOSH 3-band COG (https://data.source.coop/isaaccorley/956maps/imagery-and-elevation/noaa-slosh-storm-surge/noaa-slosh-storm-surge.tif)
+-- sampled via rasterio over the Starbase polygon and FAA obstacle coordinates.</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Starbase TX, SpaceX &amp; Aerospace Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/starbase-city-limits-parcel-tax-base/">
+        <span class="item-title">Inside America&#39;s newest company town</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much 2026 appraised property value, industrial vs. residential acreage, and building square footage sits inside the newly incorporated City of Starbase — and where does the official 2026 Census boundary differ from Cameron County&#39;s incorporation polygon?</span>
+      </a></li>
+      <li><a href="/questions/starbase-wastewater-outfalls-wetlands-habitat/">
+        <span class="item-title">Deluge water permits bordering Piping Plover critical habitat</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How close do SpaceX&#39;s TCEQ wastewater permits and EPA NPDES outfalls (Launch Pad, Production, and Massey sites) sit to USFWS Piping Plover and rufa red knot critical habitat and Boca Chica NWI coastal wetlands?</span>
+      </a></li>
+      <li><a href="/questions/boca-chica-cbrs-no-federal-flood-insurance/">
+        <span class="item-title">Structures built where federal flood insurance is barred</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many building footprints and 2026 appraised parcels across Boca Chica, Starbase, and northern South Padre Island sit inside federal Coastal Barrier Resources System (CBRS) units where federal flood insurance is prohibited, as seen in 60cm NAIP 2024 imagery?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>956maps — Community open-data mirror for Cameron County &amp; South Texas, not an official County or City website.</span>
+    <span>
+      <a href="https://www.cameroncountytx.gov/">Cameron County</a> &middot;
+      <a href="https://www.brownsvilletx.gov/196/GIS-Mapping">Brownsville GIS</a> &middot;
+      <a href="/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-BvOaIjcw.js"></script>
+</body>
+</html>
