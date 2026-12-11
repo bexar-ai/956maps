@@ -1,4 +1,4 @@
-import { cleanStacEntity } from './src/utils/saStacClean.js';
+import { cleanStacEntity } from '../src/utils/saStacClean.js';
 
 export default {
   // The 956maps Cameron County open-data mirror on Source Cooperative.

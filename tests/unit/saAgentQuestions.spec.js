@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import SaAgentQuestions from '../../src/components/SaAgentQuestions.vue';
 import {
   DATASET_SUBCATALOGS,

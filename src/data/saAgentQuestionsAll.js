@@ -1,7 +1,7 @@
 // Additional Cameron County cross-dataset questions (lazy-loaded on demand).
 // Contains the 37 non-featured questions paired with public/answers/*.json.
 
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 
 const LLMS_URL = homeConfig.llmsUrl;
 

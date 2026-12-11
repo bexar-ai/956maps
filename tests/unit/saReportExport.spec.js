@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import {
   bboxDistanceMiles4326,
   enrichReportData,

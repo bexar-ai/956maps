@@ -4,7 +4,7 @@
 
 import { parquetReadObjects } from 'hyparquet';
 import { compressors } from 'hyparquet-compressors';
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 import { metersPerDegree, openParquet, parseWKB } from './saNeighborhood3d';
 import { callTypePlain, humanCase } from './saPlainLanguage';
 import { queryPmtilesPoint } from './saPmtilesLookup';

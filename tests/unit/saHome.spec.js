@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Link } from 'stac-js';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import {
   allEntries,
   childKind,

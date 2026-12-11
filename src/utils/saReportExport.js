@@ -1,7 +1,7 @@
 // 100% client-side Address/Neighborhood Report Exporter (5 templates × PPTX & PDF).
 // Dynamically imports pptxgenjs and jspdf ONLY when the user clicks Export (0 initial bundle bloat).
 
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 import {
   buildTakeaway,
   callTypePlain,

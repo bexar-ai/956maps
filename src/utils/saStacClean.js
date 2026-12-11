@@ -3,7 +3,7 @@
 // - Hides repository, issue-tracker, and legacy mirror links from rendered pages
 // - Rewrites legacy browser/hosting links in descriptions
 
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 
 const HIDDEN_RELS = new Set(['vcs', 'issues', 'about', 'alternate']);
 const GITHUB_RE = /github\.com/i;

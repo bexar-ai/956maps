@@ -6,7 +6,7 @@
 //
 // Also accepts legacy `label=` and bare `?place=Starbase` (geocoded on load).
 
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 import { DEFAULT_LENS, SHARE_QUERY_KEYS, VALID_LENSES, isInCameron } from './saConstants';
 import { geocodeAddress, loadLocalPlaces, looksLikeAddressQuery, searchLocalPlaces } from './saGeocoder';
 import { fold } from './saHome';

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 import MapView from '../../src/components/MapView.vue';
 import StacBrowser from '../../src/StacBrowser.vue';
 import { SHARE_QUERY_KEYS, isInCameron } from '../../src/utils/saConstants';

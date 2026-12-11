@@ -3,7 +3,7 @@
 // All 50 questions pair live GeoParquet / COG layers on 956maps with precomputed
 // DuckDB answers and interactive MapLibre visualizations in public/answers/.
 
-import homeConfig from '../../home.config.js';
+import homeConfig from '../../config/home.config.js';
 
 export const TOTAL_AGENT_QUESTIONS = 50;
 

@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import { FEATURED_AGENT_QUESTIONS, QUESTION_THEMES, TOTAL_AGENT_QUESTIONS, questionShareUrl } from '../../src/data/saAgentQuestions';
 import { REMAINING_AGENT_QUESTIONS } from '../../src/data/saAgentQuestionsAll';
 import { getAnswerHeadline, getAnswerTeaser, SA_ANSWER_TEASERS } from '../../src/data/saAnswerTeasers';
